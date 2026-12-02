@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-02",
   "basedOn": [
+    "master resume pasted 2026-12-02 (authoritative)",
     "resume.json (2025-12-13)",
     "resume-20241020.json",
     "cdr-resume.json (2020-12-16)"
@@ -18,8 +19,10 @@
       "summary": "Designed and built an end-to-end transportation management platform for an accessible-transportation and charter bus company: CRM, driver and bus scheduling, automated notifications, GPS tracking, invoicing, payment collection and a customer portal.",
       "outcomes": [
         "Led the technology transformation as the fleet grew from 2 to 14 buses (self-reported).",
-        "Implemented route optimization and trip-quoting/invoicing redesign; reports a 30% increase in daily revenue (self-reported).",
-        "Automated email/SMS notifications for trips, driver confirmations and maintenance."
+        "Reports growing yearly revenue from about $500k to $3M+ (self-reported).",
+        "Reports AI-driven trip and route optimization that raised bus and driver utilization and daily revenue by about 30% without added overhead (self-reported; an optimization module was not found in the sampled source).",
+        "Redefined quoting, fulfillment and invoicing processes; automated trip, driver-confirmation and maintenance notifications by email and SMS (notification code not found in the sampled source).",
+        "Acted as both hands-on developer and strategic leader: full-stack GPS, SMS/email, scheduling and customer CRM."
       ],
       "capabilities": [
         "business-process-automation",
@@ -47,7 +50,7 @@
         "d-harris-tours-platform",
         "ptt-system"
       ],
-      "source": "resume.json (2025-12-13)"
+      "source": "master resume pasted 2026-12-02"
     },
     {
       "id": "conversant",
@@ -61,7 +64,9 @@
         "Contributed to the IAB MRAID 2.0 standard and implemented MRAID SDKs for iOS and Android.",
         "Architected a RESTful API for rich media ad serving, tracking and reporting (reports 35% faster API responses, self-reported).",
         "Built non-blocking metrics endpoints (reports 15% lower server load, self-reported).",
-        "Developed the client-side JavaScript ad controller for mobile and web."
+        "Developed the client-side JavaScript ad controller for mobile and web.",
+        "Managed high-throughput ad infrastructure serving 20M+ users/day against SLAs (self-reported).",
+        "Led a remote team delivering cross-platform SDKs and rich media APIs."
       ],
       "capabilities": [
         "ad-tech",
@@ -87,7 +92,7 @@
         "engineering manager"
       ],
       "projects": [],
-      "source": "resume.json (2025-12-13)"
+      "source": "master resume pasted 2026-12-02"
     },
     {
       "id": "mindjet",
@@ -119,7 +124,7 @@
         "architecture"
       ],
       "projects": [],
-      "source": "resume.json (2025-12-13)"
+      "source": "master resume pasted 2026-12-02"
     },
     {
       "id": "simple-software",
@@ -148,7 +153,7 @@
       "projects": [
         "simple-api"
       ],
-      "source": "resume.json (2025-12-13)"
+      "source": "master resume pasted 2026-12-02"
     },
     {
       "id": "genetic-savings-clone",
@@ -160,7 +165,8 @@
       "summary": "Architected Clonesoft, bespoke business-process automation covering employee and customer management, order tracking and clone progress tracking, plus the CatBank feline DNA identification database integrated with gene analysis hardware.",
       "outcomes": [
         "Participated in commercial pet cloning and personally delivered Little Nicky, the first commercially cloned cat, to his owner.",
-        "Built Clonesoft and CatBank (reduction figures are self-reported)."
+        "Built Clonesoft and CatBank (reduction figures are self-reported).",
+        "Architected core services for bioinformatics workflows and private customer portals; oversaw systems uptime and engineering staff."
       ],
       "capabilities": [
         "business-process-automation",
@@ -178,7 +184,7 @@
       "projects": [
         "clonesoft"
       ],
-      "source": "resume.json (2025-12-13)"
+      "source": "master resume pasted 2026-12-02"
     },
     {
       "id": "interactivate",
@@ -190,7 +196,8 @@
       "summary": "Ran IT and network infrastructure as the company grew from 10 to 65 employees; built customer web applications and an email marketing platform handling millions of messages daily.",
       "outcomes": [
         "Built network management tools and Windows/Unix infrastructure.",
-        "Created an email marketing application handling millions of messages per day."
+        "Created an email marketing application handling millions of messages per day.",
+        "Built Windows/Unix infrastructure with custom monitoring and automation tools."
       ],
       "capabilities": [
         "infrastructure-automation",
@@ -230,7 +237,7 @@
         "fintech"
       ],
       "projects": [],
-      "source": "resume.json (2025-12-13)"
+      "source": "master resume pasted 2026-12-02"
     },
     {
       "id": "food-com",
@@ -257,7 +264,7 @@
         "web architect"
       ],
       "projects": [],
-      "source": "resume.json (2025-12-13)"
+      "source": "master resume pasted 2026-12-02"
     },
     {
       "id": "slip-net",
@@ -285,40 +292,16 @@
   ],
   "discrepancies": [
     {
-      "id": "conversant-titles",
-      "employer": "conversant",
-      "detail": "resume.json: single role Manager, Software Engineering 2010-07 to 2020-03. cdr-resume.json splits it: Rich Media Architect 2010-07 to 2014-04, then Senior Software Engineering Manager 2014-04 to 2020-03.",
-      "treatment": "Titles combined with both noted; dates from newest file."
-    },
-    {
-      "id": "food-com-dates",
-      "employer": "food-com",
-      "detail": "resume.json: Web Architect 1998-04 to 2000-08. cdr-resume.json: Web Engineer 1999-01 to 2000-01.",
-      "treatment": "Newest file used. CONFIRM."
-    },
-    {
       "id": "slip-net-presence",
       "employer": "slip-net",
       "detail": "Slip.net (1997-2000) is only in the 2020 file; The Financial Cafe (2000-08 to 2001-12) is only in the 2025 file. Slip.net 1997-01 to 2000-04 overlaps Food.com.",
       "treatment": "Both included; Slip.net flagged as thin."
     },
     {
-      "id": "mindjet-title",
-      "employer": "mindjet",
-      "detail": "resume.json: Web Architect. cdr-resume.json: Senior Web Architect / Developer, 2007-09 to 2010-11 (end differs by ~4 months).",
-      "treatment": "Newest file used."
-    },
-    {
       "id": "name-forms",
       "employer": "conversant",
       "detail": "Conversant is shown as 'formerly Mediaplex / ValueClick'. The ValueClick name came from the project brief, not from any resume file. My understanding (to confirm): Mediaplex was a ValueClick company and ValueClick later renamed itself Conversant.",
       "treatment": "Kept 'formerly Mediaplex / ValueClick' pending confirmation; drop 'ValueClick' if your employer was never called that."
-    },
-    {
-      "id": "gsc-start-date",
-      "employer": "genetic-savings-clone",
-      "detail": "resume.json: 2004-06 to 2006-04. cdr-resume.json: 2004-08 to 2006-02. Promotion date to VP Engineering is not recorded anywhere.",
-      "treatment": "Newest file used (2004-06 to 2006-04). CONFIRM start/end months and promotion date."
     }
   ],
   "resolved": [
@@ -336,6 +319,84 @@
       "id": "gsc-title-dates",
       "answer": "Started as Senior Programmer/Architect and was promoted to VP Engineering. Exact promotion date not given; start/end dates still need confirming (see gsc-start-date).",
       "by": "Christopher, 2026-12-02"
+    },
+    {
+      "id": "food-com-dates",
+      "answer": "Master resume: Web Architect, 1998-04 to 2000-08.",
+      "by": "master resume pasted 2026-12-02"
+    },
+    {
+      "id": "mindjet-title",
+      "answer": "Master resume: Web Architect, 2007-09 to 2010-07.",
+      "by": "master resume pasted 2026-12-02"
+    },
+    {
+      "id": "gsc-start-date",
+      "answer": "Master resume: 2004-06 to 2006-04. Promotion date still unrecorded.",
+      "by": "master resume pasted 2026-12-02"
+    },
+    {
+      "id": "conversant-titles",
+      "answer": "Master resume uses one title, Manager, Software Engineering, 2010-07 to 2020-03.",
+      "by": "master resume pasted 2026-12-02"
+    }
+  ],
+  "education": [
+    {
+      "institution": "City College of San Francisco",
+      "area": "Japanese, Business",
+      "type": "Coursework",
+      "years": "2009-2010"
+    },
+    {
+      "institution": "California State University, Chico",
+      "area": "Computer Science",
+      "type": "Coursework",
+      "years": "1988-1991"
+    },
+    {
+      "institution": "Butte Community College",
+      "area": "Computer Science, General Education",
+      "type": "Coursework",
+      "years": "1988-1990"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Computer Science Award",
+      "awarder": "Paradise High School",
+      "date": "1988-06",
+      "summary": "First recipient of the school's Computer Science Award for a data application tracking school resources that ran on an Apple IIe."
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "San Francisco Elks Lodge #3",
+      "position": "VP Operations; Esteemed Lecturing/Loyal/Leading Knight",
+      "years": "2010-2014",
+      "summary": "Ran lodge restaurant/bar operations and fundraising events; reports raising over $34,000 in one year and assembling 100 donated bicycles for children."
+    },
+    {
+      "organization": "SF-Marin Food Bank",
+      "position": "Volunteer",
+      "years": "2020-present",
+      "summary": "Twice-monthly food distribution in the Tenderloin."
+    }
+  ],
+  "independentProjectsInResume": [
+    {
+      "name": "The Give Hub",
+      "since": "2024-08"
+    },
+    {
+      "name": "JSON Resume Editor (resume-tool)",
+      "since": "2025-05"
+    },
+    {
+      "name": "Legacy-Free Infrastructure Suite",
+      "since": "2023-01",
+      "until": "2024-06",
+      "note": "Ansible, Prometheus/Grafana, Elasticsearch/Postgres on physical datacenter nodes. No repository found in the audit; supports the Synteq hypothesis only as resume-claimed experience."
     }
   ]
 }

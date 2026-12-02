@@ -24,11 +24,11 @@ The platform's source was reviewed on 2026-12-02 by sampling seven first-party f
 ## Reported outcomes
 These come from Christopher's resume and have not been independently verified:
 - The fleet grew from 2 to 14 buses during his tenure.
-- Quoting, fulfillment and invoicing processes were redesigned around the platform.
-- Route optimization and trip-planning improvements are reported to have raised daily revenue by about 30%.
-- Trip confirmations, driver confirmations and maintenance reminders were automated by email and SMS.
+- Yearly revenue is reported to have grown from roughly $500k to more than $3M.
+- AI-driven trip and route optimization is reported to have raised bus and driver utilization and daily revenue by about 30% with no added overhead.
+- Quoting, fulfillment and invoicing were redesigned around the platform, and trip, driver-confirmation and maintenance notifications were automated by email and SMS.
 
-The sampled code did not contain a route-optimization algorithm or an SMS/email notification module. Those capabilities may live in files that were not sampled. They are listed as reported, not demonstrated.
+The sampled code did not contain a route-optimization module or an SMS/email notification module. Those capabilities may live in files that were not sampled, so they are listed as reported, not demonstrated.
 
 ## Engineering notes
 - **One system instead of many tools.** Quoting, dispatch, billing and payroll share one data model, so a quote becomes a trip, then an invoice, without re-entry.
