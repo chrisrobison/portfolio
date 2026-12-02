@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "capabilities": [
+    {
+      "id": "distributed-systems",
+      "name": "Distributed systems",
+      "description": "Coordination, messaging, concurrency and failure handling across processes or machines.",
+      "keywords": [
+        "distributed systems",
+        "concurrency",
+        "fault tolerance",
+        "message passing",
+        "scalability",
+        "consistency",
+        "retry",
+        "backoff",
+        "queue"
+      ]
+    },
+    {
+      "id": "workflow-orchestration",
+      "name": "Workflow orchestration",
+      "description": "Graph/DAG execution, dependency resolution, scheduling, retries, cancellation and checkpoints.",
+      "keywords": [
+        "workflow",
+        "orchestration",
+        "dag",
+        "pipeline",
+        "scheduler",
+        "state machine",
+        "temporal",
+        "airflow",
+        "step functions",
+        "job queue"
+      ]
+    },
+    {
+      "id": "ai-agent-infrastructure",
+      "name": "AI agent infrastructure",
+      "description": "Runtimes, tooling, memory, permissions and interfaces that let LLM agents act reliably.",
+      "keywords": [
+        "ai agents",
+        "agentic",
+        "llm",
+        "tool use",
+        "mcp",
+        "multi-agent",
+        "rag",
+        "prompt",
+        "langchain",
+        "inference",
+        "webllm",
+        "openai",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "sdk-development",
+      "name": "SDK development",
+      "description": "Designing and generating client libraries from specifications, with parity and contract tests.",
+      "keywords": [
+        "sdk",
+        "client library",
+        "openapi",
+        "asyncapi",
+        "code generation",
+        "swagger",
+        "developer platform",
+        "api client"
+      ]
+    },
+    {
+      "id": "api-design",
+      "name": "API design",
+      "description": "REST/streaming API design, schema-driven endpoints, versioning and documentation.",
+      "keywords": [
+        "api design",
+        "rest",
+        "restful",
+        "openapi",
+        "graphql",
+        "json schema",
+        "crud",
+        "webhooks",
+        "api gateway"
+      ]
+    },
+    {
+      "id": "real-time-communication",
+      "name": "Real-time communication",
+      "description": "Low-latency audio, video and messaging over WebRTC and WebSockets.",
+      "keywords": [
+        "webrtc",
+        "websocket",
+        "real-time",
+        "realtime",
+        "voip",
+        "push-to-talk",
+        "signaling",
+        "presence",
+        "streaming audio",
+        "sip"
+      ]
+    },
+    {
+      "id": "event-driven-architecture",
+      "name": "Event-driven architecture",
+      "description": "Publish/subscribe, event streams, retained state and loosely coupled components.",
+      "keywords": [
+        "event-driven",
+        "pub/sub",
+        "publish subscribe",
+        "event bus",
+        "message bus",
+        "kafka",
+        "event sourcing",
+        "cqrs",
+        "sse"
+      ]
+    },
+    {
+      "id": "infrastructure-automation",
+      "name": "Infrastructure automation",
+      "description": "DNS, hosting, deployment, provisioning and operations tooling.",
+      "keywords": [
+        "devops",
+        "infrastructure",
+        "dns",
+        "bind",
+        "apache",
+        "nginx",
+        "linux",
+        "ci/cd",
+        "deployment",
+        "sysadmin",
+        "isp",
+        "automation",
+        "bash",
+        "docker"
+      ]
+    },
+    {
+      "id": "database-architecture",
+      "name": "Database architecture",
+      "description": "Schema design, introspection, query generation, migration and multi-database abstraction.",
+      "keywords": [
+        "database",
+        "sql",
+        "mysql",
+        "postgresql",
+        "sqlite",
+        "mongodb",
+        "indexeddb",
+        "schema design",
+        "orm",
+        "query optimization",
+        "migrations"
+      ]
+    },
+    {
+      "id": "multi-tenant-saas",
+      "name": "Multi-tenant SaaS",
+      "description": "Tenant isolation, application kernels, plugin/capability packaging and subscription products.",
+      "keywords": [
+        "saas",
+        "multi-tenant",
+        "multitenancy",
+        "tenant isolation",
+        "b2b",
+        "subscription",
+        "platform",
+        "plugin architecture"
+      ]
+    },
+    {
+      "id": "authn-authz",
+      "name": "Authentication & authorization",
+      "description": "Identity, sessions, tokens, permissions and capability-based access control.",
+      "keywords": [
+        "authentication",
+        "authorization",
+        "oauth",
+        "jwt",
+        "rbac",
+        "sso",
+        "permissions",
+        "session",
+        "security"
+      ]
+    },
+    {
+      "id": "developer-experience",
+      "name": "Developer experience",
+      "description": "Tooling, inspection, documentation and low-friction workflows for developers.",
+      "keywords": [
+        "developer experience",
+        "dx",
+        "devtools",
+        "cli",
+        "tooling",
+        "documentation",
+        "debugging",
+        "chrome extension"
+      ]
+    },
+    {
+      "id": "observability-reliability",
+      "name": "Observability & reliability",
+      "description": "Tracing, telemetry, health checks, reconnection and recovery behavior.",
+      "keywords": [
+        "observability",
+        "telemetry",
+        "tracing",
+        "monitoring",
+        "logging",
+        "reliability",
+        "sre",
+        "metrics",
+        "reconnection",
+        "heartbeat"
+      ]
+    },
+    {
+      "id": "web-standards",
+      "name": "Web standards",
+      "description": "Web Components, ES modules, custom elements and standards-first front-end architecture.",
+      "keywords": [
+        "web components",
+        "custom elements",
+        "shadow dom",
+        "es modules",
+        "vanilla javascript",
+        "html",
+        "css",
+        "progressive enhancement",
+        "accessibility",
+        "pwa",
+        "no-build",
+        "micro-frontends"
+      ]
+    },
+    {
+      "id": "browser-automation",
+      "name": "Browser internals & automation",
+      "description": "Headless browsers, DOM/accessibility tree, rendering and programmatic browser control.",
+      "keywords": [
+        "browser automation",
+        "playwright",
+        "puppeteer",
+        "chromium",
+        "headless",
+        "dom",
+        "accessibility tree",
+        "web scraping",
+        "cdp"
+      ]
+    },
+    {
+      "id": "local-first",
+      "name": "Local-first applications",
+      "description": "User-owned data, offline operation and client-side persistence.",
+      "keywords": [
+        "local-first",
+        "offline-first",
+        "indexeddb",
+        "service worker",
+        "pwa",
+        "sqlite",
+        "privacy",
+        "user-owned data",
+        "sync"
+      ]
+    },
+    {
+      "id": "human-in-the-loop",
+      "name": "Human-in-the-loop systems",
+      "description": "Approval checkpoints, review workflows and operator oversight of automated processes.",
+      "keywords": [
+        "human in the loop",
+        "approval",
+        "review workflow",
+        "moderation",
+        "oversight",
+        "manual review"
+      ]
+    },
+    {
+      "id": "cad-geometry",
+      "name": "CAD & geometry processing",
+      "description": "Geometry extraction, vector formats, parametric modelling and CAD interchange.",
+      "keywords": [
+        "cad",
+        "dxf",
+        "svg",
+        "geometry",
+        "computer vision",
+        "opencv",
+        "parametric",
+        "openscad",
+        "floor plan",
+        "3d printing",
+        "vector graphics"
+      ]
+    },
+    {
+      "id": "physical-computing",
+      "name": "Physical computing",
+      "description": "Software that produces or controls physical objects and hardware.",
+      "keywords": [
+        "3d printing",
+        "openscad",
+        "embedded",
+        "hardware",
+        "iot",
+        "fabrication",
+        "arduino"
+      ]
+    },
+    {
+      "id": "media-streaming",
+      "name": "Media streaming",
+      "description": "Scheduling, synchronised playback, audio analysis and media delivery.",
+      "keywords": [
+        "video streaming",
+        "hls",
+        "audio processing",
+        "web audio",
+        "media server",
+        "transcoding",
+        "playback",
+        "spectrogram",
+        "fft",
+        "broadcast"
+      ]
+    },
+    {
+      "id": "business-process-automation",
+      "name": "Business process automation",
+      "description": "Workflow software that replaces manual operations: booking, scheduling, invoicing, dispatch.",
+      "keywords": [
+        "business automation",
+        "workflow automation",
+        "scheduling",
+        "dispatch",
+        "invoicing",
+        "booking",
+        "crm",
+        "erp",
+        "operations",
+        "logistics",
+        "routing"
+      ]
+    },
+    {
+      "id": "fintech-payments",
+      "name": "Fintech & payment infrastructure",
+      "description": "Payments, ledgers, blockchain-backed verification and escrow/milestone disbursement.",
+      "keywords": [
+        "payments",
+        "fintech",
+        "stripe",
+        "stellar",
+        "blockchain",
+        "smart contracts",
+        "soroban",
+        "escrow",
+        "ledger",
+        "crypto",
+        "notarization"
+      ]
+    },
+    {
+      "id": "engineering-leadership",
+      "name": "Engineering leadership",
+      "description": "Managing and mentoring engineers, setting architecture direction, owning delivery.",
+      "keywords": [
+        "engineering manager",
+        "technical leadership",
+        "cto",
+        "architecture",
+        "mentoring",
+        "hiring",
+        "roadmap",
+        "team lead",
+        "principal engineer",
+        "staff engineer",
+        "director of engineering"
+      ]
+    },
+    {
+      "id": "frontend-engineering",
+      "name": "Front-end engineering",
+      "description": "Interactive UI, rich media and large client-side applications.",
+      "keywords": [
+        "javascript",
+        "frontend",
+        "front-end",
+        "ui",
+        "react",
+        "vue",
+        "typescript",
+        "canvas",
+        "svg",
+        "rich media",
+        "responsive design",
+        "html5"
+      ]
+    },
+    {
+      "id": "backend-engineering",
+      "name": "Back-end engineering",
+      "description": "Server-side services in PHP, Node.js, Python and related stacks.",
+      "keywords": [
+        "backend",
+        "back-end",
+        "php",
+        "node.js",
+        "python",
+        "java",
+        "server-side",
+        "microservices",
+        "rest api",
+        "linux"
+      ]
+    },
+    {
+      "id": "ad-tech",
+      "name": "Ad tech & rich media",
+      "description": "Ad serving, rich-media creative technology and campaign platforms.",
+      "keywords": [
+        "ad tech",
+        "advertising",
+        "ad serving",
+        "rich media",
+        "dsp",
+        "display advertising",
+        "vpaid",
+        "mraid",
+        "creative",
+        "campaign"
+      ]
+    }
+  ]
+}

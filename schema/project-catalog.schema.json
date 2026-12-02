@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdr2.com/portfolio/schema/project-catalog.schema.json",
+  "title": "Portfolio Project Catalog",
+  "description": "Authoritative, machine-readable inventory of engineering projects. Used to generate the website, GitHub profile, resumes and job-match results. The public and private catalogs share this schema; the private catalog lives outside the web root.",
+  "type": "object",
+  "required": ["schemaVersion", "lastUpdated", "projects"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "lastUpdated": { "type": ["string", "null"], "format": "date" },
+    "catalogVisibility": { "enum": ["public", "private"], "default": "public" },
+    "projects": { "type": "array", "items": { "$ref": "#/$defs/project" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "project": {
+      "type": "object",
+      "required": ["id", "name", "headline", "summary", "repositories", "visibility", "origin", "workType", "status", "categories", "capabilities", "verification", "portfolioPriority", "featured", "resume"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "headline": { "type": "string", "maxLength": 140 },
+        "summary": { "type": "string", "description": "2-3 sentences, public-safe." },
+        "description": { "type": "string" },
+        "problem": { "type": "string", "description": "Problem statement for the detail page." },
+        "intendedUsers": { "type": "array", "items": { "type": "string" } },
+        "repositories": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["url", "visibility"], "additionalProperties": false,
+            "properties": {
+              "url": { "type": "string" },
+              "role": { "type": "string", "description": "e.g. primary, sdk, docs, site" },
+              "visibility": { "enum": ["public", "private"] },
+              "lastPush": { "type": ["string", "null"], "format": "date" }
+            }
+          }
+        },
+        "website": { "type": ["string", "null"] },
+        "demoUrl": { "type": ["string", "null"] },
+        "visibility": { "enum": ["public", "private", "mixed"] },
+        "origin": { "enum": ["original", "fork", "contribution"], "description": "Authorship relationship." },
+        "workType": { "enum": ["independent", "professional", "historical"], "description": "Independent personal/side work, professional employment work, or historical commercial work." },
+        "employer": { "type": ["string", "null"], "description": "Employer id from experience data when workType is professional/historical." },
+        "status": { "enum": ["production", "released-library", "working-prototype", "experimental", "historical", "archived", "entertainment"], "description": "'production' requires verification.productionVerified = true." },
+        "categories": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Capability ids from capabilities.json (primary categories)." },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "technologies": { "type": "array", "items": { "type": "string" } },
+        "capabilities": {
+          "type": "array",
+          "description": "Evidence-backed capability claims.",
+          "items": {
+            "type": "object", "required": ["id", "strength", "evidence"], "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "strength": { "enum": ["core", "supporting", "minor"] },
+              "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "description": "Evidence ids defined in this project's evidence[]." }
+            }
+          }
+        },
+        "keywords": { "type": "array", "items": { "type": "string" }, "description": "ATS-compatible technical keywords." },
+        "industries": { "type": "array", "items": { "type": "string" } },
+        "relevantRoles": { "type": "array", "items": { "type": "string" } },
+        "highlights": { "type": "array", "items": { "type": "string" } },
+        "architecture": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "components": { "type": "array", "items": { "type": "string" } },
+            "diagramMermaid": { "type": "string" },
+            "designDecisions": { "type": "array", "items": { "type": "string" } },
+            "tradeoffs": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "challenges": { "type": "array", "items": { "type": "string" } },
+        "verification": {
+          "type": "object",
+          "required": ["sourceReviewed", "testsExecuted", "demoVerified", "productionVerified", "lastReviewed"],
+          "additionalProperties": false,
+          "properties": {
+            "sourceReviewed": { "type": "boolean" },
+            "testsExecuted": { "type": "boolean" },
+            "testsStatus": { "type": "string", "description": "What tests exist / were run and their result." },
+            "demoVerified": { "type": "boolean" },
+            "productionVerified": { "type": "boolean" },
+            "lastReviewed": { "type": ["string", "null"], "format": "date" },
+            "notes": { "type": "string" }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "kind", "claim", "confidence"], "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["source", "test", "doc", "demo", "history", "config", "manifest"] },
+              "ref": { "type": "string", "description": "repo-relative path, optionally with #Lnn" },
+              "claim": { "type": "string", "description": "What this evidence supports." },
+              "confidence": { "enum": ["verified-in-source", "verified-by-execution", "readme-only", "inferred"] }
+            }
+          }
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "securityNotes": { "type": "array", "items": { "type": "string" }, "description": "Public-safe notes only. Findings go in the private audit." },
+        "screenshots": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["path", "alt", "source"], "additionalProperties": false,
+            "properties": {
+              "path": { "type": "string" },
+              "alt": { "type": "string" },
+              "source": { "enum": ["captured-from-running-app", "repo-existing-asset"], "description": "Fictional/mock screenshots are not permitted." }
+            }
+          }
+        },
+        "relatedProjects": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "technicalDepth": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "portfolioPriority": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "featured": { "type": "boolean" },
+        "firstCommit": { "type": ["string", "null"], "format": "date" },
+        "lastActivity": { "type": ["string", "null"], "format": "date" },
+        "license": { "type": ["string", "null"] },
+        "resume": {
+          "type": "object", "required": ["shortDescription", "technicalDescription", "highlights"], "additionalProperties": false,
+          "properties": {
+            "shortDescription": { "type": "string", "description": "One sentence, implied third person." },
+            "technicalDescription": { "type": "string" },
+            "highlights": { "type": "array", "minItems": 0, "maxItems": 6, "items": { "type": "string" } },
+            "jobCategories": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "public": {
+          "type": "object", "additionalProperties": false,
+          "description": "Private catalog only: sanitized text that MAY be published about a private project.",
+          "properties": {
+            "publishable": { "type": "boolean" },
+            "headline": { "type": "string" },
+            "summary": { "type": "string" }
+          }
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "production" } } },
+          "then": { "properties": { "verification": { "properties": { "productionVerified": { "const": true } } } } } }
+      ]
+    }
+  }
+}

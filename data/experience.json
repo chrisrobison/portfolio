@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-02",
+  "basedOn": [
+    "resume.json (2025-12-13)",
+    "resume-20241020.json",
+    "cdr-resume.json (2020-12-16)"
+  ],
+  "note": "Metrics and percentages are self-reported from Christopher's resume files and not independently verified.",
+  "roles": [
+    {
+      "id": "d-harris-tours",
+      "employer": "D. Harris Tours, Inc.",
+      "title": "Chief Technology Officer",
+      "start": "2020-03",
+      "end": null,
+      "location": "San Francisco, CA",
+      "summary": "Designed and built an end-to-end transportation management platform for an accessible-transportation and charter bus company: CRM, driver and bus scheduling, automated notifications, GPS tracking, invoicing, payment collection and a customer portal.",
+      "outcomes": [
+        "Led the technology transformation as the fleet grew from 2 to 14 buses (self-reported).",
+        "Implemented route optimization and trip-quoting/invoicing redesign; reports a 30% increase in daily revenue (self-reported).",
+        "Automated email/SMS notifications for trips, driver confirmations and maintenance."
+      ],
+      "capabilities": [
+        "business-process-automation",
+        "real-time-communication",
+        "multi-tenant-saas",
+        "backend-engineering",
+        "engineering-leadership",
+        "database-architecture",
+        "fintech-payments",
+        "infrastructure-automation"
+      ],
+      "keywords": [
+        "transportation management",
+        "dispatch",
+        "scheduling",
+        "GPS tracking",
+        "invoicing",
+        "payment collection",
+        "customer portal",
+        "SMS",
+        "route optimization",
+        "CTO"
+      ],
+      "projects": [
+        "d-harris-tours-platform",
+        "ptt-system"
+      ],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "conversant",
+      "employer": "Conversant, Inc. (formerly Mediaplex / ValueClick)",
+      "title": "Manager, Software Engineering (earlier: Rich Media Architect)",
+      "start": "2010-07",
+      "end": "2020-03",
+      "location": "San Francisco, CA",
+      "summary": "Designed, developed and maintained infrastructure and code serving many millions of mobile and rich media ads per day; led the Rich Media effort and modernized ad serving and metrics collection.",
+      "outcomes": [
+        "Contributed to the IAB MRAID 2.0 standard and implemented MRAID SDKs for iOS and Android.",
+        "Architected a RESTful API for rich media ad serving, tracking and reporting (reports 35% faster API responses, self-reported).",
+        "Built non-blocking metrics endpoints (reports 15% lower server load, self-reported).",
+        "Developed the client-side JavaScript ad controller for mobile and web."
+      ],
+      "capabilities": [
+        "ad-tech",
+        "api-design",
+        "distributed-systems",
+        "observability-reliability",
+        "engineering-leadership",
+        "frontend-engineering",
+        "backend-engineering",
+        "sdk-development",
+        "web-standards"
+      ],
+      "keywords": [
+        "ad serving",
+        "rich media",
+        "MRAID",
+        "IAB",
+        "REST API",
+        "iOS",
+        "Android",
+        "metrics",
+        "JavaScript",
+        "engineering manager"
+      ],
+      "projects": [],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "mindjet",
+      "employer": "Mindjet",
+      "title": "Web Architect (earlier file: Senior Web Architect / Developer)",
+      "start": "2007-09",
+      "end": "2010-07",
+      "location": "San Francisco, CA",
+      "summary": "Led Mindjet's first SaaS product, Mindjet Catalyst, and the move of its Flash client to standards-based HTML5/canvas.",
+      "outcomes": [
+        "Architected and led the team that built Mindjet Catalyst (reports roughly doubled monthly revenue / +80% subscriptions, self-reported).",
+        "Ported the Catalyst Flash client to HTML5/canvas.",
+        "Ported the PHP marketing site to ASP.NET."
+      ],
+      "capabilities": [
+        "multi-tenant-saas",
+        "frontend-engineering",
+        "web-standards",
+        "engineering-leadership",
+        "backend-engineering"
+      ],
+      "keywords": [
+        "SaaS",
+        "HTML5",
+        "canvas",
+        "ASP.NET",
+        "PHP",
+        "Flash",
+        "architecture"
+      ],
+      "projects": [],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "simple-software",
+      "employer": "Simple Software, Inc.",
+      "title": "CEO / Founder (earlier file: Founder / Chief Software Architect)",
+      "start": "2006-04",
+      "end": "2007-09",
+      "location": "San Francisco, CA",
+      "summary": "Founded a software consultancy and built the Simple Software Application Platform: content management and business-process applications for small and mid-sized businesses.",
+      "outcomes": [
+        "Built a contractor document-management system and custom CMSs for clients (percent improvements are self-reported)."
+      ],
+      "capabilities": [
+        "business-process-automation",
+        "backend-engineering",
+        "database-architecture",
+        "engineering-leadership"
+      ],
+      "keywords": [
+        "CMS",
+        "business process management",
+        "consulting",
+        "PHP",
+        "MySQL"
+      ],
+      "projects": [
+        "simple-api"
+      ],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "genetic-savings-clone",
+      "employer": "Genetic Savings & Clone",
+      "title": "VP Engineering (earlier file: Senior Programmer/Architect)",
+      "start": "2004-06",
+      "end": "2006-04",
+      "location": "Sausalito, CA",
+      "summary": "Architected Clonesoft, bespoke business-process automation covering employee and customer management, order tracking and clone progress tracking, plus the CatBank feline DNA identification database integrated with gene analysis hardware.",
+      "outcomes": [
+        "Participated in commercial pet cloning and personally delivered Little Nicky, the first commercially cloned cat, to his owner.",
+        "Built Clonesoft and CatBank (reduction figures are self-reported)."
+      ],
+      "capabilities": [
+        "business-process-automation",
+        "database-architecture",
+        "backend-engineering",
+        "engineering-leadership"
+      ],
+      "keywords": [
+        "business process automation",
+        "database",
+        "genotyping",
+        "LIMS-style tracking",
+        "PHP"
+      ],
+      "projects": [
+        "clonesoft"
+      ],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "interactivate",
+      "employer": "Inter@ctivate, Inc.",
+      "title": "Technical Director",
+      "start": "2001-12",
+      "end": "2004-06",
+      "location": "San Diego, CA",
+      "summary": "Ran IT and network infrastructure as the company grew from 10 to 65 employees; built customer web applications and an email marketing platform handling millions of messages daily.",
+      "outcomes": [
+        "Built network management tools and Windows/Unix infrastructure.",
+        "Created an email marketing application handling millions of messages per day."
+      ],
+      "capabilities": [
+        "infrastructure-automation",
+        "backend-engineering",
+        "engineering-leadership",
+        "distributed-systems"
+      ],
+      "keywords": [
+        "network management",
+        "Windows",
+        "Unix",
+        "email marketing",
+        "web applications"
+      ],
+      "projects": [],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "financial-cafe",
+      "employer": "The Financial Cafe",
+      "title": "VP Engineering",
+      "start": "2000-08",
+      "end": "2001-12",
+      "location": "San Francisco, CA",
+      "summary": "Created the web application for what the resume describes as the first zero-cost online stock trading, growing to over 20,000 active customers.",
+      "outcomes": [
+        "Grew from 0 to over 20,000 active customers (self-reported)."
+      ],
+      "capabilities": [
+        "fintech-payments",
+        "backend-engineering",
+        "engineering-leadership"
+      ],
+      "keywords": [
+        "online trading",
+        "web application",
+        "fintech"
+      ],
+      "projects": [],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "food-com",
+      "employer": "Food.com",
+      "title": "Web Architect (2020 file: Web Engineer)",
+      "start": "1998-04",
+      "end": "2000-08",
+      "location": "San Francisco, CA",
+      "summary": "Designed and led the team that built an online food-ordering service, including order delivery to restaurants by phone (IVR), fax, hardware terminal or web app, a dining guide and a restaurant portal.",
+      "outcomes": [
+        "Built end-to-end order communication between customers, restaurants and delivery services across multiple channels."
+      ],
+      "capabilities": [
+        "business-process-automation",
+        "backend-engineering",
+        "real-time-communication",
+        "engineering-leadership"
+      ],
+      "keywords": [
+        "online ordering",
+        "IVR",
+        "fax",
+        "restaurant portal",
+        "web architect"
+      ],
+      "projects": [],
+      "source": "resume.json (2025-12-13)"
+    },
+    {
+      "id": "slip-net",
+      "employer": "Slip.net",
+      "title": "Web Administrator",
+      "start": "1997-01",
+      "end": "2000-04",
+      "location": "San Francisco, CA",
+      "summary": "Early ISP / web hosting role administering web infrastructure.",
+      "outcomes": [],
+      "capabilities": [
+        "infrastructure-automation"
+      ],
+      "keywords": [
+        "ISP",
+        "web hosting",
+        "system administration"
+      ],
+      "projects": [
+        "dns"
+      ],
+      "note": "Appears only in cdr-resume.json (2020). Detail is thin; ask Christopher for specifics before publishing outcomes.",
+      "source": "cdr-resume.json (2020-12-16)"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "dht-end-date",
+      "employer": "d-harris-tours",
+      "detail": "resume.json (2025-12) lists the role as current ('present'). resume-20241020.json lists end 2024-12-31. cdr-resume.json (2020) lists 'present'.",
+      "treatment": "Displayed as 2020-present per newest file. CONFIRM with Christopher."
+    },
+    {
+      "id": "simple-software-dates",
+      "employer": "simple-software",
+      "detail": "resume.json: CEO/Founder 2006-04 to 2007-09. cdr-resume.json: 'Founder / Chief Software Architect' 2009-05 to 2017-06 (overlaps Conversant 2010-2020). Separate entry 'The NetOASIS Software Co.' Founder/President 2006-01 to 2007-08 also exists in cdr-resume.json.",
+      "treatment": "Newest file used (2006-2007). The 2009-2017 span is probably a second, part-time phase or a different engagement. CONFIRM."
+    },
+    {
+      "id": "gsc-title-dates",
+      "employer": "genetic-savings-clone",
+      "detail": "resume.json: VP Engineering 2004-06 to 2006-04. cdr-resume.json: Senior Programmer/Architect 2004-08 to 2006-02.",
+      "treatment": "Newest file used. CONFIRM title; 'VP Engineering' vs 'Senior Programmer/Architect' is a material difference."
+    },
+    {
+      "id": "conversant-titles",
+      "employer": "conversant",
+      "detail": "resume.json: single role Manager, Software Engineering 2010-07 to 2020-03. cdr-resume.json splits it: Rich Media Architect 2010-07 to 2014-04, then Senior Software Engineering Manager 2014-04 to 2020-03.",
+      "treatment": "Titles combined with both noted; dates from newest file."
+    },
+    {
+      "id": "food-com-dates",
+      "employer": "food-com",
+      "detail": "resume.json: Web Architect 1998-04 to 2000-08. cdr-resume.json: Web Engineer 1999-01 to 2000-01.",
+      "treatment": "Newest file used. CONFIRM."
+    },
+    {
+      "id": "slip-net-presence",
+      "employer": "slip-net",
+      "detail": "Slip.net (1997-2000) is only in the 2020 file; The Financial Cafe (2000-08 to 2001-12) is only in the 2025 file. Slip.net 1997-01 to 2000-04 overlaps Food.com.",
+      "treatment": "Both included; Slip.net flagged as thin."
+    },
+    {
+      "id": "mindjet-title",
+      "employer": "mindjet",
+      "detail": "resume.json: Web Architect. cdr-resume.json: Senior Web Architect / Developer, 2007-09 to 2010-11 (end differs by ~4 months).",
+      "treatment": "Newest file used."
+    },
+    {
+      "id": "name-forms",
+      "employer": "conversant",
+      "detail": "Brief names 'Conversant / Mediaplex / ValueClick'; resume.json says 'Conversant, Inc.'; cdr-resume.json says 'Conversant (formerly Mediaplex)'. ValueClick is not in any resume file.",
+      "treatment": "'formerly Mediaplex / ValueClick' per brief; CONFIRM the ValueClick link."
+    }
+  ]
+}

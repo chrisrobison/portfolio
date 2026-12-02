@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+// portfolio — maintenance CLI. Zero dependencies; Node >= 18.
+// Read-only commands: validate, audit, match, select-projects, check-links, scan
+// Write commands (support --dry-run, show a diff first): generate, export-resume
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateSchema, checkCatalog } from './lib/validate.mjs';
+
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+export const PRIVATE_DIR = process.env.PORTFOLIO_PRIVATE_DIR || join(process.env.HOME || '', '.portfolio-private');
+const readJson = p => JSON.parse(readFileSync(p, 'utf8'));
+
+const commands = {
+  validate(args) {
+    const schema = readJson(join(ROOT, 'schema/project-catalog.schema.json'));
+    const taxonomy = readJson(join(ROOT, 'data/capabilities.json'));
+    const capabilityIds = new Set(taxonomy.capabilities.map(c => c.id));
+    const targets = [{ file: join(ROOT, 'data/projects.json'), isPublic: true }];
+    const priv = join(PRIVATE_DIR, 'catalog/projects.private.json');
+    if (args.includes('--private') && existsSync(priv)) targets.push({ file: priv, isPublic: false });
+    let failed = 0;
+    for (const t of targets) {
+      if (!existsSync(t.file)) { console.log(`skip (missing): ${t.file}`); continue; }
+      const cat = readJson(t.file);
+      const errs = validateSchema(cat, schema);
+      const sem = checkCatalog(cat, { capabilityIds, publicCatalog: t.isPublic, fileExists: p => existsSync(join(ROOT, p)) });
+      errs.push(...sem.errors);
+      console.log(`${t.isPublic ? 'public ' : 'private'} ${t.file.replace(process.env.HOME, '~')}: ${cat.projects.length} projects, ${errs.length} errors, ${sem.warnings.length} warnings`);
+      errs.forEach(e => console.log('  ERROR ' + e));
+      if (args.includes('--warnings')) sem.warnings.forEach(w => console.log('  warn  ' + w));
+      failed += errs.length;
+    }
+    return failed ? 1 : 0;
+  },
+};
+
+const [cmd, ...args] = process.argv.slice(2);
+if (!cmd || !commands[cmd]) {
+  console.log(`usage: portfolio <${Object.keys(commands).join('|')}> [--dry-run]`);
+  process.exit(cmd ? 2 : 0);
+}
+process.exit(commands[cmd](args) || 0);

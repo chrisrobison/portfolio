@@ -1,0 +1,7 @@
+# This directory is web-served. Only site/ and published data are meant to be public.
+# Tooling, docs and working notes must not be fetchable.
+Options -Indexes
+<FilesMatch "^\.(git|ht)|\.(md|mjs|sh)$|^portfolio$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/portfolio/(\.git|tools|docs|node_modules)(/|$)
