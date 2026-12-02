@@ -124,7 +124,7 @@
     {
       "id": "simple-software",
       "employer": "Simple Software, Inc.",
-      "title": "CEO / Founder (earlier file: Founder / Chief Software Architect)",
+      "title": "CEO / Founder",
       "start": "2006-04",
       "end": "2007-09",
       "location": "San Francisco, CA",
@@ -153,7 +153,7 @@
     {
       "id": "genetic-savings-clone",
       "employer": "Genetic Savings & Clone",
-      "title": "VP Engineering (earlier file: Senior Programmer/Architect)",
+      "title": "Senior Programmer/Architect, promoted to VP Engineering",
       "start": "2004-06",
       "end": "2006-04",
       "location": "Sausalito, CA",
@@ -285,24 +285,6 @@
   ],
   "discrepancies": [
     {
-      "id": "dht-end-date",
-      "employer": "d-harris-tours",
-      "detail": "resume.json (2025-12) lists the role as current ('present'). resume-20241020.json lists end 2024-12-31. cdr-resume.json (2020) lists 'present'.",
-      "treatment": "Displayed as 2020-present per newest file. CONFIRM with Christopher."
-    },
-    {
-      "id": "simple-software-dates",
-      "employer": "simple-software",
-      "detail": "resume.json: CEO/Founder 2006-04 to 2007-09. cdr-resume.json: 'Founder / Chief Software Architect' 2009-05 to 2017-06 (overlaps Conversant 2010-2020). Separate entry 'The NetOASIS Software Co.' Founder/President 2006-01 to 2007-08 also exists in cdr-resume.json.",
-      "treatment": "Newest file used (2006-2007). The 2009-2017 span is probably a second, part-time phase or a different engagement. CONFIRM."
-    },
-    {
-      "id": "gsc-title-dates",
-      "employer": "genetic-savings-clone",
-      "detail": "resume.json: VP Engineering 2004-06 to 2006-04. cdr-resume.json: Senior Programmer/Architect 2004-08 to 2006-02.",
-      "treatment": "Newest file used. CONFIRM title; 'VP Engineering' vs 'Senior Programmer/Architect' is a material difference."
-    },
-    {
       "id": "conversant-titles",
       "employer": "conversant",
       "detail": "resume.json: single role Manager, Software Engineering 2010-07 to 2020-03. cdr-resume.json splits it: Rich Media Architect 2010-07 to 2014-04, then Senior Software Engineering Manager 2014-04 to 2020-03.",
@@ -329,8 +311,31 @@
     {
       "id": "name-forms",
       "employer": "conversant",
-      "detail": "Brief names 'Conversant / Mediaplex / ValueClick'; resume.json says 'Conversant, Inc.'; cdr-resume.json says 'Conversant (formerly Mediaplex)'. ValueClick is not in any resume file.",
-      "treatment": "'formerly Mediaplex / ValueClick' per brief; CONFIRM the ValueClick link."
+      "detail": "Conversant is shown as 'formerly Mediaplex / ValueClick'. The ValueClick name came from the project brief, not from any resume file. My understanding (to confirm): Mediaplex was a ValueClick company and ValueClick later renamed itself Conversant.",
+      "treatment": "Kept 'formerly Mediaplex / ValueClick' pending confirmation; drop 'ValueClick' if your employer was never called that."
+    },
+    {
+      "id": "gsc-start-date",
+      "employer": "genetic-savings-clone",
+      "detail": "resume.json: 2004-06 to 2006-04. cdr-resume.json: 2004-08 to 2006-02. Promotion date to VP Engineering is not recorded anywhere.",
+      "treatment": "Newest file used (2004-06 to 2006-04). CONFIRM start/end months and promotion date."
+    }
+  ],
+  "resolved": [
+    {
+      "id": "dht-end-date",
+      "answer": "Still currently employed at D. Harris Tours (2020-03 to present).",
+      "by": "Christopher, 2026-12-02"
+    },
+    {
+      "id": "simple-software-dates",
+      "answer": "Simple Software ran 2006-04 to 2007-09. The 2009-2017 'Founder / Chief Software Architect' span in cdr-resume.json is superseded and is not displayed.",
+      "by": "Christopher, 2026-12-02"
+    },
+    {
+      "id": "gsc-title-dates",
+      "answer": "Started as Senior Programmer/Architect and was promoted to VP Engineering. Exact promotion date not given; start/end dates still need confirming (see gsc-start-date).",
+      "by": "Christopher, 2026-12-02"
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-02",
+  "caseStudies": [
+    {
+      "id": "d-harris-tours",
+      "title": "Running a bus company on software you built yourself",
+      "employer": "d-harris-tours",
+      "file": "content/case-studies/d-harris-tours.md",
+      "workType": "professional",
+      "capabilities": [
+        "business-process-automation",
+        "api-design",
+        "observability-reliability",
+        "fintech-payments",
+        "engineering-leadership"
+      ],
+      "verification": "partial-source-sample",
+      "sanitized": true
+    },
+    {
+      "id": "clonesoft",
+      "title": "CloneSoft: running a pet-cloning laboratory on a metadata-driven PHP framework",
+      "employer": "genetic-savings-clone",
+      "file": "content/case-studies/clonesoft.md",
+      "workType": "historical",
+      "capabilities": [
+        "business-process-automation",
+        "database-architecture",
+        "backend-engineering",
+        "engineering-leadership"
+      ],
+      "verification": "source-reviewed-not-executed",
+      "sanitized": true
+    }
+  ]
+}
