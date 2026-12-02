@@ -2,7 +2,7 @@
 // portfolio — maintenance CLI. Zero dependencies; Node >= 18.
 // Read-only commands: validate, audit, match, select-projects, check-links, scan
 // Write commands (support --dry-run, show a diff first): generate, export-resume
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSchema, checkCatalog } from './lib/validate.mjs';
@@ -32,6 +32,31 @@ const commands = {
       failed += errs.length;
     }
     return failed ? 1 : 0;
+  },
+
+  // Read-only: summarize catalog health. Use --out FILE to write Markdown (otherwise stdout).
+  audit(args) {
+    const pubF = join(ROOT, 'data/projects.json');
+    const privF = join(PRIVATE_DIR, 'catalog/projects.private.json');
+    const pub = readJson(pubF).projects.map(p => ({ ...p, _cat: 'public' }));
+    const priv = existsSync(privF) ? readJson(privF).projects.map(p => ({ ...p, _cat: 'private' })) : [];
+    const all = [...pub, ...priv].sort((a, b) => b.portfolioPriority - a.portfolioPriority);
+    const v = p => p.verification;
+    const flag = b => (b ? 'yes' : 'no');
+    const L = [];
+    L.push('# Portfolio audit (generated)', '', `Generated from the catalog; ${pub.length} public, ${priv.length} private. Do not edit by hand.`, '');
+    L.push('| Pri | Project | Catalog | Status | Depth | Src | Tests | Demo | Prod | Limitations |', '|---:|---|---|---|---:|:-:|:-:|:-:|:-:|---:|');
+    for (const p of all) L.push(`| ${p.portfolioPriority} | ${p.name} | ${p._cat} | ${p.status} | ${p.technicalDepth ?? '-'} | ${flag(v(p).sourceReviewed)} | ${flag(v(p).testsExecuted)} | ${flag(v(p).demoVerified)} | ${flag(v(p).productionVerified)} | ${(p.limitations || []).length} |`);
+    L.push('', '## Limitations by project', '');
+    for (const p of all) {
+      L.push(`### ${p.name} (${p._cat})`, v(p).testsStatus ? `Tests: ${v(p).testsStatus}` : '', '');
+      (p.limitations || []).forEach(x => L.push(`- ${x}`));
+      L.push('');
+    }
+    const out = args.indexOf('--out');
+    if (out >= 0) { writeFileSync(args[out + 1], L.join('\n') + '\n', { mode: 0o600 }); console.log(`wrote ${args[out + 1]}`); }
+    else console.log(L.join('\n'));
+    return 0;
   },
 };
 
