@@ -16,8 +16,8 @@ function fixture(files, privRepos = []) {
 
 test('leak scan flags email, phone, secret shapes and distinctive private repo names', () => {
   const { root, priv } = fixture({
-    'a.html': '<p>mail me at someone@corp-mail.test or call 415-555-0134</p>',
-    'b.json': '{"k":"AKIAABCDEFGHIJKLMNOP"}',
+    'a.html': '<p>mail me at someone' + '@corp-mail.test or call 415-555-' + '0134</p>',
+    'b.json': '{"k":"AKIA' + 'ABCDEFGHIJKLMNOP"}',
     'c.md': 'see secret-ledger-service for details',
   }, [{ name: 'secret-ledger-service', isPrivate: true }]);
   const kinds = leakScan(root, priv).findings.map(f => `${f.file}:${f.kind}`).sort();
