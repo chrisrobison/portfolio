@@ -7,6 +7,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSchema, checkCatalog } from './lib/validate.mjs';
 import { buildSite } from './lib/site.mjs';
+import { loadModel, analyze, formatReport } from './lib/match.mjs';
+import { exportResume, resumeMarkdown, selectForJob } from './lib/resume.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PRIVATE_DIR = process.env.PORTFOLIO_PRIVATE_DIR || join(process.env.HOME || '', '.portfolio-private');
@@ -84,7 +86,53 @@ const commands = {
     console.log(`${dry ? 'would write' : 'wrote'}: ${added} added, ${changed} changed, ${same} unchanged, ${stale.length} removed`);
     return 0;
   },
+
+  // Score a job description (file path, or - for stdin) against the evidence-backed catalog.
+  // Deterministic; no network. Flags: --json, --private (also use the private catalog), --out FILE.
+  match(args) {
+    const model = modelFor(args);
+    const r = analyze(readJd(args), model);
+    delete r._items;
+    emit(args, args.includes('--json') ? JSON.stringify(r, null, 2) + '\n' : formatReport(r));
+    return 0;
+  },
+
+  // Show which projects and role highlights would be selected for a job description.
+  'select-projects'(args) {
+    const model = modelFor(args);
+    const r = analyze(readJd(args), model);
+    const sel = selectForJob(model, r);
+    const L = [`# Selection for: ${r.title || '(untitled)'} (score ${r.score}, ${r.label})`, '', '## Projects'];
+    for (const p of r.recommendedProjects) L.push(`- ${p.name} [${p.status}] — covers ${p.covers.join(', ') || '—'}${p.caveats.length ? ` (${p.caveats.join('; ')})` : ''}`);
+    L.push('', '## Role highlights');
+    for (const x of sel.roles) { L.push(`- ${x.role.employer} (${x.role.title}): ${x.highlights.length} highlights, relevance ${x.relevance}`); }
+    emit(args, L.join('\n') + '\n');
+    return 0;
+  },
+
+  // Emit a tailored JSON Resume (or --format md). Without a JD file it exports the default master selection.
+  'export-resume'(args) {
+    const model = modelFor(args);
+    const file = args.find(a => !a.startsWith('--') && existsSync(a));
+    const r = exportResume(model, file ? readFileSync(file, 'utf8') : args.includes('-') ? readFileSync(0, 'utf8') : null, { privateDir: PRIVATE_DIR });
+    r.warnings.forEach(w => console.error('warning: ' + w));
+    emit(args, args.includes('--format') && args[args.indexOf('--format') + 1] === 'md' ? resumeMarkdown(r) : JSON.stringify(r.resume, null, 2) + '\n', 0o600);
+    return 0;
+  },
 };
+
+function modelFor(args) { return loadModel(ROOT, { privateDir: PRIVATE_DIR, includePrivate: args.includes('--private') }); }
+function readJd(args) {
+  const o = args.indexOf('--out');
+  const f = args.find((a, i) => !a.startsWith('--') && (o < 0 || i !== o + 1));
+  if (!f) { console.error('usage: portfolio match <job-description.txt | ->'); process.exit(2); }
+  return f === '-' ? readFileSync(0, 'utf8') : readFileSync(f, 'utf8');
+}
+// Output goes to stdout unless --out FILE is given (written 0600 because it may contain private data).
+function emit(args, text, mode = 0o600) {
+  const i = args.indexOf('--out');
+  if (i >= 0) { writeFileSync(args[i + 1], text, { mode }); console.error(`wrote ${args[i + 1]}`); } else process.stdout.write(text);
+}
 
 const [cmd, ...args] = process.argv.slice(2);
 if (!cmd || !commands[cmd]) {

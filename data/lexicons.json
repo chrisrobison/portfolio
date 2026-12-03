@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "note": "Generic vocabularies used to read job descriptions. They contain no employers. Each tech entry is [canonical, ...synonyms]; domain ids map to synonyms. The matcher decides what the candidate has from catalog evidence, never from these lists.",
+  "tech": [
+    [
+      "javascript",
+      "js",
+      "ecmascript",
+      "es modules"
+    ],
+    [
+      "typescript",
+      "ts"
+    ],
+    [
+      "python"
+    ],
+    [
+      "go",
+      "golang"
+    ],
+    [
+      "rust"
+    ],
+    [
+      "java"
+    ],
+    [
+      "kotlin"
+    ],
+    [
+      "swift"
+    ],
+    [
+      "c++",
+      "cpp"
+    ],
+    [
+      "c#",
+      "csharp",
+      ".net",
+      "dotnet"
+    ],
+    [
+      "ruby",
+      "rails",
+      "ruby on rails"
+    ],
+    [
+      "php"
+    ],
+    [
+      "scala"
+    ],
+    [
+      "elixir",
+      "erlang"
+    ],
+    [
+      "sql"
+    ],
+    [
+      "bash",
+      "shell scripting"
+    ],
+    [
+      "node.js",
+      "nodejs",
+      "node"
+    ],
+    [
+      "react",
+      "reactjs"
+    ],
+    [
+      "vue",
+      "vue.js"
+    ],
+    [
+      "angular"
+    ],
+    [
+      "svelte"
+    ],
+    [
+      "next.js",
+      "nextjs"
+    ],
+    [
+      "web components",
+      "custom elements",
+      "shadow dom"
+    ],
+    [
+      "html"
+    ],
+    [
+      "css"
+    ],
+    [
+      "webassembly",
+      "wasm"
+    ],
+    [
+      "webrtc"
+    ],
+    [
+      "websocket",
+      "websockets"
+    ],
+    [
+      "server-sent events",
+      "sse"
+    ],
+    [
+      "postgresql",
+      "postgres"
+    ],
+    [
+      "mysql",
+      "mariadb"
+    ],
+    [
+      "sqlite"
+    ],
+    [
+      "mongodb"
+    ],
+    [
+      "redis"
+    ],
+    [
+      "kafka"
+    ],
+    [
+      "rabbitmq"
+    ],
+    [
+      "elasticsearch",
+      "opensearch"
+    ],
+    [
+      "clickhouse"
+    ],
+    [
+      "dynamodb"
+    ],
+    [
+      "bigquery"
+    ],
+    [
+      "snowflake"
+    ],
+    [
+      "aws",
+      "amazon web services"
+    ],
+    [
+      "gcp",
+      "google cloud"
+    ],
+    [
+      "azure"
+    ],
+    [
+      "kubernetes",
+      "k8s"
+    ],
+    [
+      "docker",
+      "containers"
+    ],
+    [
+      "terraform"
+    ],
+    [
+      "ansible"
+    ],
+    [
+      "linux"
+    ],
+    [
+      "nginx"
+    ],
+    [
+      "apache"
+    ],
+    [
+      "cloudflare"
+    ],
+    [
+      "ci/cd",
+      "continuous integration",
+      "continuous delivery",
+      "github actions"
+    ],
+    [
+      "grpc"
+    ],
+    [
+      "rest",
+      "restful"
+    ],
+    [
+      "graphql"
+    ],
+    [
+      "openapi",
+      "swagger"
+    ],
+    [
+      "json-rpc"
+    ],
+    [
+      "mqtt"
+    ],
+    [
+      "oauth",
+      "oauth2",
+      "oidc",
+      "openid"
+    ],
+    [
+      "jwt"
+    ],
+    [
+      "sso",
+      "saml"
+    ],
+    [
+      "temporal"
+    ],
+    [
+      "airflow"
+    ],
+    [
+      "opentelemetry",
+      "otel"
+    ],
+    [
+      "prometheus"
+    ],
+    [
+      "grafana"
+    ],
+    [
+      "datadog"
+    ],
+    [
+      "sentry"
+    ],
+    [
+      "llm",
+      "llms",
+      "large language model",
+      "large language models"
+    ],
+    [
+      "rag",
+      "retrieval-augmented generation",
+      "retrieval augmented generation"
+    ],
+    [
+      "mcp",
+      "model context protocol"
+    ],
+    [
+      "openai"
+    ],
+    [
+      "anthropic",
+      "claude"
+    ],
+    [
+      "langchain"
+    ],
+    [
+      "embeddings",
+      "vector database",
+      "vector search"
+    ],
+    [
+      "speech-to-text",
+      "asr",
+      "speech recognition",
+      "stt"
+    ],
+    [
+      "text-to-speech",
+      "tts"
+    ],
+    [
+      "pytorch"
+    ],
+    [
+      "tensorflow"
+    ],
+    [
+      "twilio"
+    ],
+    [
+      "playwright",
+      "puppeteer",
+      "selenium"
+    ],
+    [
+      "electron"
+    ],
+    [
+      "ios"
+    ],
+    [
+      "android"
+    ],
+    [
+      "tailwind"
+    ],
+    [
+      "webpack",
+      "vite",
+      "esbuild"
+    ],
+    [
+      "git"
+    ],
+    [
+      "sdk",
+      "sdks",
+      "client library",
+      "client libraries"
+    ],
+    [
+      "monorepo"
+    ],
+    [
+      "microservices"
+    ],
+    [
+      "serverless",
+      "lambda",
+      "workers"
+    ],
+    [
+      "iot",
+      "embedded"
+    ],
+    [
+      "hardware",
+      "firmware"
+    ],
+    [
+      "bluetooth",
+      "ble"
+    ],
+    [
+      "rtos"
+    ],
+    [
+      "gps",
+      "telematics"
+    ]
+  ],
+  "domains": {
+    "ai-agents": [
+      "ai agent",
+      "ai agents",
+      "agentic",
+      "agent framework",
+      "llm",
+      "generative ai",
+      "gen ai",
+      "copilot",
+      "prompt engineering"
+    ],
+    "voice-speech": [
+      "voice ai",
+      "speech",
+      "voice agent",
+      "audio",
+      "transcription",
+      "conversational ai",
+      "telephony"
+    ],
+    "developer-tools": [
+      "developer tools",
+      "developer experience",
+      "devtools",
+      "developer platform",
+      "sdk",
+      "open source",
+      "open-source",
+      "cli",
+      "api platform"
+    ],
+    "fintech-payments": [
+      "payments",
+      "fintech",
+      "financial services",
+      "banking",
+      "billing",
+      "invoicing",
+      "ledger",
+      "money movement"
+    ],
+    "adtech": [
+      "advertising",
+      "ad tech",
+      "adtech",
+      "ad serving",
+      "programmatic",
+      "marketing technology",
+      "martech"
+    ],
+    "logistics-transportation": [
+      "logistics",
+      "transportation",
+      "fleet",
+      "telematics",
+      "supply chain",
+      "freight",
+      "mobility",
+      "dispatch",
+      "routing"
+    ],
+    "iot-hardware": [
+      "iot",
+      "internet of things",
+      "sensors",
+      "connected devices",
+      "physical operations",
+      "hardware"
+    ],
+    "enterprise-saas": [
+      "saas",
+      "b2b",
+      "multi-tenant",
+      "enterprise software",
+      "workflow automation",
+      "crm",
+      "erp"
+    ],
+    "data-analytics": [
+      "data platform",
+      "analytics",
+      "business intelligence",
+      "spreadsheet",
+      "data warehouse",
+      "etl",
+      "data pipeline"
+    ],
+    "browser-web-platform": [
+      "web platform",
+      "browser",
+      "web standards",
+      "open web",
+      "privacy",
+      "firefox"
+    ],
+    "collaboration-productivity": [
+      "collaboration",
+      "productivity",
+      "mind map",
+      "knowledge management",
+      "document",
+      "real-time collaboration"
+    ],
+    "media-entertainment": [
+      "media",
+      "streaming",
+      "video",
+      "music",
+      "live events",
+      "ticketing",
+      "entertainment",
+      "venues"
+    ],
+    "healthcare-biotech": [
+      "healthcare",
+      "health tech",
+      "biotech",
+      "genetics",
+      "clinical",
+      "life sciences"
+    ],
+    "ecommerce-marketplaces": [
+      "e-commerce",
+      "ecommerce",
+      "marketplace",
+      "retail",
+      "checkout",
+      "storefront"
+    ],
+    "security-identity": [
+      "identity and access",
+      "authentication",
+      "authorization",
+      "zero trust",
+      "cybersecurity",
+      "application security",
+      "compliance",
+      "soc 2"
+    ],
+    "education": [
+      "education",
+      "edtech",
+      "learning",
+      "students",
+      "curriculum"
+    ],
+    "blockchain": [
+      "blockchain",
+      "crypto",
+      "stellar",
+      "web3",
+      "smart contract",
+      "smart contracts"
+    ]
+  }
+}

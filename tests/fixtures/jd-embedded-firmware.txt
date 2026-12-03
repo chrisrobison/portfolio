@@ -1,0 +1,10 @@
+Title: Senior Firmware Engineer
+Location: On-site in Austin, TX.
+
+Requirements
+- 5+ years of embedded C and RTOS firmware experience; Bluetooth Low Energy.
+- Bachelor's degree in Electrical Engineering required.
+- Active security clearance required.
+
+Nice to have
+- Experience with Zephyr.

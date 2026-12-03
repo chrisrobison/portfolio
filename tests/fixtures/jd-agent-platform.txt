@@ -1,0 +1,19 @@
+Title: Staff Software Engineer, Agent Platform
+
+About us
+We build developer tools for teams shipping AI agents. We are a remote-friendly company.
+
+What you'll do
+- Design the runtime that executes LLM agent workflows with retries, cancellation and human approval steps.
+- Build SDKs and public APIs for developers.
+- Own observability and reliability for a distributed system.
+
+Requirements
+- 10+ years of software engineering experience.
+- Strong experience with TypeScript, Node.js and distributed systems.
+- Experience designing APIs and SDKs; WebSocket or server-sent events for real-time streaming.
+- Bachelor's degree in Computer Science or equivalent experience.
+
+Nice to have
+- Experience with Rust, Kubernetes, MCP (Model Context Protocol) or Temporal.
+- Open-source contributions.
