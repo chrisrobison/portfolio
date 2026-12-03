@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running a bus company on software you built yourself · Christopher Robison</title>
+<meta name="description" content="Sanitized case study: Running a bus company on software you built yourself">
+<link rel="canonical" href="https://cdr2.com/case-studies/d-harris-tours/">
+<meta property="og:title" content="Running a bus company on software you built yourself">
+<meta property="og:description" content="Sanitized case study: Running a bus company on software you built yourself">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/">Projects</a><a href="../../case-studies/" aria-current="page">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Case studies</a> / d-harris-tours</p><article class="prose"><h1>Running a bus company on software you built yourself</h1>
+<p><strong>D. Harris Tours · Chief Technology Officer · 2020 – present</strong> Sanitized case study. The source code is private and proprietary, and nothing here contains customer, driver, vehicle or financial data.</p>
+<h2>The problem</h2>
+<p>D. Harris Tours is a San Francisco Bay Area charter-bus and accessible-transportation operator. When Christopher joined as CTO the business ran on manual quoting, scheduling and billing. Every trip needed a quote, a bus, a driver, a confirmation, a payment and an invoice, and each step lived in someone's head or a spreadsheet.</p>
+<h2>What was built</h2>
+<p>A single custom web platform, written in PHP, that follows a trip from first inquiry to paid invoice:</p>
+<ul><li><strong>Quote and trip requests.</strong> Customers request trips and view quotes in a web portal.</li><li><strong>Scheduling and dispatch.</strong> Buses and drivers are assigned to jobs; drivers see their own jobs.</li><li><strong>Fleet telematics.</strong> Scripts integrate with a commercial fleet-telematics service (Samsara) for driver logs and live GPS vehicle positions, shown on a live map.</li><li><strong>Customer and driver portal API.</strong> A server API exposes bus locations, driver jobs, outstanding and overdue items, invoices, trip reports and employee reports to the portal.</li><li><strong>Invoicing and payment collection.</strong> Trips roll up into invoices per customer account, and the trip pages include payment updates.</li><li><strong>Payroll.</strong> A time-clock application processes payroll for drivers and staff.</li></ul>
+<p>A separate push-to-talk voice system for dispatch-to-driver communication was prototyped as an independent project (see the PTT System entry in the project explorer).</p>
+<h2>What the code review confirmed</h2>
+<p>The platform's source was reviewed on 2026-12-02 by sampling seven first-party files through the GitHub API: the telematics scripts, the portal API, the trip request and quote pages, and the payroll script. The review inspected structure, function names and integration points. It did <strong>not</strong> execute the code, run tests or test the production system.</p>
+<h2>Reported outcomes</h2>
+<p>These come from Christopher's resume and have not been independently verified:</p>
+<ul><li>The fleet grew from 2 to 14 buses during his tenure.</li><li>Yearly revenue is reported to have grown from roughly $500k to more than $3M.</li><li>AI-driven trip and route optimization is reported to have raised bus and driver utilization and daily revenue by about 30% with no added overhead.</li><li>Quoting, fulfillment and invoicing were redesigned around the platform, and trip, driver-confirmation and maintenance notifications were automated by email and SMS.</li></ul>
+<p>The sampled code did not contain a route-optimization module or an SMS/email notification module. Those capabilities may live in files that were not sampled, so they are listed as reported, not demonstrated.</p>
+<h2>Engineering notes</h2>
+<ul><li><strong>One system instead of many tools.</strong> Quoting, dispatch, billing and payroll share one data model, so a quote becomes a trip, then an invoice, without re-entry.</li><li><strong>Integrate, don't rebuild.</strong> GPS and driver logs come from an existing telematics service rather than custom hardware work.</li><li><strong>Pragmatic stack.</strong> Server-rendered PHP and plain JavaScript keep a small business's platform cheap to run and easy for one engineer to maintain.</li></ul>
+<h2>Honest limitations</h2>
+<ul><li>The repository is an accumulated web-root with years of unrelated tools, vendored libraries and customer-document folders. It is unsuitable for publication and would need a clean extraction.</li><li>Only a sample of first-party code was reviewed, and there is no automated test suite in the files examined.</li></ul>
+<h2>Capabilities demonstrated</h2>
+<p>Business process automation · Customer/driver portal and API design · Fleet telematics integration · Payments and invoicing workflows · Engineering leadership of a small operation</p></article>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandBrief · Christopher Robison</title>
+<meta name="description" content="Booking-oriented artist intelligence reports built by aggregating public music data sources into a deterministic score.">
+<link rel="canonical" href="https://cdr2.com/projects/bandbrief/">
+<meta property="og:title" content="BandBrief">
+<meta property="og:description" content="Booking-oriented artist intelligence reports built by aggregating public music data sources into a deterministic score.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / BandBrief</p>
+<h1>BandBrief</h1>
+<p class="lede">Booking-oriented artist intelligence reports built by aggregating public music data sources into a deterministic score.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">SQL</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>Plain PHP API and Web Components front end that resolves an artist across Spotify, Last.fm, MusicBrainz, Wikipedia, Reddit, Bandcamp and Bandsintown, normalizes the signals, scores them across seven dimensions and stores provenance-tagged snapshots for a booking report.</p>
+<p><a href="https://github.com/chrisrobison/bandbrief">chrisrobison/bandbrief</a></p>
+
+<h2>Problem</h2><p>Bookers need a quick, evidence-backed read on whether an unfamiliar band can draw, without opening a dozen sites.</p>
+<h2>Highlights</h2><ul><li>Seven source adapters return a common envelope (source, collection_method, status, confidence, fetched_at, payload, errors).</li><li>Deterministic seven-dimension scorer (reach, momentum, engagement, release activity, community, live activity, credibility) with coverage-aware confidence.</li><li>Source snapshots persist provenance for later audit.</li></ul>
+<h2>Architecture</h2><p>public/api.php routes to ArtistsApi/ReportsApi; Resolver identifies the artist, adapters fetch, a normalizer feeds Scorer, and ReportService/ReportBuilder produce the structured report persisted via repositories.</p><h3>Components</h3><ul><li>app/Adapters/*</li><li>app/Services/Resolver.php</li><li>app/Scoring/Scorer.php</li><li>app/Services/ReportService.php (1439 lines)</li><li>app/Repositories/*</li><li>public/assets/js/components/*</li></ul><h3>Design decisions</h3><ul><li>Every adapter degrades to partial data instead of failing the report when credentials are missing.</li></ul><h3>Tradeoffs</h3><ul><li>Bandcamp adapter relies on HTML scraping, which is fragile.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Reducing score clustering across heterogeneous source metrics (commit history shows variance widening).</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>core</td><td><a href="#ev-bb-scorer">bb-scorer</a>, <a href="#ev-bb-adapters">bb-adapters</a></td></tr>
+<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-bb-adapters">bb-adapters</a></td></tr>
+<tr><td><a href="../?cap=business-process-automation">Business process automation</a></td><td>minor</td><td><a href="#ev-bb-scorer">bb-scorer</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No tests in repo. php -l over tracked PHP files: 0 syntax errors.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read Scorer structure, adapter list and README; adapters not exercised against live APIs.</p>
+<h2>Limitations</h2><ul><li>No automated tests.</li><li>Scoring weights are heuristic and not validated against real attendance or booking outcomes.</li><li>Bandcamp scraping may violate site terms or break.</li></ul>
+
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-bb-scorer"><td>Seven private score* methods, log scaling and coverage scoring.</td><td><a class="mono" href="https://github.com/chrisrobison/bandbrief/blob/HEAD/app/Scoring/Scorer.php">app/Scoring/Scorer.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-bb-adapters"><td>Seven source adapters (Spotify, Last.fm, MusicBrainz, Wikipedia, Reddit, Bandcamp, Bandsintown) under app/Adapters.</td><td><a class="mono" href="https://github.com/chrisrobison/bandbrief/blob/HEAD/app/Adapters/BaseAdapter.php">app/Adapters/BaseAdapter.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-bb-schema"><td>Snapshot provenance migration alongside sql/schema.sql.</td><td><a class="mono" href="https://github.com/chrisrobison/bandbrief/blob/HEAD/sql/migrations/20260412_source_snapshot_provenance.sql">sql/migrations/20260412_source_snapshot_provenance.sql</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../panicbooking/">Panic Booking</a></li><li><a href="../panic-backstage/">Panic Backstage</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Orchestrator (Multi-Agent WebLLM) · Christopher Robison</title>
+<meta name="description" content="Early browser-only multi-agent experiment: SharedWorker model host, streaming telemetry and Web Component timeline/graph UI.">
+<link rel="canonical" href="https://cdr2.com/projects/agent-orchestrator/">
+<meta property="og:title" content="Agent Orchestrator (Multi-Agent WebLLM)">
+<meta property="og:description" content="Early browser-only multi-agent experiment: SharedWorker model host, streaming telemetry and Web Component timeline/graph UI.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Agent Orchestrator (Multi-Agent WebLLM)</p>
+<h1>Agent Orchestrator (Multi-Agent WebLLM)</h1>
+<p class="lede">Early browser-only multi-agent experiment: SharedWorker model host, streaming telemetry and Web Component timeline/graph UI.</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li></ul>
+<p>A small ES-module framework with a SharedWorker that hosts a WebLLM or OpenAI-compatible backend and streams tokens, a TelemetryBus, an Agent/Orchestrator pair running planner, coder and critic, and three visualization components. Written over four days in September 2025.</p>
+<p><a href="https://github.com/chrisrobison/agent-orchestrator">chrisrobison/agent-orchestrator</a></p>
+
+<h2>Problem</h2><p>Run several cooperating LLM agents in the browser, share one model instance across tabs, and make their message flow visible.</p>
+<h2>Highlights</h2><ul><li>SharedWorker hosts the model once and streams tokens to clients; cancel messages abort the active generator or fetch</li><li>TelemetryBus mirrors events across tabs via BroadcastChannel</li><li>Switchable backend: local WebLLM or an OpenAI-compatible endpoint with SSE parsing</li><li>SVG agent graph, timeline and inspector Web Components</li></ul>
+<h2>Architecture</h2><p>ModelHostClient talks to a SharedWorker (model-host.js) that lazily creates a WebLLM engine or proxies to an external OpenAI-compatible endpoint, forwarding tokens as messages. Agent wraps the client and emits telemetry; Orchestrator drives a planner, coder, critic loop. A separate CAN-bus SharedWorker provides pub/sub with a 200-event replay buffer for a demo orchestrator.</p><h3>Components</h3><ul><li>core/model-host.js</li><li>core/index.js (TelemetryBus, ModelHostClient, Agent, Orchestrator)</li><li>core/can-bus.js</li><li>app/agent-component.js (plugin permission check against a global allow list)</li><li>ui/agent-graph.js, agent-timeline.js, agent-inspector.js</li><li>server/proxy.php OpenAI streaming proxy</li></ul><h3>Design decisions</h3><ul><li>One shared model instance per origin through a SharedWorker</li><li>Telemetry as the sole interface between runtime and visualization</li></ul><h3>Tradeoffs</h3><ul><li>Absolute /agent/ import paths tie it to one deployment layout</li><li>External backend API key is passed from page to worker</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
+  UI[Web Components] --&gt; O[Orchestrator]
+  O --&gt; A[Agent]
+  A --&gt; C[ModelHostClient]
+  C &lt;--&gt; W[SharedWorker model host]
+  W --&gt; L[WebLLM engine]
+  W --&gt; X[External OpenAI-compatible API]
+  A --&gt; T[TelemetryBus + BroadcastChannel]
+  T --&gt; UI</code></pre></details>
+<h2>Engineering challenges</h2><ul><li>Cancelling streaming generation across a worker boundary</li><li>Supporting both SSE and chunked JSON from external backends</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-model-host">model-host</a>, <a href="#ev-orchestrator">orchestrator</a></td></tr>
+<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-ui-components">ui-components</a></td></tr>
+<tr><td><a href="../?cap=observability-reliability">Observability &amp; reliability</a></td><td>minor</td><td><a href="#ev-telemetry-bus">telemetry-bus</a></td></tr>
+<tr><td><a href="../?cap=event-driven-architecture">Event-driven architecture</a></td><td>minor</td><td><a href="#ev-can-bus">can-bus</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No test suite; tools/ holds headless run helpers requiring a browser and server.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">core/index.js passes node --check but contains outputs[f`coder@${iter+1}`], a tagged template calling an undefined function f, which would throw a ReferenceError at runtime when Orchestrator.run reaches a coder step; the error is caught and handled as a coder failure. The demo path in app/main.js calls orch.run, so the planner/coder/critic loop is likely broken as committed. Not executed in a browser.</p>
+<h2>Limitations</h2><ul><li>Likely runtime bug in Orchestrator.run (undefined f template tag)</li><li>No tests and no LICENSE file though README refers to one</li><li>Roadmap items (multi-tab model sharing via BroadcastChannel, service-worker weight caching) are not implemented</li><li>Single orchestration flow, no DAG or retry semantics</li><li>Repository commits a Python virtualenv and about 18MB of vendored WebLLM</li></ul>
+<h2>Security notes</h2><ul><li>External backend API key travels from page to worker; PHP proxy reads a server-side key</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-model-host"><td>SharedWorker with local WebLLM and external SSE backend, token streaming via postMessage, cancel via generator.return or AbortController</td><td><a class="mono" href="https://github.com/chrisrobison/agent-orchestrator/blob/HEAD/core/model-host.js">core/model-host.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-orchestrator"><td>Orchestrator planner/coder/critic loop with recovery attempts; contains undefined-function tagged template f`coder@...` at lines 168 and 192</td><td><a class="mono" href="https://github.com/chrisrobison/agent-orchestrator/blob/HEAD/core/index.js#L168">core/index.js#L168</a></td><td>Verified in source</td></tr>
+<tr id="ev-telemetry-bus"><td>TelemetryBus with BroadcastChannel mirroring and origin filtering</td><td><a class="mono" href="https://github.com/chrisrobison/agent-orchestrator/blob/HEAD/core/index.js">core/index.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-can-bus"><td>SharedWorker pub/sub with typed subscriptions and 200-event replay</td><td><a class="mono" href="https://github.com/chrisrobison/agent-orchestrator/blob/HEAD/core/can-bus.js">core/can-bus.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-ui-components"><td>Custom elements agent-graph, agent-timeline, agent-inspector</td><td><a class="mono" href="https://github.com/chrisrobison/agent-orchestrator/blob/HEAD/ui/agent-graph.js">ui/agent-graph.js</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../mindgraph/">MindGraph AI</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

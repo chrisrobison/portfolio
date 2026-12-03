@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindGraph AI · Christopher Robison</title>
+<meta name="description" content="Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates.">
+<link rel="canonical" href="https://cdr2.com/projects/mindgraph/">
+<meta property="og:title" content="MindGraph AI">
+<meta property="og:description" content="Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / MindGraph AI</p>
+<h1>MindGraph AI</h1>
+<p class="lede">Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A framework-free web app where users build graphs of typed nodes and semantically typed edges, then run them. A planner computes readiness, dependency order and cycles; a runtime service executes nodes with retry/backoff, bounded parallelism, cancellation and upstream-failure propagation, using in-browser WebLLM, a mock runtime, or an optional stateless cloud proxy.</p>
+<p><a href="https://github.com/chrisrobison/mindgraph">chrisrobison/mindgraph</a></p>
+<h2>Overview</h2><p>Plain ES modules and custom elements with a PAN event bus; stores own graph state and mutation. Execution plans, run traces and planner snapshots are persisted into the graph document. Human-approval checkpoint nodes pause a run and are resolved through an IndexedDB-backed store and a standalone approval page synced over BroadcastChannel.</p>
+<h2>Problem</h2><p>Operational AI workflows are hard to inspect: dependencies are implicit, failures cascade silently, and sending prompts to a hosted model is not always acceptable. MindGraph makes the workflow an explicit typed graph with a visible planner, and defaults to on-device inference.</p>
+<h2>Highlights</h2><ul><li>Typed node roles with input/output port contracts and semantic edge types validated at create/update time</li><li>Execution planner derives readiness, upstream dependencies, subtree scope, stale-rerun hints and detects dependency cycles with a DFS</li><li>Runtime applies per-node retry with exponential backoff, cancellation via AbortController, fail-fast, and skips downstream nodes after an upstream failure</li><li>Batch runner schedules independent branches in parallel with a concurrency limit clamped to 1-8 (default 2)</li><li>Human-approval checkpoints persisted in IndexedDB and resolved cross-tab via BroadcastChannel</li><li>231 tests executed and passing with node --test (no dependencies needed)</li></ul>
+<h2>Architecture</h2><p>Components publish intent events on a PAN bus; stores own mutation (graph-store canonical, ui-store UI-only, persistence-store autosave to localStorage, checkpoint-store in IndexedDB). RuntimeService subscribes to run/cancel requests, asks the planner for a plan, and dispatches nodes to one of three adapters (mock, WebLLM, HTTP edge proxy).</p><h3>Components</h3><ul><li>graph-semantics and graph-document (contracts, validation)</li><li>graph-migrations (versioned document schema)</li><li>execution-planner (readiness, order, cycles, subtree, stale hints)</li><li>runtime-service (retry/backoff, cancel, propagation)</li><li>plan-batch-runner (bounded branch parallelism)</li><li>mock, WebLLM and HTTP agent runtimes</li><li>checkpoint-store, checkpoint-executor and approval.html</li><li>runtime-audit-store (capped planner snapshots and run traces in document metadata)</li><li>edge/llm-proxy.mjs (stateless OpenAI/Anthropic/Gemini proxy)</li><li>u2os-bridge-client (WebSocket bridge to U2OS with reconnect backoff)</li></ul><h3>Design decisions</h3><ul><li>Components never mutate shared graph state; they publish intents that stores validate</li><li>Default inference is on-device WebLLM; cloud is an opt-in stateless proxy so keys stay out of the page persistence by default</li><li>Run traces and planner snapshots live inside the saved document for replay/debug</li><li>Concurrency limit is clamped so branch parallelism cannot overwhelm a local GPU model</li></ul><h3>Tradeoffs</h3><ul><li>Everything runs in one browser tab, so there is no durable execution: a page reload loses in-flight runs and pending approval promises</li><li>Contracts are lightweight, not full JSON Schema</li><li>WebLLM is loaded from a CDN (esm.run) and models are multi-gigabyte first downloads</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
+  UI[Web Components] --&gt;|*.requested events| BUS[PAN bus]
+  BUS --&gt; RS[RuntimeService]
+  RS --&gt; PL[Execution planner]
+  RS --&gt; BR[Batch runner]
+  BR --&gt; AD{Adapter}
+  AD --&gt; M[Mock]
+  AD --&gt; W[WebLLM / WebGPU]
+  AD --&gt; H[HTTP edge proxy]
+  H --&gt; C[OpenAI / Anthropic / Gemini]
+  RS --&gt; CK[Checkpoint store IndexedDB]
+  RS --&gt; AU[Audit traces in graph metadata]</code></pre></details>
+<h2>Engineering challenges</h2><ul><li>Keeping planner results, batch scheduling and cancellation consistent when nodes fail mid-batch</li><li>Making human approval work across tabs without a backend</li><li>Falling back gracefully when WebGPU is unavailable</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=workflow-orchestration">Workflow orchestration</a></td><td>core</td><td><a href="#ev-planner-cycles">planner-cycles</a>, <a href="#ev-runtime-retry-cancel">runtime-retry-cancel</a>, <a href="#ev-batch-runner">batch-runner</a></td></tr>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>core</td><td><a href="#ev-webllm-engine">webllm-engine</a>, <a href="#ev-llm-proxy">llm-proxy</a>, <a href="#ev-node-contracts">node-contracts</a></td></tr>
+<tr><td><a href="../?cap=human-in-the-loop">Human-in-the-loop systems</a></td><td>core</td><td><a href="#ev-checkpoint-store">checkpoint-store</a>, <a href="#ev-checkpoint-executor">checkpoint-executor</a></td></tr>
+<tr><td><a href="../?cap=local-first">Local-first applications</a></td><td>supporting</td><td><a href="#ev-webllm-engine">webllm-engine</a>, <a href="#ev-checkpoint-store">checkpoint-store</a></td></tr>
+<tr><td><a href="../?cap=observability-reliability">Observability &amp; reliability</a></td><td>supporting</td><td><a href="#ev-runtime-retry-cancel">runtime-retry-cancel</a>, <a href="#ev-audit-store">audit-store</a></td></tr>
+<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-readme-architecture">readme-architecture</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-readme-architecture">readme-architecture</a></td></tr>
+<tr><td><a href="../?cap=event-driven-architecture">Event-driven architecture</a></td><td>supporting</td><td><a href="#ev-readme-architecture">readme-architecture</a></td></tr>
+<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>minor</td><td><a href="#ev-checkpoint-store">checkpoint-store</a>, <a href="#ev-migrations">migrations</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>Yes — Ran `node --test tests/*.test.mjs` (no install needed): 231 tests, 231 pass, 0 fail, about 8 seconds. Tests cover planner fixtures, batch runner, graph semantics, migrations, graph store, WebLLM runtime (mocked), PAN bus and run-session model.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">UI and WebGPU inference were not run in a browser. No Temporal or durable-execution recovery exists in source.</p>
+<h2>Limitations</h2><ul><li>No durable execution: runs, backoff timers and pending approval promises live in tab memory; the IndexedDB approval record survives a reload but nothing resumes the run</li><li>Graph autosave and the workflow library use localStorage; IndexedDB is used only for approval checkpoints</li><li>Both schema migrations are placeholders, so migration logic is untested against real schema changes</li><li>Human-approval checkpoint execution is implemented in the mock runtime only; WebLLM/HTTP runtimes have no checkpoint handling in source</li><li>Planner recomputes in memory; contracts are not full JSON Schema</li><li>No LICENSE file in the repository</li><li>WebLLM loaded from a CDN, so first load needs network access</li></ul>
+<h2>Security notes</h2><ul><li>Provider API keys are session-only by default; persistence requires an explicit opt-in per README</li><li>Edge proxy CORS defaults to * unless ALLOWED_ORIGINS is set; bearer auth is optional</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-node-contracts"><td>Node roles, ports and edge contracts (sourcePort, targetPort, payloadType, required, schema) normalized and validated</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/core/graph-semantics.js">js/core/graph-semantics.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-planner-cycles"><td>detectCycles DFS over execution edges; nodes in cycles get a blocked reason; plan also computes readiness, upstream deps, order</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/runtime/execution-planner.js#L82">js/runtime/execution-planner.js#L82</a></td><td>Verified in source</td></tr>
+<tr id="ev-runtime-retry-cancel"><td>Per-node retry loop with backoff = retryBackoffMs * factor^(attempt-1) (defaults 2 attempts, 350ms, 1.7x), AbortController cancellation, trace events per attempt, fail-fast policy</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/runtime/runtime-service.js">js/runtime/runtime-service.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-batch-runner"><td>Dependency-counting ready queue, in-flight map, concurrency limit clamped 1-8, skips downstream of failed nodes, fail-fast stop</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/runtime/plan-batch-runner.js">js/runtime/plan-batch-runner.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-checkpoint-store"><td>IndexedDB database mindgraph-checkpoints (v1) storing approval records, with BroadcastChannel decision sync</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/store/checkpoint-store.js">js/store/checkpoint-store.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-checkpoint-executor"><td>Creates pending approval promise and token; IDB write is best-effort; only the mock runtime calls it (grep shows no use in WebLLM/HTTP runtimes)</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/runtime/checkpoint-executor.js">js/runtime/checkpoint-executor.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-migrations"><td>Schema version 3 with ordered one-step migrations, but both existing migrations are identity placeholders; future versions fail with a structured error</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/core/graph-migrations.js">js/core/graph-migrations.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-audit-store"><td>Capped planner snapshots and run traces written to document.metadata.executionAudit</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/runtime/runtime-audit-store.js">js/runtime/runtime-audit-store.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-webllm-engine"><td>WebGPU detection and WebLLM engine loaded from esm.run CDN; mock fallback when WebGPU missing (runtime-service.js)</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/js/runtime/webllm-engine.js">js/runtime/webllm-engine.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-llm-proxy"><td>Stateless POST /api/llm proxy with OpenAI, Anthropic and Gemini adapters, optional bearer token, configurable CORS</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/edge/llm-proxy.mjs">edge/llm-proxy.mjs</a></td><td>Verified in source</td></tr>
+<tr id="ev-tests-run"><td>node --test tests/*.test.mjs: 231 pass, 0 fail</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/tests/">tests/</a></td><td>Verified by running it</td></tr>
+<tr id="ev-readme-architecture"><td>Custom elements, ES modules, no build step, PAN event bus and store ownership model</td><td><a class="mono" href="https://github.com/chrisrobison/mindgraph/blob/HEAD/README.md">README.md</a></td><td>Stated in README only</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../u2os/">U2OS</a></li><li><a href="../agent-orchestrator/">Agent Orchestrator (Multi-Agent WebLLM)</a></li><li><a href="../cv2job/">cv2job</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

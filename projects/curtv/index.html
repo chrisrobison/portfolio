@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CURTV (crvideo) · Christopher Robison</title>
+<meta name="description" content="Self-hosted always-on 'TV station': wall-clock-synchronised channels compiled from catalogs, with a guide and editorial admin.">
+<link rel="canonical" href="https://cdr2.com/projects/curtv/">
+<meta property="og:title" content="CURTV (crvideo)">
+<meta property="og:description" content="Self-hosted always-on 'TV station': wall-clock-synchronised channels compiled from catalogs, with a guide and editorial admin.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / CURTV (crvideo)</p>
+<h1>CURTV (crvideo)</h1>
+<p class="lede">Self-hosted always-on 'TV station': wall-clock-synchronised channels compiled from catalogs, with a guide and editorial admin.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li><li class="badge ">JSON</li></ul>
+<p>A no-build PHP and ES-module system that turns Internet Archive and YouTube catalogs into looping channels. A PHP compiler (publish.php) flattens recurring series programming into absolute-timestamp schedules; the browser derives what is airing from the wall clock, so every viewer sees the same program without server-side playback state. Includes a cable-style guide, continuity cards, bump interstitials, an optional AI announcer pipeline and an admin UI that has no access control.</p>
+<p><a href="https://github.com/chrisrobison/crvideo">chrisrobison/crvideo</a></p>
+<h2>Overview</h2><p>Channels are folders (meta, catalog, programming, continuity, schedule JSON). channels/publish.php compiles daily/weekly/monthly recurrence, deterministic episode rotation, multi-episode packing, soft/hard boundaries and gap filling into schedule.json. broadcast.js builds the timeline and EPG, corrects clock skew from the server Date header, re-seeks on drift above 3 s, and retries failed loads up to five times per program. Adapters play HTML5 video (Internet Archive files) or the official YouTube IFrame API. The legacy USTV channel uses a clock-synced player over a Google Drive playlist with a cron cache downloader. Importers (ia-import, youtube-import) mark new episodes as candidates until approved in the admin UI.</p>
+<h2>Problem</h2><p>Create a lean-back, scheduled TV experience from existing online video catalogs where all viewers share the same live point, without a streaming server or per-viewer state.</p>
+<h2>Highlights</h2><ul><li>Wall-clock-anchored channels: viewers compute the same airing and offset locally; clock-skew correction, drift re-seek and bounded retries; no server playback state.</li><li>PHP schedule compiler with recurrence, deterministic episode rotation, multi-episode packing, boundary rules and gap filling; 158 PHP tests pass.</li><li>Cable-style guide with program-level EPG, continuity 'Up Next' cards, filler scenes and bump interstitials as dependency-free custom elements.</li><li>Editorial approval gate: imported episodes stay 'candidate' until approved; only approved episodes are schedulable.</li><li>510 PHP tests and 236 Node tests pass in a scratch copy of the repo.</li></ul>
+<h2>Architecture</h2><p>Static, build-free client plus PHP CLI/endpoint tooling. Schedule files are the contract: publish.php compiles programming rules to flat absolute-time schedule.json; the player resolves 'what is on now' purely from the wall clock. Media is not hosted as a stream: it comes from provider embeds (YouTube), directly hosted/Internet Archive files, or a cron-cached Drive copy for the legacy channel.</p><h3>Components</h3><ul><li>channels/broadcast.js (timeline, EPG, BroadcastPlayer)</li><li>channels/player-adapters.js (HTML5 and YouTube adapters, backoff, drift)</li><li>channels/player-view.js (&lt;cr-channel-player&gt;)</li><li>channels/publish.php + publish/src (compiler)</li><li>channels/continuity-card.js, filler.js, bump-player.js</li><li>channels/announcer (AI script + TTS pipeline)</li><li>ia-import/, youtube-import/ (catalog importers)</li><li>scheduler/ + server/*-admin.php (CURTV Admin)</li><li>sync-player.html (legacy USTV clock-synced player)</li><li>vendor/larc/pan.js (vendored page bus)</li></ul><h3>Design decisions</h3><ul><li>Determinism: no Math.random or per-viewer timezone in scheduling; selection happens once at publish time.</li><li>Compile programming rules to a flat schedule so the player needs no knowledge of recurrence.</li><li>Import never publishes: new episodes are candidates.</li><li>Use official embed APIs rather than re-streaming provider content.</li></ul><h3>Tradeoffs</h3><ul><li>Accuracy depends on viewer clock and provider seek precision; drift tolerance is 3 s.</li><li>Large generated schedule JSON files (2 MB+) are committed to the repo.</li><li>Admin endpoints deliberately have no authentication.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Making all viewers share a live point across HTML5 and YouTube players with autoplay restrictions and buffering drift.</li><li>Compiling recurring programs across DST boundaries deterministically and idempotently.</li><li>Avoiding dead air with slate, filler and continuity fallbacks.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=media-streaming">Media streaming</a></td><td>core</td><td><a href="#ev-curtv-broadcast-sync">curtv-broadcast-sync</a>, <a href="#ev-curtv-adapters">curtv-adapters</a>, <a href="#ev-curtv-delivery">curtv-delivery</a></td></tr>
+<tr><td><a href="../?cap=workflow-orchestration">Workflow orchestration</a></td><td>core</td><td><a href="#ev-curtv-publish-compiler">curtv-publish-compiler</a>, <a href="#ev-curtv-tests-run">curtv-tests-run</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-curtv-broadcast-sync">curtv-broadcast-sync</a>, <a href="#ev-curtv-guide-components">curtv-guide-components</a></td></tr>
+<tr><td><a href="../?cap=human-in-the-loop">Human-in-the-loop systems</a></td><td>supporting</td><td><a href="#ev-curtv-editorial-gate">curtv-editorial-gate</a></td></tr>
+<tr><td><a href="../?cap=event-driven-architecture">Event-driven architecture</a></td><td>minor</td><td><a href="#ev-curtv-bus">curtv-bus</a></td></tr>
+<tr><td><a href="../?cap=distributed-systems">Distributed systems</a></td><td>minor</td><td><a href="#ev-curtv-broadcast-sync">curtv-broadcast-sync</a></td></tr>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-curtv-announcer">curtv-announcer</a></td></tr>
+<tr><td><a href="../?cap=infrastructure-automation">Infrastructure automation</a></td><td>minor</td><td><a href="#ev-curtv-delivery">curtv-delivery</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>Yes — Ran in a scratchpad copy (repo untouched; large media, PNGs and .git excluded, data JSON copied): php channels/publish/tests/run-tests.php 158/158 passed; server 157/157; ia-import 88/88; youtube-import 56/56; channels/announcer 51/51; node --test channels/tests/*.test.js 236/236 passed. A first run on an incomplete copy showed 7 ENOENT failures caused by missing data files in the copy, which disappeared once the data was copied. No browser playback, network import or production site was verified.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">README says the USTV channel is 'still live' but no deployment was checked. Repo is about 280 MB cloned (162 MB tree, 120 MB .git).</p>
+<h2>Limitations</h2><ul><li>Admin/editorial endpoints (series, channel, announcer, explorer) have no authentication by explicit design; must not be internet-exposed.</li><li>Synchronisation is clock-based, not server-coordinated: skew above 2 s is corrected from the Date header only (1 s resolution), and drift tolerance is 3 s.</li><li>Playback relies on third-party providers (YouTube embeds, Internet Archive, Drive cache); content rights and availability are outside the repo's control.</li><li>Repo carries about 100 MB of media (background MP4s, music) and 28 MB of series metadata plus multi-MB generated schedule files; clone is about 280 MB.</li><li>No viewer-side telemetry, CDN, adaptive streaming or DRM; this is a scheduler and player, not a delivery network.</li><li>No production deployment, audience or reliability data was verified.</li></ul>
+<h2>Security notes</h2><ul><li>Admin endpoints are intentionally unauthenticated and documented as such; deployment must restrict access.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-curtv-broadcast-sync"><td>Wall-clock timeline anchored to epoch/anchor, server Date-header skew correction, DRIFT_TOLERANCE 3 s with 5 s checks, bounded retries (5 per program), muted-autoplay handling.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/channels/broadcast.js#L474">channels/broadcast.js#L474</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-adapters"><td>Html5PlayerAdapter and YouTubePlayerAdapter (official IFrame API), provider selected from structured metadata, capped exponential backoff (2 s to 30 s) and drift-correction helper.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/channels/player-adapters.js#L182">channels/player-adapters.js#L182</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-publish-compiler"><td>Compiles recurring series blocks to flat schedule.json; only approved episodes eligible; episode rotation by floorMod of occurrence index; packing, boundary and continuity resolvers in sibling classes.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/channels/publish/src/ProgrammingCompiler.php#L1">channels/publish/src/ProgrammingCompiler.php#L1</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-tests-run"><td>158 PHP publish tests plus 157 server, 88 ia-import, 56 youtube-import, 51 announcer tests and 236 Node tests passed when executed in a scratch copy.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/channels/publish/tests/run-tests.php">channels/publish/tests/run-tests.php</a></td><td>Verified by running it</td></tr>
+<tr id="ev-curtv-editorial-gate"><td>Only status 'approved' episodes are schedulable; candidate/rejected excluded.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/channels/publish/src/ProgrammingCompiler.php#L15">channels/publish/src/ProgrammingCompiler.php#L15</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-guide-components"><td>&lt;cr-channel-player&gt; custom element shared by the guide preview and standalone watch page; EPG projection in broadcast.js; catalog resolver and viewer pages.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/channels/player-view.js#L195">channels/player-view.js#L195</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-bus"><td>Pages use a vendored LARC/PAN message bus through js/bus.js; the library is vendored, not authored in this repo.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/vendor/larc/pan.js">vendor/larc/pan.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-announcer"><td>Optional continuity announcer: AI writer via claude-cli (or template/mock) plus Kokoro TTS, cached and job-queued.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/channels/announcer/config.php#L52">channels/announcer/config.php#L52</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-delivery"><td>Legacy USTV player expects Drive files pre-fetched by server/download-cache.php (cron) with no in-browser Drive streaming; other channels reference YouTube/Internet Archive sources.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/sync-player.html#L32">sync-player.html#L32</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-admin-open"><td>admin_require_auth() is intentionally empty; docs/admin-ui.md states the admin endpoints have no login or API key.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/server/lib/AdminSupport.php#L46">server/lib/AdminSupport.php#L46</a></td><td>Verified in source</td></tr>
+<tr id="ev-curtv-readme-live"><td>README states USTV 'is still live'; deployment not verified.</td><td><a class="mono" href="https://github.com/chrisrobison/crvideo/blob/HEAD/README.md">README.md</a></td><td>Stated in README only</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../curiocast/">CurioCast</a></li><li><a href="../plantrace/">PlanTrace</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

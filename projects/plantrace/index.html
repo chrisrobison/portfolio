@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanTrace · Christopher Robison</title>
+<meta name="description" content="No-build web CAD review tool: floor-plan sheets, SVG editor, confidence-based review queue, DXF/SVG/JSON export.">
+<link rel="canonical" href="https://cdr2.com/projects/plantrace/">
+<meta property="og:title" content="PlanTrace">
+<meta property="og:description" content="No-build web CAD review tool: floor-plan sheets, SVG editor, confidence-based review queue, DXF/SVG/JSON export.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / PlanTrace</p>
+<h1>PlanTrace</h1>
+<p class="lede">No-build web CAD review tool: floor-plan sheets, SVG editor, confidence-based review queue, DXF/SVG/JSON export.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A static-HTML, vanilla ES-module, Web Components application for turning scanned floor-plan sheets into reviewable CAD geometry. The editor, review workflow, calibration, IndexedDB persistence and DXF/SVG/JSON export are implemented; the 'trace' step is currently a deterministic synthetic provider that does not read pixels. Real computer-vision extraction and PDF import are not implemented.</p>
+<p><a href="https://github.com/chrisrobison/plantrace">chrisrobison/plantrace</a></p>
+<h2>Overview</h2><p>The app is organised as Prepare (import, rotate, crop, calibrate), Trace (SVG overlay editor with select, wall, door/window, dimension and erase tools, snapping, undo/redo), Review (per-element confidence, status and findings queue with keyboard navigation and bulk accept above a threshold) and Export (project JSON, SVG, ASCII DXF). Project documents live in IndexedDB; source images are uploaded to a small PHP API with server-side file-type sniffing. A TraceProvider interface is defined so that a future OpenCV or ML service could replace the demo provider.</p>
+<h2>Problem</h2><p>Turning legacy floor-plan scans into usable CAD requires measured scale, structured geometry and a human check on every uncertain element; automatic extraction alone is not trustworthy enough to skip review.</p>
+<h2>Highlights</h2><ul><li>Typed plan document model (walls, doors, windows, stairs, fixtures, dimensions, text, rooms) with layers, calibration to real-world units and a normaliser that guards JSON import.</li><li>SVG editor with snapping, ortho mode, calibration and whole-document snapshot undo/redo where a pointer drag is one undo step.</li><li>Review queue where every element carries confidence, status (proposed/verified/corrected/rejected) and findings; verified percentage computed live.</li><li>Dependency-free ASCII DXF writer (layers, LINE/LWPOLYLINE/ARC/CIRCLE/TEXT, Y-flip, calibrated units) plus SVG and JSON export; exercised in Node on the demo document.</li><li>Pluggable TraceProvider boundary, with the current provider explicitly a deterministic stand-in.</li></ul>
+<h2>Architecture</h2><p>A PlanDocumentStore holds the normalised document with undo/redo snapshots and debounced autosave through a repository interface (IndexedDB for documents, a PHP upload API for image bytes). Native custom elements render panels and the SVG workspace; pure modules handle geometry, snapping, units, review stats and exporters.</p><h3>Components</h3><ul><li>plan/plan-schema.js (document model, normalisers)</li><li>plan/plan-document-store.js (state, undo/redo, autosave)</li><li>plan/indexeddb-project-repository.js + remote-asset-store.js</li><li>plan/geometry.js, snapping.js, units.js, primitives.js</li><li>plan/review.js</li><li>plan/dxf-export.js, svg-export.js, json-export.js</li><li>plan/trace-provider.js + demo-trace-provider.js</li><li>plan/raster-prep.js (rotate/crop bake via canvas)</li><li>components/pt-*.js (about 2,400 lines of Web Components)</li><li>public/api/uploads.php + src/Http/UploadStore.php</li></ul><h3>Design decisions</h3><ul><li>Keep rendering and export on shared primitives so SVG and DXF cannot drift.</li><li>Provider boundary so extraction can be swapped without touching UI.</li><li>Nondestructive prep: originals are never modified; rotation/crop baked into a derivative.</li><li>Every export carries a 'not a construction document' warning.</li></ul><h3>Tradeoffs</h3><ul><li>Whole-document structuredClone snapshots for undo are simple but memory-heavy for large plans.</li><li>Documents live only in the browser's IndexedDB plus manual JSON backup; no server-side project storage.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Keeping raster and vector pixel-registered through pan, zoom and split view.</li><li>Mapping image-space Y-down coordinates to DXF Y-up with calibration scaling.</li><li>Designing review so uncertain automatic output is always visible and gated.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=cad-geometry">CAD &amp; geometry processing</a></td><td>core</td><td><a href="#ev-pt-geometry-model">pt-geometry-model</a>, <a href="#ev-pt-dxf-export">pt-dxf-export</a>, <a href="#ev-pt-svg-export">pt-svg-export</a>, <a href="#ev-pt-exports-run">pt-exports-run</a></td></tr>
+<tr><td><a href="../?cap=human-in-the-loop">Human-in-the-loop systems</a></td><td>core</td><td><a href="#ev-pt-review-workflow">pt-review-workflow</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>core</td><td><a href="#ev-pt-editor-ui">pt-editor-ui</a>, <a href="#ev-pt-no-build">pt-no-build</a></td></tr>
+<tr><td><a href="../?cap=local-first">Local-first applications</a></td><td>supporting</td><td><a href="#ev-pt-indexeddb">pt-indexeddb</a></td></tr>
+<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-pt-no-build">pt-no-build</a>, <a href="#ev-pt-editor-ui">pt-editor-ui</a></td></tr>
+<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>minor</td><td><a href="#ev-pt-indexeddb">pt-indexeddb</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>Yes — No test suite in the repo (README describes a headless-Chromium QA pass whose scripts are not committed). Executed a zero-install Node script from the scratchpad that imports the real demo-project, dxf-export and svg-export ES modules: createDemoProject produced 3 sheets; the First Floor sheet (36 elements) exported a DXF of 7,762 characters with 85 entities ending in EOF, and an XML-prolog SVG of 10,333 characters. DXF was not opened in any CAD application and no browser or PHP server was run.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Repo unchanged. Exporter run used the synthetic demo document only; no real scan was processed.</p>
+<h2>Limitations</h2><ul><li>No computer vision: the trace step is a deterministic synthetic provider; 'confidence' values and findings are scripted, not measured from the scan. Real wall/door/window detection is planned only (TraceProvider docs).</li><li>PDF input is not rasterised; only JPG/PNG/WebP.</li><li>DXF export is a minimal hand-rolled writer (no blocks, no dimension entities, no embedded raster); not validated against AutoCAD or other CAD readers in this audit.</li><li>No server-side project storage; documents exist only in the browser's IndexedDB plus manual JSON backup.</li><li>No committed automated tests; README's QA checklist cannot be reproduced from the repo.</li><li>Upload API has no authentication or quota; desktop-first UI with no touch-first design.</li><li>Single-day history (4 commits, 2026-09-05).</li></ul>
+<h2>Security notes</h2><ul><li>Upload endpoint validates file type server-side and stores outside the web root; it has no authentication.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-pt-geometry-model"><td>Eight geometry types, layer definitions, calibration object, element statuses and findings severities; normalizeDocument/validateDocument guard imported JSON.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/plan/plan-schema.js">public/assets/plan/plan-schema.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-dxf-export"><td>Hand-written ASCII DXF (AC1015) with LAYER table and LINE/LWPOLYLINE/ARC/CIRCLE/TEXT entities, Y-flip and calibration scale, rejected elements omitted, SOURCE_REFERENCE layer.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/plan/dxf-export.js">public/assets/plan/dxf-export.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-svg-export"><td>Standalone SVG export coloured by review status; text escaped.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/plan/svg-export.js">public/assets/plan/svg-export.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-exports-run"><td>Node run of createDemoProject + exportSheetToDXF/SVG produced structurally complete output (85 DXF entities, EOF present); not validated in CAD software.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/plan/demo-project.js">public/assets/plan/demo-project.js</a></td><td>Verified by running it</td></tr>
+<tr id="ev-pt-review-workflow"><td>computeReviewStats, filterIssues, sort by confidence; statuses proposed/verified/corrected/rejected; components pt-review-panel/pt-review-card drive accept/fix/reject.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/plan/review.js">public/assets/plan/review.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-editor-ui"><td>Pointer-event tool dispatch for pan, select, erase, wall and dimension tools; snapping and ortho in plan/snapping.js; undo/redo in plan-document-store.js.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/components/pt-plan-workspace.js#L431">public/assets/components/pt-plan-workspace.js#L431</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-indexeddb"><td>IndexedDB 'plantrace' database with a projects object store; repository interface also delegates asset bytes to the PHP upload API.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/plan/indexeddb-project-repository.js">public/assets/plan/indexeddb-project-repository.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-no-build"><td>No package.json, bundler or Composer dependency exists in the repo tree; browser loads ES modules directly.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/README.md">README.md</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-trace-stub"><td>DemoTraceProvider is seeded from the sheet id and lays out a synthetic floor plan; it never reads image pixels. Findings and confidences are scripted (about 22% of elements flagged uncertain).</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/public/assets/plan/demo-trace-provider.js#L1">public/assets/plan/demo-trace-provider.js#L1</a></td><td>Verified in source</td></tr>
+<tr id="ev-pt-pdf-stub"><td>PDF import is accepted by the adapter but explicitly not implemented.</td><td><a class="mono" href="https://github.com/chrisrobison/plantrace/blob/HEAD/README.md">README.md</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../curtv/">CURTV (crvideo)</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

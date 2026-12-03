@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>textweb-apply · Christopher Robison</title>
+<meta name="description" content="ATS form auto-filler built on TextWeb using regex field patterns plus an optional local or OpenAI-compatible LLM for free-text answers.">
+<link rel="canonical" href="https://cdr2.com/projects/textweb-apply/">
+<meta property="og:title" content="textweb-apply">
+<meta property="og:description" content="ATS form auto-filler built on TextWeb using regex field patterns plus an optional local or OpenAI-compatible LLM for free-text answers.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / textweb-apply</p>
+<h1>textweb-apply</h1>
+<p class="lede">ATS form auto-filler built on TextWeb using regex field patterns plus an optional local or OpenAI-compatible LLM for free-text answers.</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li></ul>
+<p>A Node.js CLI, batch pipeline and library that drives job-application forms through TextWeb, fills known fields from a profile with pattern matching, and asks an LLM for freeform questions. Platform detection covers Greenhouse, Lever, Workday and Ashby. Not published to npm despite the README install command.</p>
+<p><a href="https://github.com/chrisrobison/textweb-apply">chrisrobison/textweb-apply</a></p>
+
+<h2>Problem</h2><p>Reduce repetitive data entry across applicant tracking systems.</p>
+<h2>Highlights</h2><ul><li>Platform detection and form analysis across Greenhouse, Lever, Workday and Ashby URLs</li><li>Pattern-matching field filler with LLM fallback for freeform questions via configurable endpoint</li><li>Batch pipeline with a status dashboard module</li></ul>
+<h2>Architecture</h2><p>JobApplicator uses textweb AgentBrowser snapshots, classifies fields with regex patterns against a built-in profile, uploads a resume, advances through next/submit buttons, and optionally calls an OpenAI-compatible endpoint for open questions.</p><h3>Components</h3><ul><li>src/apply.js</li><li>src/pipeline.js</li><li>src/llm.js</li><li>src/dashboard.js</li></ul><h3>Design decisions</h3><ul><li>Delegate rendering and interaction to textweb</li></ul><h3>Tradeoffs</h3><ul><li>Profile is hard-coded in source rather than loaded from config</li></ul>
+<h2>Engineering challenges</h2><ul><li>Heterogeneous ATS form structures</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=browser-automation">Browser internals &amp; automation</a></td><td>supporting</td><td><a href="#ev-apply-core">apply-core</a></td></tr>
+<tr><td><a href="../?cap=business-process-automation">Business process automation</a></td><td>supporting</td><td><a href="#ev-apply-core">apply-core</a>, <a href="#ev-llm-client">llm-client</a></td></tr>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-llm-client">llm-client</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No tests.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Source skimmed (platform detection, profile object, submit logic, LLM client). No application was run; success rates (README says about 80 percent of fields) are unverified. npm registry returns 404 for textweb-apply.</p>
+<h2>Limitations</h2><ul><li>README install command (npm install -g textweb-apply) does not resolve on the npm registry</li><li>No tests; fill-rate claim unverified</li><li>Personal profile data is embedded in src/apply.js</li><li>Automated submission of job applications raises terms-of-service and accuracy risks</li></ul>
+
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-apply-core"><td>Platform detection, regex FIELD_PATTERNS, submit/next detection and form-filling loop</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-apply/blob/HEAD/src/apply.js">src/apply.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-llm-client"><td>OpenAI-compatible client defaulting to a local LM Studio URL, configured by env</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-apply/blob/HEAD/src/llm.js">src/llm.js</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../textweb/">TextWeb</a></li><li><a href="../u2os/">U2OS</a></li><li><a href="../load-in/">Load-In (Autonomous Fixer for Local Businesses)</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

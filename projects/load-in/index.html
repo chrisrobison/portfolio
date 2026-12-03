@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load-In (Autonomous Fixer for Local Businesses) · Christopher Robison</title>
+<meta name="description" content="Rule-based pipeline that audits local-business websites per vertical, generates fix assets, estimates impact and drafts outreach.">
+<link rel="canonical" href="https://cdr2.com/projects/load-in/">
+<meta property="og:title" content="Load-In (Autonomous Fixer for Local Businesses)">
+<meta property="og:description" content="Rule-based pipeline that audits local-business websites per vertical, generates fix assets, estimates impact and drafts outreach.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Load-In (Autonomous Fixer for Local Businesses)</p>
+<h1>Load-In (Autonomous Fixer for Local Businesses)</h1>
+<p class="lede">Rule-based pipeline that audits local-business websites per vertical, generates fix assets, estimates impact and drafts outreach.</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">TypeScript</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li></ul>
+<p>A TypeScript CLI and Express dashboard with Scout, Auditor, Builder, Analyst and Closer stages, vertical adapters for event venues, salons and restaurants, SQLite persistence, and optional SMTP, IMAP and Stripe integrations. The agents are deterministic heuristics: no LLM calls were found in source.</p>
+<p><a href="https://github.com/chrisrobison/load-in">chrisrobison/load-in</a></p>
+<h2>Overview</h2><p>Each candidate business moves through discovery, HTML audit, qualification, asset generation, impact estimate and outreach drafting, with a stage ledger and dossier per venue. Auto-send is gated by env settings.</p>
+<h2>Problem</h2><p>Find revenue leaks on small-business websites (booking funnel, SEO, inquiry paths) and turn them into concrete fixes and outreach.</p>
+<h2>Highlights</h2><ul><li>Vertical adapter interface with distinct leak rules, impact assumptions and outreach copy for three verticals</li><li>Pipeline persists a stage ledger and per-venue dossier in SQLite and Markdown</li><li>Qualification service gates auto-send by score, contact confidence and cooldown</li><li>Generates fix assets such as booking pages, event schema and SEO suggestions</li></ul>
+<h2>Architecture</h2><p>A sequential Pipeline class runs Scout, Auditor (cheerio signal extraction plus adapter heuristics), qualification, Builder, Analyst and Closer for each candidate, writing results to SQLite and ./out. An Express dashboard exposes jobs, audits, outreach threads, offers and checkouts.</p><h3>Components</h3><ul><li>src/pipeline.ts</li><li>src/agents (scout, auditor, builder, analyst, closer, reconnaissance)</li><li>src/verticals (eventVenue, salon, restaurant)</li><li>src/services (qualification, mailer, inboxPoller, billing, delivery, dossier)</li><li>src/db (schema, repositories)</li><li>src/server.ts dashboard and Stripe webhook</li><li>public/ dashboard UI</li></ul><h3>Design decisions</h3><ul><li>Vertical adapters isolate niche rules from the shared pipeline</li><li>Dossier ledger records each decision per business</li></ul><h3>Tradeoffs</h3><ul><li>Heuristic text matching rather than ML</li><li>Candidates processed sequentially</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
+  S[Scout] --&gt; A[Auditor + vertical adapter]
+  A --&gt; Q[Qualification]
+  Q --&gt; B[Builder: fix pack]
+  B --&gt; N[Analyst: impact]
+  N --&gt; C[Closer: outreach draft]
+  C --&gt; M[Mailer / Stripe / Delivery]</code></pre></details>
+<h2>Engineering challenges</h2><ul><li>Extracting usable signals from arbitrary small-business HTML</li><li>Keeping outbound outreach behind explicit gates</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=business-process-automation">Business process automation</a></td><td>core</td><td><a href="#ev-pipeline">pipeline</a>, <a href="#ev-verticals">verticals</a></td></tr>
+<tr><td><a href="../?cap=workflow-orchestration">Workflow orchestration</a></td><td>supporting</td><td><a href="#ev-pipeline">pipeline</a>, <a href="#ev-dossier-db">dossier-db</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-server-api">server-api</a>, <a href="#ev-dossier-db">dossier-db</a></td></tr>
+<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>minor</td><td><a href="#ev-dossier-db">dossier-db</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No tests in the repository.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read pipeline, salon adapter, qualification env wiring and server routes. No audit, email or Stripe flow was executed.</p>
+<h2>Limitations</h2><ul><li>No LLM or learned component despite the multi-agent framing; stages are rule-based classes</li><li>No tests</li><li>Dashboard API has no authentication</li><li>Impact figures come from assumed constants, not measured outcomes</li><li>No LICENSE file</li></ul>
+<h2>Security notes</h2><ul><li>Intended for local use only</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-pipeline"><td>Sequential per-candidate pipeline with stage ledger events</td><td><a class="mono" href="https://github.com/chrisrobison/load-in/blob/HEAD/src/pipeline.ts">src/pipeline.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-verticals"><td>Adapter returns structured leaks with severity, rationale and fix text; eventVenue and restaurant adapters follow the same shape</td><td><a class="mono" href="https://github.com/chrisrobison/load-in/blob/HEAD/src/verticals/salon.ts">src/verticals/salon.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-dossier-db"><td>SQLite schema for venues, audits, jobs, stage events, outreach, offers and deliveries</td><td><a class="mono" href="https://github.com/chrisrobison/load-in/blob/HEAD/src/db/schema.ts">src/db/schema.ts</a></td><td>Inferred</td></tr>
+<tr id="ev-server-api"><td>Dashboard API including outreach send, checkout mark-paid and Stripe webhook, with no authentication middleware</td><td><a class="mono" href="https://github.com/chrisrobison/load-in/blob/HEAD/src/server.ts">src/server.ts</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../textweb-apply/">textweb-apply</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

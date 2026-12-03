@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D. Harris Tours marketing website · Christopher Robison</title>
+<meta name="description" content="Static marketing and quote-request website for a charter-bus company (2020-2021).">
+<link rel="canonical" href="https://cdr2.com/projects/dharristours-website/">
+<meta property="og:title" content="D. Harris Tours marketing website">
+<meta property="og:description" content="Static marketing and quote-request website for a charter-bus company (2020-2021).">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / D. Harris Tours marketing website</p>
+<h1>D. Harris Tours marketing website</h1>
+<p class="lede">Static marketing and quote-request website for a charter-bus company (2020-2021).</p>
+<ul class="badges"><li class="badge warn">Historical</li><li class="badge ">Professional</li><li class="badge ">Tests not run</li><li class="badge ">HTML</li><li class="badge ">CSS</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li></ul>
+<p>Hand-edited HTML/CSS/JS site with fleet, city and service landing pages and a PHP quote-request form that emails the operator and saves each submission to a text file. The repository also holds an apparent static mirror of a third-party site and several committed artifacts that should be removed.</p>
+<p><a href="https://github.com/chrisrobison/dharristours.com">chrisrobison/dharristours.com</a></p>
+
+<h2>Problem</h2><p>A charter and accessible-transportation operator needed an online presence and a way to take quote requests.</p>
+
+<h2>Architecture</h2><p>Static pages under /site, a PHP form handler (site/request.php) that composes an email and writes the raw submission to site/requests/, and an 'ideas' directory holding what appears to be a wget-style mirror of another WordPress-based site.</p>
+
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>minor</td><td><a href="#ev-dht-site">dht-site</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Listed all tracked files and read request.php and index/redirect files. Employer attribution (professional/d-harris-tours) is inferred from the domain, content and commit dates; the privacy/terms pages name 'Simple Software, Inc' and appear to be adapted from a third party's published policy (they retain one residual reference to the original vendor). Customer data seen in file listing was not opened.</p>
+<h2>Limitations</h2><ul><li>Last commit 2021-11-12; site content not verified as current.</li><li>Contains third-party mirrored content, stock-photo files and committed submissions; not suitable to publish as portfolio code.</li><li>No server-side validation or CSRF on the quote form.</li></ul>
+<h2>Security notes</h2><ul><li>See private audit.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-dht-site"><td>Static marketing site with fleet, city and service pages.</td><td><a class="mono" href="https://github.com/chrisrobison/dharristours.com/blob/HEAD/site/index.html">site/index.html</a></td><td>Verified in source</td></tr>
+<tr id="ev-dht-request"><td>Quote form handler composes an email from all submitted fields and writes it to requests/&lt;timestamp&gt;.txt with no validation or header sanitisation.</td><td><a class="mono" href="https://github.com/chrisrobison/dharristours.com/blob/HEAD/site/request.php">site/request.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-dht-mirror"><td>ideas/ contains WordPress paths (wp-content, wp-json) and wget-style names such as index.html?p=108.html, suggesting a mirrored third-party site.</td><td><a class="mono" href="https://github.com/chrisrobison/dharristours.com/blob/HEAD/ideas/blog">ideas/blog</a></td><td>Inferred</td></tr>
+</tbody></table></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanicMic · Christopher Robison</title>
+<meta name="description" content="Multi-tenant karaoke-night SaaS for KJs with subdomain tenants, Stripe billing, live queue and synchronized multi-screen playback.">
+<link rel="canonical" href="https://cdr2.com/projects/panicmic/">
+<meta property="og:title" content="PanicMic">
+<meta property="og:description" content="Multi-tenant karaoke-night SaaS for KJs with subdomain tenants, Stripe billing, live queue and synchronized multi-screen playback.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / PanicMic</p>
+<h1>PanicMic</h1>
+<p class="lede">Multi-tenant karaoke-night SaaS for KJs with subdomain tenants, Stripe billing, live queue and synchronized multi-screen playback.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">SQL</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>PHP 8/MySQL SaaS sold per karaoke host rather than per venue: self-serve signup provisions an isolated database and subdomain, with Stripe Checkout billing, a request queue, song catalog tooling, projection displays driven by SSE/WebSocket, and a super-admin console. It is a karaoke product, not a venue-operations tool.</p>
+<p><a href="https://github.com/chrisrobison/panicmic">chrisrobison/panicmic</a></p>
+
+<h2>Problem</h2><p>Karaoke hosts juggle song requests, queues and video playback with paper slips and ad-hoc tools, and move between venues.</p>
+<h2>Highlights</h2><ul><li>Hostname-based tenant resolution against a super-admin database, with a provisioned schema per KJ and self-serve signup.</li><li>Stripe Checkout plan selection with HMAC-verified webhook handling and 14-day trial.</li><li>Server-authoritative synchronized playback across multiple display screens via a standalone WebSocket daemon.</li><li>Fault-isolated event bus, migration runner and 26 PHPUnit service test classes.</li></ul>
+<h2>Architecture</h2><p>Front controller in public/index.php dispatches to controllers in src/Http; services in src/Services hold logic. TenantContext maps host to tenant DB; a separate super database holds tenants, domains, billing and a shared song catalog. Displays subscribe by SSE or the ws-server.php daemon.</p><h3>Components</h3><ul><li>src/Tenant/TenantContext.php and TenantProvisioner.php</li><li>src/Http/* controllers</li><li>src/Services/* (Queue, Session, Display, Billing, Stripe, Catalog import and scoring, Schedule, Team)</li><li>scripts/ws-server.php (WebSocket daemon, 876 lines)</li><li>migrations/super and migrations/tenant</li><li>views and ES-module front end</li></ul><h3>Design decisions</h3><ul><li>Tenant equals one KJ's show, not a venue, so a KJ carries one console between rooms.</li><li>Shared curated song catalog in the super database, per-tenant catalog on top.</li></ul><h3>Tradeoffs</h3><ul><li>Database per tenant isolates data but requires provisioning and migration across tenants.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Keeping multiple display screens in synchronized, reconnect-safe playback.</li><li>Provisioning a tenant database during self-serve signup.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=multi-tenant-saas">Multi-tenant SaaS</a></td><td>core</td><td><a href="#ev-pm-tenant">pm-tenant</a>, <a href="#ev-pm-provisioner">pm-provisioner</a></td></tr>
+<tr><td><a href="../?cap=fintech-payments">Fintech &amp; payment infrastructure</a></td><td>supporting</td><td><a href="#ev-pm-stripe">pm-stripe</a></td></tr>
+<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>supporting</td><td><a href="#ev-pm-ws">pm-ws</a>, <a href="#ev-pm-eventbus">pm-eventbus</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-pm-tests-present">pm-tests-present</a>, <a href="#ev-pm-lint">pm-lint</a></td></tr>
+<tr><td><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>minor</td><td><a href="#ev-pm-tenant">pm-tenant</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — PHPUnit suite exists (tests/Services, Support, Tenant, Auth, plus Playwright browser tests) but needs composer/npm installs and was NOT run. php -l over 147 tracked PHP files: 0 syntax errors.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read README, tenant context, Stripe service and directory structure. docs/production.md and config exist; production deployment not verified. Despite the 'Panic' prefix this is a karaoke product, not venue operations.</p>
+<h2>Limitations</h2><ul><li>Automated tests were not run in this audit.</li><li>Licensed karaoke provider integrations (KaraFun, Stingray) are stored as URLs only (TODO.md).</li><li>No error tracker or log aggregation (TODO.md).</li><li>Per-tenant CSV song importer not yet written (TODO.md).</li><li>Production use and customer adoption not verified.</li></ul>
+<h2>Security notes</h2><ul><li>Documents CSRF checks, rate limiting, CSP nonces, magic-byte upload verification and password_hash.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-pm-tenant"><td>Hostname-based tenant resolution against the super database with per-tenant PDO connections.</td><td><a class="mono" href="https://github.com/chrisrobison/panicmic/blob/HEAD/src/Tenant/TenantContext.php">src/Tenant/TenantContext.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pm-provisioner"><td>Provisions tenant databases during signup; SignupService and migrations/tenant (16 files) support it.</td><td><a class="mono" href="https://github.com/chrisrobison/panicmic/blob/HEAD/src/Services/TenantProvisioner.php">src/Services/TenantProvisioner.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pm-stripe"><td>Checkout session creation and webhook handling with HMAC-SHA256 signature verification using hash_equals.</td><td><a class="mono" href="https://github.com/chrisrobison/panicmic/blob/HEAD/src/Services/StripeService.php">src/Services/StripeService.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pm-ws"><td>Standalone WebSocket daemon for synchronized display playback with session/screen/role query parameters.</td><td><a class="mono" href="https://github.com/chrisrobison/panicmic/blob/HEAD/scripts/ws-server.php">scripts/ws-server.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pm-eventbus"><td>Event bus feeding realtime queue/display updates; tests/Services/EventBusTest.php covers fault isolation.</td><td><a class="mono" href="https://github.com/chrisrobison/panicmic/blob/HEAD/src/Services/EventBus.php">src/Services/EventBus.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pm-tests-present"><td>26 service test classes plus Tenant/Auth/Support tests and Playwright config; not executed here.</td><td><a class="mono" href="https://github.com/chrisrobison/panicmic/blob/HEAD/tests/Services/QueueServiceTest.php">tests/Services/QueueServiceTest.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pm-lint"><td>php -l over 147 PHP files: no syntax errors (not a functional test).</td><td><a class="mono" href="https://github.com/chrisrobison/panicmic/blob/HEAD/phpunit.xml">phpunit.xml</a></td><td>Verified by running it</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../panic-backstage/">Panic Backstage</a></li><li><a href="../panicbooking/">Panic Booking</a></li><li><a href="../business-os/">Business OS (early U2OS)</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

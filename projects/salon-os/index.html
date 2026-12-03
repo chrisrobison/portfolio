@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon OS · Christopher Robison</title>
+<meta name="description" content="Front-end scaffold for a salon management app: lazy-loaded modules, role-gated routes and an event bus over in-memory sample data.">
+<link rel="canonical" href="https://cdr2.com/projects/salon-os/">
+<meta property="og:title" content="Salon OS">
+<meta property="og:description" content="Front-end scaffold for a salon management app: lazy-loaded modules, role-gated routes and an event bus over in-memory sample data.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Salon OS</p>
+<h1>Salon OS</h1>
+<p class="lede">Front-end scaffold for a salon management app: lazy-loaded modules, role-gated routes and an event bus over in-memory sample data.</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A single-commit Vite/Web Components scaffold with a router, module registry and ten domain modules (dashboard, calendar, clients, staff, services, billing, inventory, reports, settings, auth). All data is an in-memory sample store and the current user is hard-coded, so there is no backend, persistence or real authentication.</p>
+<p><a href="https://github.com/chrisrobison/salon-os">chrisrobison/salon-os</a></p>
+
+<h2>Problem</h2><p>Salon back-office workflows (booking, clients, billing, inventory) need a standards-first UI foundation.</p>
+<h2>Highlights</h2><ul><li>Route table with per-module allowed roles and dynamic-import lazy loading.</li><li>Pub/sub bus coordinating calendar, clients, billing, inventory and dashboard components.</li></ul>
+<h2>Architecture</h2><p>app-shell mounts app-layout; router enforces role checks against module-registry and lazy-loads a module; modules publish/subscribe topics on larc-bus; services read/write an in-memory store seeded from sample data.</p><h3>Components</h3><ul><li>src/app/router.js</li><li>src/app/module-registry.js</li><li>src/core/larc-bus.js</li><li>src/core/services/*</li><li>src/modules/*/index.js</li></ul><h3>Design decisions</h3><ul><li>No framework; custom elements and native modules only.</li></ul><h3>Tradeoffs</h3><ul><li>In-memory data store keeps the scaffold dependency-free but nothing persists.</li></ul>
+
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-so-router">so-router</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-so-router">so-router</a>, <a href="#ev-so-inmemory">so-inmemory</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No tests. Not built or run (needs npm install).</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read db.js and auth-service.js: the DB is an in-memory class seeded from sample-data and the current user id is hard-coded. README describes the project as 'production-minded', which overstates a one-commit scaffold. Business OS later added a backend-backed salon module.</p>
+<h2>Limitations</h2><ul><li>No backend, persistence, real authentication or payments.</li><li>Single commit; no tests.</li></ul>
+
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-so-router"><td>Route matching, role checks and lazy module loading via module-registry.js.</td><td><a class="mono" href="https://github.com/chrisrobison/salon-os/blob/HEAD/src/app/router.js">src/app/router.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-so-inmemory"><td>InMemoryDb class cloned from sample-data; no persistence.</td><td><a class="mono" href="https://github.com/chrisrobison/salon-os/blob/HEAD/src/core/data/db.js">src/core/data/db.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-so-auth-stub"><td>currentUserId is a constant; canAccess checks role only; no login.</td><td><a class="mono" href="https://github.com/chrisrobison/salon-os/blob/HEAD/src/core/services/auth-service.js">src/core/services/auth-service.js</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../business-os/">Business OS (early U2OS)</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

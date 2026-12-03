@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business OS (early U2OS) · Christopher Robison</title>
+<meta name="description" content="Multi-tenant, API-first kernel for service businesses with permissioned capability packages and tenant-scoped event streaming.">
+<link rel="canonical" href="https://cdr2.com/projects/business-os/">
+<meta property="og:title" content="Business OS (early U2OS)">
+<meta property="og:description" content="Multi-tenant, API-first kernel for service businesses with permissioned capability packages and tenant-scoped event streaming.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Business OS (early U2OS)</p>
+<h1>Business OS (early U2OS)</h1>
+<p class="lede">Multi-tenant, API-first kernel for service businesses with permissioned capability packages and tenant-scoped event streaming.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">SQL</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A Node/Express application kernel that resolves tenants by hostname to per-tenant databases (SQLite, MySQL or Postgres), loads manifest-declared capability packages, and streams tenant-scoped events over WebSocket. Two verticals (salon, transportation) sit on top; the remaining vertical solutions and core modules are configuration scaffolds.</p>
+<p><a href="https://github.com/chrisrobison/business-os">chrisrobison/business-os</a></p>
+<h2>Overview</h2><p>The repository's package name and README title are 'U2OS' (it predates the separate personal-agent repository chrisrobison/u2os, which is an unrelated codebase created in 2026-09). It combines a control-plane store of customers/instances/domains, one database per tenant instance, JWT authentication with four roles, a generic entity CRUD router, a manifest-permissioned plugin loader, a per-tenant sequenced event bus with replay, and a WebSocket gateway.</p>
+<h2>Problem</h2><p>Small service businesses (salons, tour operators, clinics) need the same back-office primitives; building each vertical from scratch is wasteful. The kernel provides tenancy, auth, entities and events once and lets verticals plug in as packages.</p>
+<h2>Highlights</h2><ul><li>Hostname-to-tenant resolution against a control-plane store, with a database per tenant instance and an instance-revision-aware runtime cache.</li><li>Scoped DB proxy rejects tenant-bound calls when the request tenant and the bound instance disagree; JWT tenant claim is checked against the resolved tenant (403 on mismatch).</li><li>Plugin manifests declare entity, event publish/subscribe and route/job permissions; the loader wraps DB and event bus in proxies that throw on undeclared access.</li><li>Per-tenant sequenced event envelopes with correlation/actor ids, bounded replay buffer and a WebSocket gateway with replay-since support.</li><li>One repository interface over MySQL, PostgreSQL and SQLite connectors; CI runs migration smoke tests on SQLite and Postgres.</li></ul>
+<h2>Architecture</h2><p>Single Express process. A request middleware resolves the tenant (local/hybrid/hosted modes) via a control-plane store, binds the tenant's data source into a request context, authenticates a bearer JWT against that tenant's auth identities, then routes to generic entity CRUD or to capability-package routers. Packages are discovered from /modules by manifest and receive permission-guarded DB and event-bus proxies.</p><h3>Components</h3><ul><li>core/server.js (middleware chain, health/ready, admin and system routes)</li><li>core/tenancy/controlStore.js + tenantManager.js (customers, instances, domains; per-tenant runtime cache)</li><li>core/auth/* (PBKDF2 password hashing, hand-rolled HS256 JWT, role checks)</li><li>core/pluginLoader.js (manifest permissions, job scheduler)</li><li>core/eventBus.js + core/realtimeGateway.js + core/events/event-registry.js</li><li>core/db/* (repository + mysql/postgres/sqlite connectors)</li><li>modules/salon-module, modules/transportation-module</li><li>config/solutions/*.json (vertical solution definitions)</li><li>ui/admin, ui/app, ui/dashboard, ui/onboarding (Web Components)</li></ul><h3>Design decisions</h3><ul><li>One database per tenant instance rather than a shared schema with tenant columns.</li><li>Single product with local/hybrid/hosted tenancy modes so a self-hosted install and a hosted SaaS share one code path.</li><li>Manifest-declared permissions for packages, enforced by runtime proxies rather than by convention.</li></ul><h3>Tradeoffs</h3><ul><li>Per-tenant databases give strong isolation but make migrations and connection pooling a per-instance cost (a strict startup migration audit is implemented).</li><li>Event replay uses an in-memory window per process and is lost on restart.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Keeping tenant context correct across async boundaries (request context plus a scoped DB proxy that fails closed).</li><li>Supporting three SQL dialects behind one repository interface.</li><li>Making plugin permissions enforceable without a process sandbox.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=multi-tenant-saas">Multi-tenant SaaS</a></td><td>core</td><td><a href="#ev-bos-tenant-manager">bos-tenant-manager</a>, <a href="#ev-bos-plugin-loader">bos-plugin-loader</a>, <a href="#ev-bos-integration-test">bos-integration-test</a></td></tr>
+<tr><td><a href="../?cap=event-driven-architecture">Event-driven architecture</a></td><td>core</td><td><a href="#ev-bos-eventbus">bos-eventbus</a>, <a href="#ev-bos-tests-run">bos-tests-run</a></td></tr>
+<tr><td><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>supporting</td><td><a href="#ev-bos-auth">bos-auth</a></td></tr>
+<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>supporting</td><td><a href="#ev-bos-db-connectors">bos-db-connectors</a></td></tr>
+<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-bos-server-routes">bos-server-routes</a></td></tr>
+<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>minor</td><td><a href="#ev-bos-ui">bos-ui</a></td></tr>
+<tr><td><a href="../?cap=business-process-automation">Business process automation</a></td><td>minor</td><td><a href="#ev-bos-transport-module">bos-transport-module</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>Yes — Executed zero-install: node --test tests/eventBus.test.js tests/event-registry.test.js -&gt; 5 tests, 5 pass (Node v22.22.0). tests/integration.test.js, realtimeGateway.test.js, bridge.test.js and the migration smoke script need npm dependencies (express, ws, sqlite3) and were NOT run. A CI workflow (npm test + sqlite/postgres migration smoke) exists but CI results were not checked.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read core tenancy, auth, plugin loader, event bus, DB factory and transportation module source. No deployment evidence checked; not verified in production. The repo ships three populated per-tenant SQLite files under data/tenants (sample/showcase tenants; zero users and zero auth identities at check time).</p>
+<h2>Limitations</h2><ul><li>core-modules (invoices, payments, products, customers, users) are manifest-only scaffolds; no payment processing exists.</li><li>Of 11 vertical solution definitions in config/solutions, only salon and transportation have backing modules.</li><li>Transportation 'dispatch snapshot' job and event subscribers only log counts/ids; no notifications, GPS telemetry, route optimisation or customer portal.</li><li>Signing is HS256 with a single shared secret; no refresh tokens, revocation list or SSO.</li><li>Event replay window is in-memory per process; no multi-node fan-out.</li><li>Committed per-tenant SQLite files under data/tenants (sample data) should not ship in a template repo.</li></ul>
+<h2>Security notes</h2><ul><li>Auth uses PBKDF2 password hashing, timing-safe signature comparison, helmet, rate limiting and request body limits; tenant override headers are disabled by default.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-bos-tenant-manager"><td>Resolves tenant by host/domain or instance id via the control store, caches a per-instance runtime keyed by instance revision, and wraps the DB in a Proxy that throws on tenant mismatch for tenant-bound methods.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/core/tenancy/tenantManager.js">core/tenancy/tenantManager.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-auth"><td>Bearer JWT verified (HS256, timing-safe compare, expiry), token tenant claim must equal resolved tenant, identity looked up per tenant, role check helpers; passwords use PBKDF2-SHA512 (core/auth/passwords.js); roles owner/admin/staff/viewer (core/auth/roles.js).</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/core/auth/middleware.js">core/auth/middleware.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-plugin-loader"><td>Manifest permissions (entities, events publish/subscribe, routes, jobs) are validated and enforced via DB and event-bus proxies; includes an interval job scheduler.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/core/pluginLoader.js">core/pluginLoader.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-eventbus"><td>Per-tenant monotonic sequence, bounded recent-event buffer with listSince(), envelope carries tenantId/actorId/correlationId; core/realtimeGateway.js filters by session tenant and supports replay since a sequence.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/core/eventBus.js">core/eventBus.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-tests-run"><td>Zero-install run of eventBus and event-registry tests: 5 of 5 passed.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/tests/eventBus.test.js">tests/eventBus.test.js</a></td><td>Verified by running it</td></tr>
+<tr id="ev-bos-integration-test"><td>Integration test covers auth, two tenant hosts, public IDs and module migrations with SQLite; read but not executed (needs npm install).</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/tests/integration.test.js">tests/integration.test.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-db-connectors"><td>Factory returns a repository over mysql, postgres or sqlite connectors (core/db/connectors/*.js, 208-229 lines each); unknown client throws.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/core/db/index.js">core/db/index.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-server-routes"><td>Express app with helmet, CORS allowlist, rate limiting, body limits, health/ready, auth, entity router, system, apps, solutions and control-plane admin tenancy routes.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/core/server.js">core/server.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-transport-module"><td>Trip request intake, trip create/start/complete, calendar, map (Google Maps link/polyline plot, no optimisation) and dashboard endpoints over declared transportation_* entities.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/modules/transportation-module/routes.js">modules/transportation-module/routes.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-ui"><td>Vanilla Web Component UI layers (admin, app, dashboard, onboarding) driven by app-definition JSON.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/ui/app/components/bos-entity-form.js">ui/app/components/bos-entity-form.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bos-core-modules-scaffold"><td>core-modules/{users,customers,products,invoices,payments} contain only a manifest with name/version/description (scaffolds); payments are not implemented here.</td><td><a class="mono" href="https://github.com/chrisrobison/business-os/blob/HEAD/core-modules/payments/manifest.json">core-modules/payments/manifest.json</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../u2os/">U2OS</a></li><li><a href="../salon-os/">Salon OS</a></li><li><a href="../panic-backstage/">Panic Backstage</a></li><li><a href="../panicmic/">PanicMic</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

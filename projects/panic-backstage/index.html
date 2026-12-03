@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panic Backstage · Christopher Robison</title>
+<meta name="description" content="Venue operating system from booking inquiry to settlement: contracts, ticketing, payments, staffing, promotion, optional multi-tenancy.">
+<link rel="canonical" href="https://cdr2.com/projects/panic-backstage/">
+<meta property="og:title" content="Panic Backstage">
+<meta property="og:description" content="Venue operating system from booking inquiry to settlement: contracts, ticketing, payments, staffing, promotion, optional multi-tenancy.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Panic Backstage</p>
+<h1>Panic Backstage</h1>
+<p class="lede">Venue operating system from booking inquiry to settlement: contracts, ticketing, payments, staffing, promotion, optional multi-tenancy.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">SQL</li><li class="badge ">HTML</li><li class="badge ">CSS</li><li class="badge ">Shell</li></ul>
+<p>A no-build PHP 8 / MySQL / native Web Components application (about 58,000 lines of PHP under src) covering booking intake and routing, event workspaces, deal-builder contracts with e-signature, ticketing with door scanning and physical ticket batches, Square/Stripe payments, a financial ledger and closeout, staff documents and certifications, multi-channel promotion, an AI assistant, and a database-backed process engine.</p>
+<p><a href="https://github.com/chrisrobison/panic-backstage">chrisrobison/panic-backstage</a></p>
+<h2>Overview</h2><p>Built around a custom Kernel that maps constrained API paths to endpoint classes, documented in an OpenAPI spec that CI checks against the real router. Multi-tenant SaaS mode (database and hostname per venue) is optional and off by default. The repository's own CLAUDE.md states the working checkout is a live production site for a San Francisco venue; this audit read configuration only and did not verify that.</p>
+<h2>Problem</h2><p>Venues run bookings, contracts, ticketing, staffing and settlement across email, spreadsheets and disconnected tools, losing track of deal state and money.</p>
+<h2>Highlights</h2><ul><li>Source-verified implementations for contracts (deal builder, internal and Dropbox Sign providers, PDF), ticketing (orders, door scanner links, physical ticket batches), Square and Stripe providers with HMAC-verified webhooks, ledger/closeout and settlement reports.</li><li>Optional multi-tenant mode resolves a per-venue database from the request hostname with separate super-admin, tenant runtime and provisioning credential tiers.</li><li>Database-backed process runtime with row-locked, resumable, idempotent step advancement.</li><li>Booking Inbox with classifier, routing rules, SLA ticking and an authoritative status-transition validator.</li><li>OpenAPI spec checked against the router in CI; 60 PHP test scripts plus shell integration tests.</li></ul>
+<h2>Architecture</h2><p>Static HTML + native Web Components call JSON endpoints under /api. A single entrypoint boots a custom Kernel that dispatches to endpoint classes (src/*.php). In SaaS mode TenantContext resolves hostname to a tenant database and injects its PDO into Database before any endpoint runs. Background work runs from cron scripts; realtime invalidation uses SSE polling of a DB history table.</p><h3>Components</h3><ul><li>src/Kernel.php (router, 975 lines) and endpoint classes</li><li>src/Tenant/TenantContext.php, src/Http/SuperController.php, src/Database/Connection.php</li><li>src/Contract*.php and src/ContractSignatureProviders/*</li><li>src/Payments/* (Square, Stripe) and src/PosWebhook.php</li><li>src/TicketingService.php, src/Scanner.php, src/PhysicalTicket*</li><li>src/Leads/* and src/LeadsInbox.php (Booking Inbox)</li><li>src/Promote/* with 9 channel adapters</li><li>src/Processes/Runtime/Engine.php</li><li>src/StaffMembers.php, StaffDocs.php, StaffCertifications.php, Payroll.php</li><li>src/Reports.php, src/Ai/*, src/Realtime.php, src/Webauthn.php</li><li>scripts/ (cron jobs, importers, smoke tests)</li></ul><h3>Design decisions</h3><ul><li>Zero build step and zero Composer runtime dependencies to keep operations simple.</li><li>Capture contract terms as structured data first, render the document second.</li><li>Idempotent conditional UPDATEs for task/wait resumption instead of external queues.</li></ul><h3>Tradeoffs</h3><ul><li>SSE connections pin PHP-FPM workers, so realtime is opt-in with a dedicated pool.</li><li>AI features shell out to a locally logged-in claude CLI rather than an API key path.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Keeping contracts, payments, ticketing and settlement consistent on one financial ledger.</li><li>Retrofitting multi-tenancy onto a single-tenant codebase without changing endpoint classes.</li><li>Parsing messy inbound booking emails into structured leads.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=business-process-automation">Business process automation</a></td><td>core</td><td><a href="#ev-pb-kernel">pb-kernel</a>, <a href="#ev-pb-leads">pb-leads</a>, <a href="#ev-pb-process-engine">pb-process-engine</a></td></tr>
+<tr><td><a href="../?cap=multi-tenant-saas">Multi-tenant SaaS</a></td><td>core</td><td><a href="#ev-pb-tenant">pb-tenant</a></td></tr>
+<tr><td><a href="../?cap=fintech-payments">Fintech &amp; payment infrastructure</a></td><td>core</td><td><a href="#ev-pb-payments">pb-payments</a></td></tr>
+<tr><td><a href="../?cap=workflow-orchestration">Workflow orchestration</a></td><td>supporting</td><td><a href="#ev-pb-process-engine">pb-process-engine</a>, <a href="#ev-pb-leads">pb-leads</a></td></tr>
+<tr><td><a href="../?cap=human-in-the-loop">Human-in-the-loop systems</a></td><td>supporting</td><td><a href="#ev-pb-leads">pb-leads</a>, <a href="#ev-pb-ai">pb-ai</a></td></tr>
+<tr><td><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>supporting</td><td><a href="#ev-pb-auth">pb-auth</a></td></tr>
+<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>minor</td><td><a href="#ev-pb-realtime">pb-realtime</a></td></tr>
+<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-pb-kernel">pb-kernel</a>, <a href="#ev-pb-openapi">pb-openapi</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>core</td><td><a href="#ev-pb-kernel">pb-kernel</a>, <a href="#ev-pb-tests">pb-tests</a></td></tr>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-pb-ai">pb-ai</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>Yes — Ran ./tests/run-php-tests.sh (PHP 8 CLI, no composer): 30 hermetic scripts passed, 27 DB-backed scripts skipped by design, 2 failed (physical_ticket_batch_db_test.php and printed_ticket_registration_db_test.php) because they attempted a MySQL connection with no database available, i.e. an environmental failure, not an assertion failure. php -l over 212 tracked src/public PHP files: 0 syntax errors. Shell integration tests, PHPStan and CI results were not run.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read selected source for each domain (see evidence). The repo's CLAUDE.md claims the checkout is a live production site; deploy/apache and deploy/php-fpm configs exist, but production was not verified, so status is working-prototype rather than production. The 712 commits span 2026-04-30 to 2026-10-03.</p>
+<h2>Limitations</h2><ul><li>Deployment and production use are asserted only in repo docs (CLAUDE.md) and were not verified.</li><li>Most DB-backed tests require a MySQL/MariaDB instance and did not run here.</li><li>Promotion adapters, Dropbox Sign, Square, Stripe, Google and FCM integrations were not exercised against live services.</li><li>Internal e-signature is a magic-link flow; the docs state clause text is starter boilerplate, not legal advice.</li><li>Payroll is a CSV export, not payroll processing.</li><li>Contains venue-specific business data and fixtures (see security file).</li></ul>
+<h2>Security notes</h2><ul><li>Credentials at rest are encrypted with a key-rotation script; webhooks verify HMAC signatures with constant-time comparison; scanner tokens are stored as hashes.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-pb-kernel"><td>Custom kernel boots Env/AppSettings and dispatches constrained /api paths to endpoint classes; route table mirrored in README and docs/openapi.yaml.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Kernel.php">src/Kernel.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-tenant"><td>resolve() looks up tenant_domains JOIN tenants (status active) from the validated request host, injects the tenant PDO; Database/Connection.php defines SUPER_/TENANT_/PROVISION_ credential tiers; SuperController handles /super before tenant resolution.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Tenant/TenantContext.php">src/Tenant/TenantContext.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-contracts"><td>Internal magic-link signing plus Dropbox Sign and mock providers behind ContractSignatureProviderInterface; ContractService, ContractRenderer, ContractPdfService and ContractAuditLog support the deal builder.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/ContractSignatureProviders/InternalProvider.php">src/ContractSignatureProviders/InternalProvider.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-payments"><td>Square and Stripe providers; Square webhook uses HMAC-SHA256 with hash_equals; PosWebhook.php and FinancialReconciler.php handle POS events and reconciliation.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Payments/SquareProvider.php">src/Payments/SquareProvider.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-ticketing"><td>Scanner links store only a sha256 hash and optional PIN hash, one-time scanner token redeem endpoint; TicketingService.php and PhysicalTicketBatchService.php cover orders and print batches.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Scanner.php">src/Scanner.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-leads"><td>Booking Inbox status-transition validator with required reasons and manager-approval gates; Classifier, RoutingEngine, SlaSettings, ThreadMatcher and LeadEmailParser support intake.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Leads/StatusMachine.php">src/Leads/StatusMachine.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-process-engine"><td>Database-backed resumable process runtime: row-locked advance(), idempotent conditional resume, bounded step count per burst.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Processes/Runtime/Engine.php">src/Processes/Runtime/Engine.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-promote"><td>Nine channel adapters (Bluesky, Email, Eventbrite, Facebook, Instagram, Luma, Threads, TikTok, Twitter) each contain real outbound HTTP calls; not exercised against live APIs here.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Promote/Adapters/BlueSkyAdapter.php">src/Promote/Adapters/BlueSkyAdapter.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-auth"><td>HS256 token auth with refresh cookies, magic links and WebAuthn registration/assertion verification (src/Auth.php, src/SessionCookies.php).</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Webauthn.php">src/Webauthn.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-realtime"><td>SSE stream that polls db_history in a bounded loop; opt-in because each connection pins a PHP-FPM worker.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Realtime.php">src/Realtime.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-reports"><td>Booking-inbox, overview and settlement reports with CSV export; src/Payroll.php exports payroll CSV for venue admins.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Reports.php">src/Reports.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-ai"><td>AI assistant and lead classification spawn the local claude CLI headless with env stripping and timeouts; JSON conformance is lenient parsing, not schema-enforced.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/src/Ai/ClaudeCli.php">src/Ai/ClaudeCli.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-openapi"><td>CI script compares docs/openapi.yaml with the real router.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/scripts/check-openapi-routes.php">scripts/check-openapi-routes.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pb-tests"><td>Executed: 30 passed, 27 skipped (need DB), 2 failed for lack of a DB connection.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/tests/run-php-tests.sh">tests/run-php-tests.sh</a></td><td>Verified by running it</td></tr>
+<tr id="ev-pb-deploy"><td>Apache and PHP-FPM pool config templates exist; README/CLAUDE.md claim of live production is unverified.</td><td><a class="mono" href="https://github.com/chrisrobison/panic-backstage/blob/HEAD/deploy/apache/panic-fpm-handler.conf">deploy/apache/panic-fpm-handler.conf</a></td><td>Stated in README only</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../panicbooking/">Panic Booking</a></li><li><a href="../panicmic/">PanicMic</a></li><li><a href="../business-os/">Business OS (early U2OS)</a></li><li><a href="../bandbrief/">BandBrief</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

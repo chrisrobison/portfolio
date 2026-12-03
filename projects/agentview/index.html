@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentView (TextWeb predecessor) · Christopher Robison</title>
+<meta name="description" content="Original three-commit name for the text-grid web renderer that was renamed to TextWeb.">
+<link rel="canonical" href="https://cdr2.com/projects/agentview/">
+<meta property="og:title" content="AgentView (TextWeb predecessor)">
+<meta property="og:description" content="Original three-commit name for the text-grid web renderer that was renamed to TextWeb.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / AgentView (TextWeb predecessor)</p>
+<h1>AgentView (TextWeb predecessor)</h1>
+<p class="lede">Original three-commit name for the text-grid web renderer that was renamed to TextWeb.</p>
+<ul class="badges"><li class="badge warn">Archived</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li></ul>
+<p>The first public repo for the text-grid renderer, with renderer, CLI, HTTP server and a job-application script. Its full history is a prefix of the textweb repository: the TextWeb repo's fourth commit is titled 'Rename to TextWeb, add MIT license'. It is a superseded snapshot, not a separate project.</p>
+<p><a href="https://github.com/chrisrobison/agentview">chrisrobison/agentview</a></p>
+
+<h2>Problem</h2><p>Early prototype of rendering web pages as text grids for LLM agents.</p>
+<h2>Highlights</h2><ul><li>Superseded by textweb; list textweb instead</li></ul>
+<h2>Architecture</h2><p>renderer.js, browser.js, cli.js, server.js and apply.js (565 lines); no MCP server and no tests beyond a referenced test/basic.js that is not in the repo.</p><h3>Components</h3><ul><li>src/renderer.js</li><li>src/browser.js</li><li>src/cli.js</li><li>src/server.js</li><li>src/apply.js</li></ul>
+
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=browser-automation">Browser internals &amp; automation</a></td><td>supporting</td><td><a href="#ev-renderer-v0">renderer-v0</a>, <a href="#ev-history-identical">history-identical</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — package.json test script points to test/basic.js, which does not exist in the repo.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Relationship confirmed by git: the three agentview commits (be9d06a, 978ba64, a75cfa6) are the first three commits of the textweb repository, followed by d21d395 'Rename to TextWeb, add MIT license'. An npm package named agentview exists (0.1.13) but predates this repo and was not verified as the author's; do not claim it.</p>
+<h2>Limitations</h2><ul><li>Superseded and unmaintained</li><li>No license file (textweb added MIT at the rename)</li><li>Missing referenced test file</li></ul>
+
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-renderer-v0"><td>452-line early renderer later expanded to 980 lines in textweb</td><td><a class="mono" href="https://github.com/chrisrobison/agentview/blob/HEAD/src/renderer.js">src/renderer.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-history-identical"><td>Commit hashes match the first three commits in textweb; rename commit follows</td><td><a class="mono" href="https://github.com/chrisrobison/agentview/blob/HEAD/git log">git log</a></td><td>Verified by running it</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../textweb/">TextWeb</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrogram / Enscribe · Christopher Robison</title>
+<meta name="description" content="Web Audio spectrogram visualizer with an image-to-audio upload flow (conversion done by an external CLI).">
+<link rel="canonical" href="https://cdr2.com/projects/spectrogram-enscribe/">
+<meta property="og:title" content="Spectrogram / Enscribe">
+<meta property="og:description" content="Web Audio spectrogram visualizer with an image-to-audio upload flow (conversion done by an external CLI).">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Spectrogram / Enscribe</p>
+<h1>Spectrogram / Enscribe</h1>
+<p class="lede">Web Audio spectrogram visualizer with an image-to-audio upload flow (conversion done by an external CLI).</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li></ul>
+<p>Two single-file pages: a live scrolling spectrogram built on the Web Audio AnalyserNode (microphone or audio file), and an image-upload page that has a PHP endpoint rotate the image and hand it to an external 'enscribe' command-line tool, then plays the returned audio and draws its spectrogram. The image-to-sound algorithm itself is not in the repository.</p>
+<p><a href="https://github.com/chrisrobison/spectrogram">chrisrobison/spectrogram</a></p>
+
+<h2>Problem</h2><p>Visualise audio spectra in the browser and hear images rendered as sound whose spectrogram reproduces the picture.</p>
+<h2>Highlights</h2><ul><li>Real-time scrolling spectrogram drawn per animation frame from AnalyserNode frequency data with selectable FFT size and scroll speed.</li><li>Upload flow with server-side validation, 90-degree rotation (Imagick with GD fallback) and shell invocation of an external converter.</li></ul>
+<h2>Architecture</h2><p>Static page uploads an image to enscribe.php, which validates, rotates and execs the external 'enscribe' binary to produce a WAV; the page decodes and plays it while an AnalyserNode drives a canvas that scrolls one column per frame.</p><h3>Components</h3><ul><li>index.html (Enscribe page: upload, playback, linear-frequency spectrogram)</li><li>spectrogram.html (earlier mic/file spectrogram page)</li><li>enscribe.php (upload, rotate, exec)</li></ul><h3>Design decisions</h3><ul><li>Linear frequency mapping so image rows map to frequency bins.</li><li>Rotate image 90 degrees before conversion so time runs along the image's horizontal axis.</li></ul><h3>Tradeoffs</h3><ul><li>Depends on an external, uncommitted binary, so the repo is not runnable end to end by itself.</li><li>Per-pixel fillRect drawing is simple but not optimised.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Aligning image axes with the spectrogram's time/frequency axes.</li><li>Keeping a scrolling canvas responsive using getImageData/putImageData shifts.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=media-streaming">Media streaming</a></td><td>supporting</td><td><a href="#ev-spec-web-audio-viz">spec-web-audio-viz</a>, <a href="#ev-spec-enscribe-php">spec-enscribe-php</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-spec-web-audio-viz">spec-web-audio-viz</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No tests; nothing run (needs PHP plus the external enscribe tool and a browser).</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">index.html, spectrogram.html and enscribe.php read.</p>
+<h2>Limitations</h2><ul><li>Image-to-audio conversion relies on an external 'enscribe' binary that is not in the repo; the algorithm cannot be credited from this source.</li><li>README features (colour maps, pause/resume, hamburger menu, mic in the main page) are not present in the current pages.</li><li>spectrogram.html posts to enscribe_handler.php, which does not exist in the repo.</li><li>Repository contains about 50 MB of generated audio and uploads (see security file).</li><li>No tests.</li></ul>
+<h2>Security notes</h2><ul><li>Prototype upload endpoint; see private audit.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-spec-web-audio-viz"><td>AudioContext + AnalyserNode (selectable fftSize), getByteFrequencyData each requestAnimationFrame, canvas shifted by pxSpeed columns and new column painted in grayscale.</td><td><a class="mono" href="https://github.com/chrisrobison/spectrogram/blob/HEAD/index.html#L144">index.html#L144</a></td><td>Verified in source</td></tr>
+<tr id="ev-spec-mic-file-page"><td>Earlier page wires getUserMedia microphone and decodeAudioData file playback into the same analyser pattern.</td><td><a class="mono" href="https://github.com/chrisrobison/spectrogram/blob/HEAD/spectrogram.html#L71">spectrogram.html#L71</a></td><td>Verified in source</td></tr>
+<tr id="ev-spec-enscribe-php"><td>Validates type/size, rotates with Imagick or GD, then exec()s the external 'enscribe' command with escapeshellarg; the converter itself is not in the repo.</td><td><a class="mono" href="https://github.com/chrisrobison/spectrogram/blob/HEAD/enscribe.php#L118">enscribe.php#L118</a></td><td>Verified in source</td></tr>
+<tr id="ev-spec-readme-overclaims"><td>README lists customizable colour mapping, pause/resume and a hamburger menu; none of these were found in index.html or spectrogram.html (grayscale only, no pause control).</td><td><a class="mono" href="https://github.com/chrisrobison/spectrogram/blob/HEAD/README.md#L11">README.md#L11</a></td><td>Stated in README only</td></tr>
+</tbody></table></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

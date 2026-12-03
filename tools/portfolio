@@ -2,10 +2,11 @@
 // portfolio — maintenance CLI. Zero dependencies; Node >= 18.
 // Read-only commands: validate, audit, match, select-projects, check-links, scan
 // Write commands (support --dry-run, show a diff first): generate, export-resume
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSchema, checkCatalog } from './lib/validate.mjs';
+import { buildSite } from './lib/site.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PRIVATE_DIR = process.env.PORTFOLIO_PRIVATE_DIR || join(process.env.HOME || '', '.portfolio-private');
@@ -56,6 +57,31 @@ const commands = {
     const out = args.indexOf('--out');
     if (out >= 0) { writeFileSync(args[out + 1], L.join('\n') + '\n', { mode: 0o600 }); console.log(`wrote ${args[out + 1]}`); }
     else console.log(L.join('\n'));
+    return 0;
+  },
+
+  // Generate the static site from data/*.json. --dry-run lists what would change and writes nothing.
+  // Tracks generated files in site-manifest.json so pages for removed projects are cleaned up.
+  build(args) {
+    if (commands.validate([]) !== 0) { console.error('build aborted: catalog does not validate'); return 1; }
+    const dry = args.includes('--dry-run');
+    const files = buildSite(ROOT);
+    const manifestPath = join(ROOT, 'site-manifest.json');
+    const old = existsSync(manifestPath) ? readJson(manifestPath).files : [];
+    let added = 0, changed = 0, same = 0;
+    for (const [rel, content] of files) {
+      const abs = join(ROOT, rel);
+      const prev = existsSync(abs) ? readFileSync(abs, 'utf8') : null;
+      if (prev === content) { same++; continue; }
+      prev === null ? added++ : changed++;
+      if (dry) { console.log(`${prev === null ? 'add   ' : 'change'} ${rel}`); continue; }
+      mkdirSync(dirname(abs), { recursive: true });
+      writeFileSync(abs, content);
+    }
+    const stale = old.filter(f => !files.has(f));
+    for (const f of stale) { console.log(`${dry ? 'remove (dry-run)' : 'remove'} ${f}`); if (!dry) rmSync(join(ROOT, f), { force: true }); }
+    if (!dry) writeFileSync(manifestPath, JSON.stringify({ generatedBy: 'tools/portfolio build', files: [...files.keys()].sort() }, null, 2) + '\n');
+    console.log(`${dry ? 'would write' : 'wrote'}: ${added} added, ${changed} changed, ${same} unchanged, ${stale.length} removed`);
     return 0;
   },
 };

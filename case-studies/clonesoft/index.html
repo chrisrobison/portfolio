@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloneSoft: running a pet-cloning laboratory on a metadata-driven PHP framework · Christopher Robison</title>
+<meta name="description" content="Sanitized case study: CloneSoft: running a pet-cloning laboratory on a metadata-driven PHP framework">
+<link rel="canonical" href="https://cdr2.com/case-studies/clonesoft/">
+<meta property="og:title" content="CloneSoft: running a pet-cloning laboratory on a metadata-driven PHP framework">
+<meta property="og:description" content="Sanitized case study: CloneSoft: running a pet-cloning laboratory on a metadata-driven PHP framework">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/">Projects</a><a href="../../case-studies/" aria-current="page">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Case studies</a> / clonesoft</p><article class="prose"><h1>CloneSoft: running a pet-cloning laboratory on a metadata-driven PHP framework</h1>
+<p><strong>Genetic Savings &amp; Clone · Senior Programmer/Architect, promoted to VP Engineering · 2004 – 2006</strong> Historical, sanitized case study. The source code is private, and no customer, pet-owner, genetic, financial or credential data appears here.</p>
+<h2>The problem</h2>
+<p>Genetic Savings &amp; Clone offered genetic preservation and, later, commercial pet cloning. A single customer order passed through order intake and payment, laboratory sample handling, cryogenic storage, clinic and veterinarian coordination, and delivery. The company needed one system to follow each order end to end and give managers reports.</p>
+<h2>What was built</h2>
+<p>CloneSoft was an internal web application in PHP and MySQL. The core idea was to <strong>drive the user interface from database metadata</strong> and not from hand-built pages.</p>
+<ul><li><strong>A &quot;boss&quot; framework.</strong> A hierarchy of Module, Process, Action and Operation records stored in the database generated navigation and screens.</li><li><strong>A generic object layer.</strong> One database-object layer handled search, store and relate for every entity.</li><li><strong>Form generation and validation.</strong> Forms and validators were built from definitions.</li><li><strong>Workflow screens.</strong> About 60 template screens covered laboratory work, storage inventory, clinic coordination, order intake with payment authorization, and reporting.</li><li><strong>Administration tools.</strong> Tools for users and groups, database editing, file management and application configuration.</li><li><strong>Built-in help and a bug tracker</strong> for internal staff.</li></ul>
+<p>A companion web database, CatBank, identified feline DNA records for the company's genetic bank. The resume describes it as integrated with gene-analysis hardware; that integration was not part of this review.</p>
+<h2>A memorable milestone</h2>
+<p>Christopher took part in the company's commercial cloning work and personally delivered Little Nicky, the first commercially cloned cat, to his owner.</p>
+<h2>What the code review confirmed</h2>
+<p>On 2026-12-02 the surviving code was reviewed from a private repository holding a later import of the original files. The review confirmed the framework structure, the object layer, the workflow templates and the admin tools described above. It did not run the code.</p>
+<h2>Reported outcomes</h2>
+<p>From Christopher's resume, not independently verified: business-process automation reduced manual order processing time by about half, and the cloning milestone raised the company's visibility.</p>
+<h2>Engineering notes</h2>
+<ul><li><strong>Metadata over pages.</strong> Adding a workflow meant adding records, not writing screens, which suited a small team building many internal tools quickly.</li><li><strong>One object layer.</strong> A single persistence abstraction kept dozens of screens consistent.</li><li><strong>Period-appropriate trade-offs.</strong> It was PHP 4-era code with global state and configuration held in source, normal for 2004 and not a pattern to copy today.</li></ul>
+<h2>Honest limitations</h2>
+<ul><li>It is historical and unmaintained and cannot run as it stands.</li><li>Original CVS revision history was not preserved in git, so authorship and dates rest on the surviving files and the resume.</li><li>The repository contains sensitive material and will stay private; this case study is hand-written and is the only public description.</li></ul>
+<h2>Capabilities demonstrated</h2>
+<p>Business process automation · Database architecture · Metadata-driven application frameworks · Workflow modeling · Engineering leadership</p></article>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

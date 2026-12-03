@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTT System · Christopher Robison</title>
+<meta name="description" content="Browser push-to-talk prototype: Node WebSocket signaling, WebRTC audio mesh, worker-based client networking.">
+<link rel="canonical" href="https://cdr2.com/projects/ptt-system/">
+<meta property="og:title" content="PTT System">
+<meta property="og:description" content="Browser push-to-talk prototype: Node WebSocket signaling, WebRTC audio mesh, worker-based client networking.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / PTT System</p>
+<h1>PTT System</h1>
+<p class="lede">Browser push-to-talk prototype: Node WebSocket signaling, WebRTC audio mesh, worker-based client networking.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A vanilla-JS push-to-talk prototype for dispatcher and driver use. A small Node server (ws) handles username login, presence, heartbeats and WebRTC signaling relay; the browser runs the WebSocket in a Web Worker and sends microphone audio peer-to-peer by toggling a track on RTCPeerConnections. It is a single-commit prototype with no automated tests, and its auto-reconnect path does not work as written.</p>
+<p><a href="https://github.com/chrisrobison/ptt-system">chrisrobison/ptt-system</a></p>
+<h2>Overview</h2><p>Server (server/index.js, about 600 lines) serves static files, a small username register/login API with file-based user records, and a WebSocket endpoint with auth, heartbeat, status_change and signal relay messages. Client (public/js/main.js, webrtc-manager.js, workers/ws-worker.js) runs signaling over a dedicated Web Worker, creates one RTCPeerConnection per online user, and implements PTT by enabling or disabling the local microphone track while a button is held (mouse or touch). A PWA manifest and service worker are included.</p>
+<h2>Problem</h2><p>Dispatch and bus-driver crews need a low-friction, installable, hands-on push-to-talk channel that works in a mobile browser without a native app or a media server.</p>
+<h2>Highlights</h2><ul><li>WebSocket signaling relay for WebRTC offer/answer/ICE with server-side presence (join, leave, online/busy/away) and a heartbeat sweep that evicts stale clients.</li><li>Client networking isolated in a Web Worker (connect, heartbeat, send, status change) with the main thread owning WebRTC and UI.</li><li>Push-to-talk implemented by gating the microphone track per button press, with mouse and touch handlers and haptic feedback via navigator.vibrate.</li></ul>
+<h2>Architecture</h2><p>Browser clients connect to a Node HTTP+WebSocket server for auth, presence and signaling only. Audio never touches the server: each client opens a direct RTCPeerConnection to every other online user (full mesh, STUN only) and PTT unmutes the shared local track.</p><h3>Components</h3><ul><li>server/index.js (HTTP static + /api/register|login|users + WebSocket)</li><li>server/validation.js (username/status validation, in-memory rate limiter)</li><li>public/workers/ws-worker.js (WebSocket, heartbeat, reconnect timer)</li><li>public/js/webrtc-manager.js (RTCPeerConnection per peer, mic track gating)</li><li>public/js/main.js (UI, PTT handlers, signaling dispatch)</li><li>public/sw.js + manifest.json (PWA shell caching)</li><li>users/ (file-per-user JSON store)</li></ul><h3>Design decisions</h3><ul><li>Keep media peer-to-peer so the server needs no audio handling or codecs.</li><li>Run WebSocket I/O in a Web Worker so signaling and heartbeats are not blocked by UI work.</li><li>Username-only login with file-based user records to avoid a database dependency.</li></ul><h3>Tradeoffs</h3><ul><li>Full-mesh audio scales poorly with many peers (every client holds N-1 connections and the PTT track goes to all of them).</li><li>STUN only, no TURN: peers behind symmetric NAT or restrictive firewalls will not connect.</li><li>No credentials: any client can log in as any existing username.</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
+  A[Client A: UI + WebRTC] &lt;--&gt;|postMessage| WA[ws-worker A]
+  B[Client B: UI + WebRTC] &lt;--&gt;|postMessage| WB[ws-worker B]
+  WA &lt;--&gt;|WebSocket: auth, presence, signal| S[(Node ws server)]
+  WB &lt;--&gt;|WebSocket| S
+  A &lt;-.-&gt;|WebRTC audio, STUN only| B</code></pre></details>
+<h2>Engineering challenges</h2><ul><li>Coordinating WebRTC offer/answer/ICE through a thin signaling relay with presence events.</li><li>Mapping a hold-to-talk interaction onto mouse and touch events including cancel and leave cases.</li><li>Detecting dead connections with both server-side ping/pong and an application-level heartbeat.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>core</td><td><a href="#ev-ptt-signal-relay">ptt-signal-relay</a>, <a href="#ev-ptt-webrtc-audio">ptt-webrtc-audio</a>, <a href="#ev-ptt-ws-worker">ptt-ws-worker</a>, <a href="#ev-ptt-presence-heartbeat">ptt-presence-heartbeat</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-ptt-ws-worker">ptt-ws-worker</a>, <a href="#ev-ptt-mobile-pwa">ptt-mobile-pwa</a></td></tr>
+<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-ptt-webrtc-audio">ptt-webrtc-audio</a>, <a href="#ev-ptt-mobile-pwa">ptt-mobile-pwa</a></td></tr>
+<tr><td><a href="../?cap=observability-reliability">Observability &amp; reliability</a></td><td>minor</td><td><a href="#ev-ptt-presence-heartbeat">ptt-presence-heartbeat</a>, <a href="#ev-ptt-reconnect-defect">ptt-reconnect-defect</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No automated tests; package.json has no test script (only a manual TESTING_GUIDE.md). Executed one zero-install check: the ws-worker.js source was loaded in a Node vm sandbox with a mock WebSocket and an unclean close was simulated; no live server, browser or audio was run.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Server and client code read in full. No browser run, so end-to-end audio is unverified. Reconnect defect confirmed by the mock harness.</p>
+<h2>Limitations</h2><ul><li>Auto-reconnect does not actually re-open the socket (see ptt-reconnect-defect); heartbeat-timeout and duplicate-login closes are never retried; reconnect delay is a fixed 3 s with no backoff or jitter.</li><li>No channels or talk groups: 'group broadcasting' is full-mesh all-to-all audio; PTT transmits to every connected peer.</li><li>No TURN server and no explicit handling of offer glare: both peers can send offers when one joins (from reading the code; not reproduced in a browser).</li><li>Username-only authentication with no password or token; GET /api/users is unauthenticated; one active session per username.</li><li>No floor control, talk-over arbitration, recording or push notifications (README lists these as planned).</li><li>getAudioLevel() creates a new AnalyserNode on every call.</li><li>No automated tests; load and latency figures in the docs are unsubstantiated.</li></ul>
+<h2>Security notes</h2><ul><li>Prototype authentication only (no credentials); not suitable for exposure beyond a trusted network without redesign.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-ptt-signal-relay"><td>'signal' WebSocket messages are relayed to targetUserId with fromUserId attached; client-side offers, answers and ICE candidates travel through this.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/server/index.js#L471">server/index.js#L471</a></td><td>Verified in source</td></tr>
+<tr id="ev-ptt-webrtc-audio"><td>One RTCPeerConnection per peer, getUserMedia with echo cancellation/noise suppression, local track enabled/disabled for PTT, remote stream played via an Audio element; ICE servers are Google STUN only.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/public/js/webrtc-manager.js">public/js/webrtc-manager.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-ptt-ws-worker"><td>WebSocket owned by a dedicated Web Worker that exposes connect/disconnect/send/change_status and sends a 25 s heartbeat; main.js talks to it via postMessage.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/public/workers/ws-worker.js">public/workers/ws-worker.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-ptt-presence-heartbeat"><td>connectedUsers map; user_joined/user_left/user_status_changed broadcasts; heartbeat message with ack; 15 s sweep evicts clients silent for 45 s and sends ws pings.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/server/index.js#L440">server/index.js#L440</a></td><td>Verified in source</td></tr>
+<tr id="ev-ptt-reconnect-defect"><td>onclose schedules a reconnect but never sets ws = null, so connect() returns early ('Already connected or connecting'). A mock-WebSocket run showed the worker posting 'reconnecting' but creating no second socket. Clean closes (code 1000, including the server's heartbeat-timeout close) never trigger reconnect at all.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/public/workers/ws-worker.js#L87">public/workers/ws-worker.js#L87</a></td><td>Verified by running it</td></tr>
+<tr id="ev-ptt-mesh-no-channels"><td>On auth_success and user_joined the client offers to every online user; there is no channel, talkgroup or room concept in server or client, so 'group broadcast' is all-to-all mesh.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/public/js/main.js#L270">public/js/main.js#L270</a></td><td>Verified in source</td></tr>
+<tr id="ev-ptt-mobile-pwa"><td>PTT button handles mousedown/up/leave and touchstart/end/cancel; vibration feedback; responsive CSS breakpoints at 768 and 480 px; manifest.json and sw.js cache-first service worker.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/public/js/main.js#L59">public/js/main.js#L59</a></td><td>Verified in source</td></tr>
+<tr id="ev-ptt-readme-claims"><td>Claims of 'tested up to 100 concurrent users' and '&lt;50ms' latency have no supporting test or load script in the repo.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/PROJECT_SUMMARY.md#L358">PROJECT_SUMMARY.md#L358</a></td><td>Stated in README only</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../crchat/">CR Chat</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

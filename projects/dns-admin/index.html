@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Admin · Christopher Robison</title>
+<meta name="description" content="Web UI and PHP/MySQL API for editing DNS zone records stored in a database table">
+<link rel="canonical" href="https://cdr2.com/projects/dns-admin/">
+<meta property="og:title" content="DNS Admin">
+<meta property="og:description" content="Web UI and PHP/MySQL API for editing DNS zone records stored in a database table">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / DNS Admin</p>
+<h1>DNS Admin</h1>
+<p class="lede">Web UI and PHP/MySQL API for editing DNS zone records stored in a database table</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A browser interface and PHP endpoint for viewing and editing DNS records held in a MySQL 'dns' table (zone, ttl, type, host, MX priority, data, SOA fields). It manages rows in the database; it does not itself serve DNS, write zone files, or reload a name server.</p>
+<p><a href="https://github.com/chrisrobison/dns">chrisrobison/dns</a></p>
+<h2>Overview</h2><p>The UI lists zones, shows the records of a zone and supports inline edits. The API supports listing zones and records, creating records, a backed-up zone removal and a zone-creation template; several write paths are incomplete or buggy in the committed code.</p>
+<h2>Problem</h2><p>Provide a lighter-weight, keyboard-friendly alternative to heavyweight DNS administration panels for a small hosting operation that keeps zones in a database-backed name server.</p>
+<h2>Highlights</h2><ul><li>Edits DNS resource records (A, CNAME, MX, NS, TXT, SOA fields) stored in a MySQL table through a PHP JSON endpoint</li><li>Zone-creation template generates SOA, NS, MX, A and CNAME records with a YYYYMMDDHH serial</li><li>Zone removal first dumps the zone's rows with mysqldump to a backup file</li><li>Front end refactored from a monolithic page to ES modules (test.html uses the modular version)</li></ul>
+<h2>Architecture</h2><p>Static HTML/JS front end calls api/index.php with an x= action parameter. The API reads and writes rows of a single dns table in a MySQL database named 'system'; a separate (unseen) DNS server is assumed to consume that table.</p><h3>Components</h3><ul><li>index.html (monolithic UI, 782 lines) and js/*.js modular rewrite</li><li>api/index.php (action dispatcher: get_zones, get_zone, new_record, rm_record, rm_zone, new_zone, update_record)</li><li>Apache .htaccess Basic authentication</li><li>tests/new_record.php (a stub that sets request variables, not an assertion test)</li></ul><h3>Design decisions</h3><ul><li>Keep DNS data in a relational table so a database-backed name server can read it</li><li>Single-endpoint action dispatcher for a tiny front end</li><li>Basic authentication at the web server instead of application accounts</li></ul><h3>Tradeoffs</h3><ul><li>No record-level validation (RFC syntax, CNAME conflicts, trailing dots) and no zone-file export or name-server reload</li><li>Hard-coded nameservers, IP address and default contact in the zone template</li></ul>
+<h2>Engineering challenges</h2><ul><li>Representing heterogeneous record types (SOA, MX, TXT) in one wide table and one editable grid</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=infrastructure-automation">Infrastructure automation</a></td><td>core</td><td><a href="#ev-dns-table-api">dns-table-api</a>, <a href="#ev-zone-template">zone-template</a>, <a href="#ev-zone-backup">zone-backup</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-dns-table-api">dns-table-api</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No automated tests; tests/new_record.php is a request-variable stub. Not run (needs MySQL).</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Source shows read paths and new_record as working in principle. update_record dispatches to an undefined updateRecord() function; rmRecord calls mysqli_query without the link argument and deletes by id without scoping to the domain; rmZone only backs up (no delete is executed) yet reports 'removed'; newZone prints SQL and has its execution commented out.</p>
+<h2>Limitations</h2><ul><li>Database-row editor only: does not serve DNS, generate BIND zone files, validate records, or reload a name server</li><li>update_record handler is missing; record deletion and zone deletion are incomplete or buggy</li><li>No tests; hard-coded organisation-specific nameservers and defaults</li><li>No DNSSEC, ACL, audit log, or multi-user roles</li></ul>
+<h2>Security notes</h2><ul><li>See private security audit: stored XSS via innerHTML of record data, DB password on a shell command line, unescaped inputs in newRecord</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-dns-table-api"><td>Action dispatcher over a MySQL dns table: get_zones, get_zone, get_all, new_record, rm_record, rm_zone, new_zone, update_record</td><td><a class="mono" href="https://github.com/chrisrobison/dns/blob/HEAD/api/index.php#L29-L63">api/index.php#L29-L63</a></td><td>Verified in source</td></tr>
+<tr id="ev-zone-template"><td>newZone builds SOA/NS/MX/A/CNAME records from a template with YYYYMMDDHH serial but only prints the SQL (execution commented out)</td><td><a class="mono" href="https://github.com/chrisrobison/dns/blob/HEAD/api/index.php#L174-L227">api/index.php#L174-L227</a></td><td>Verified in source</td></tr>
+<tr id="ev-zone-backup"><td>rmZone runs mysqldump of the zone's rows to a backup file and returns success without executing a DELETE</td><td><a class="mono" href="https://github.com/chrisrobison/dns/blob/HEAD/api/index.php#L143-L166">api/index.php#L143-L166</a></td><td>Verified in source</td></tr>
+<tr id="ev-ui-modular"><td>Modular ES-module front end (api, records, zones, keyboard, state) added Jan 2025 alongside the monolithic index.html</td><td><a class="mono" href="https://github.com/chrisrobison/dns/blob/HEAD/js/main.js">js/main.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-basic-auth"><td>Apache Basic authentication guards the app</td><td><a class="mono" href="https://github.com/chrisrobison/dns/blob/HEAD/.htaccess">.htaccess</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../dbtool2/">dbtool2</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

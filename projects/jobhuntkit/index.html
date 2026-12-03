@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobHuntKit / NextRole (resume-tool) · Christopher Robison</title>
+<meta name="description" content="Local-first Web Components job-search workspace with JSON Resume editing, LLM resume tailoring and match analysis">
+<link rel="canonical" href="https://cdr2.com/projects/jobhuntkit/">
+<meta property="og:title" content="JobHuntKit / NextRole (resume-tool)">
+<meta property="og:description" content="Local-first Web Components job-search workspace with JSON Resume editing, LLM resume tailoring and match analysis">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / JobHuntKit / NextRole (resume-tool)</p>
+<h1>JobHuntKit / NextRole (resume-tool)</h1>
+<p class="lede">Local-first Web Components job-search workspace with JSON Resume editing, LLM resume tailoring and match analysis</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">Python</li><li class="badge ">HTML</li><li class="badge ">CSS</li><li class="badge ">SQL</li></ul>
+<p>A no-build, Web Components application that tracks jobs, edits JSON Resume documents and calls Claude/OpenAI/WebLLM (through a browser worker, a PHP proxy or a Node server) to tailor resumes, write cover letters and score job-resume match. It stores data in IndexedDB with localStorage fallback and includes a browser extension, job scrapers, a Capacitor mobile shell and a Node server with sync and Stripe subscription code. The jobhuntkit.com repository is its marketing and licensing site and embeds this app as a git submodule.</p>
+<p><a href="https://github.com/chrisrobison/resume-tool">chrisrobison/resume-tool</a> · <a href="https://github.com/chrisrobison/jobhuntkit.com">chrisrobison/jobhuntkit.com</a> · <a href="https://jobhuntkit.com">Website</a></p>
+<h2>Overview</h2><p>resume-tool (published as 'nextrole' 2.0.0 in package.json, branded JobHuntKit on the site) is the application; jobhuntkit.com is the landing page, checkout/activation pages and an extension download. Both feed the job-matching workflow: jobs (from the extension, scrapers or HN feed) and resumes (JSON Resume) are combined in an LLM prompt that returns an overall score and gap analysis.</p>
+<h2>Problem</h2><p>Job seekers juggle listings, tailored resumes and cover letters across tools and do not want to hand their data to a hosted service.</p>
+<h2>Highlights</h2><ul><li>Resume data uses the JSON Resume schema with local extensions (meta block with id/version/lastModified, free-text 'period' and flat location fields on work entries, company alias); YAML-to-PDF export also present</li><li>AI operations (tailor-resume, generate-cover-letter, analyze-match, parse-job, ingest-jobs) run in a Web Worker against Anthropic/OpenAI or an in-browser WebLLM model; match analysis is an LLM-prompted score object, not an algorithmic matcher</li><li>Storage layer tries IndexedDB through a data worker, falls back to localStorage, migrates the legacy 'jobHuntData' blob, and offers PBKDF2 + AES-GCM encryption</li><li>Ships a Manifest V3 extension with LinkedIn, Indeed and Glassdoor parsers, a hiring.cafe scraper and a Hacker News jobs feed adapter</li><li>Counted 169 unit-style test cases in 4 Vitest files and 103 Cypress cases in 9 spec files (none executed)</li></ul>
+<h2>Architecture</h2><p>A Web Components front end with a global store and a worker-based AI layer persists to IndexedDB (via a data worker) with localStorage fallback. Optional back ends: a PHP AI proxy, and a Node/Express server with sync, OAuth, Stripe and admin routes backed by SQLite/MySQL. A browser extension and scrapers feed job records in.</p><h3>Components</h3><ul><li>components/ (18 component files, 23 customElements.define calls: job-manager, resume-editor, resume-viewer, job-search, ai assistant, analytics, settings)</li><li>js/ services: ai-service, storage, store, encryption-service, extension-sync, import-export</li><li>workers/ai-worker.js, data-worker.js, db-worker.js, browser-llm.js</li><li>extension/ (MV3 content scripts and site parsers) and scrapers/ (hiring.cafe)</li><li>server/ (Express: sync, auth, OAuth, subscriptions, payments, admin; SQLite and MySQL schemas)</li><li>android/ and ios/ Capacitor projects</li><li>jobhuntkit.com landing, checkout-success and license-activation pages</li></ul><h3>Design decisions</h3><ul><li>Local-first storage with an optional sync server so the app works without an account</li><li>AI calls isolated in a Web Worker so the UI stays responsive</li><li>JSON Resume as the interchange format for resumes</li><li>No framework or build step; standards-based Web Components</li></ul><h3>Tradeoffs</h3><ul><li>API keys can live in the browser, which is a trade-off against a server proxy</li><li>Large amount of in-repo planning/'completion' documentation that overstates readiness relative to the code and tests</li><li>Two storage generations (localStorage and IndexedDB) and a legacy jobs.html plus new app.html coexist</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
+  X[Browser extension / scrapers / HN feed] --&gt; J[Job records]
+  R[JSON Resume editor] --&gt; S[(IndexedDB via data worker)]
+  J --&gt; S
+  S --&gt; W[AI worker]
+  W --&gt; L[Claude / OpenAI / WebLLM]
+  L --&gt; M[tailored resume, cover letter, match score]
+  S -. optional sync .-&gt; N[Node server SQLite/MySQL]</code></pre></details>
+<h2>Engineering challenges</h2><ul><li>Migrating from a localStorage blob to IndexedDB without data loss</li><li>Parsing job postings from third-party sites with brittle markup</li><li>Combining local-first storage with an optional authenticated sync and subscription back end</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=local-first">Local-first applications</a></td><td>core</td><td><a href="#ev-storage-fallback">storage-fallback</a>, <a href="#ev-data-worker">data-worker</a>, <a href="#ev-encryption">encryption</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>core</td><td><a href="#ev-components">components</a>, <a href="#ev-ai-worker">ai-worker</a></td></tr>
+<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-components">components</a>, <a href="#ev-no-build">no-build</a></td></tr>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-ai-worker">ai-worker</a>, <a href="#ev-match-prompt">match-prompt</a></td></tr>
+<tr><td><a href="../?cap=multi-tenant-saas">Multi-tenant SaaS</a></td><td>minor</td><td><a href="#ev-server-monetization">server-monetization</a>, <a href="#ev-site-license-client">site-license-client</a></td></tr>
+<tr><td><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>minor</td><td><a href="#ev-server-monetization">server-monetization</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — Vitest (4 files, 169 cases counted) and Cypress (9 files, 103 cases counted) exist but need npm install; not run. Docs claim '153 passing tests' without a recorded run.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">jobhuntkit.com's app/ submodule is empty on disk, so the landing site was reviewed separately from the app. The landing page calls /api/checkout/create and /api/checkout/complete, which do not exist in either repository (the app server exposes /create-checkout-session instead). The license activation page validates keys client-side by format and prefix only. No evidence of live users, payments or revenue was found or claimed.</p>
+<h2>Limitations</h2><ul><li>Tests not executed; documentation claims of 'production ready' and test totals are unsupported by a recorded run</li><li>The jobhuntkit.com submodule is not on disk; the live site, GitHub Pages homepage and any deployed app were not checked; checkout endpoints referenced by the landing page are absent from both repositories</li><li>Pro gating is client-side only</li><li>No evidence of paying users; AI features need user-supplied provider keys or a configured server</li><li>Third-party site parsers and scrapers are brittle and subject to site terms</li></ul>
+<h2>Security notes</h2><ul><li>See private security audit: committed SQLite database and WAL files, permissive CORS default on ai-proxy.php, client-side license check, browser-held API keys</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-components"><td>18 component files with 23 customElements.define calls; ComponentBase lifecycle in js/component-base.js</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/components/">components/</a></td><td>Verified in source</td></tr>
+<tr id="ev-no-build"><td>'serve' is python -m http.server; no bundler in scripts; dev dependencies are test tools only</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/package.json">package.json</a></td><td>Verified in source</td></tr>
+<tr id="ev-storage-fallback"><td>Tries IndexedDB first and falls back to localStorage</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/js/storage.js#L1-L50">js/storage.js#L1-L50</a></td><td>Verified in source</td></tr>
+<tr id="ev-data-worker"><td>Promise API over workers/data-worker.js with collections jobs, resumes, coverLetters, settings, logs and a localStorage-to-IndexedDB migration helper</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/js/database.js#L1-L80">js/database.js#L1-L80</a></td><td>Verified in source</td></tr>
+<tr id="ev-encryption"><td>PBKDF2-derived AES-GCM 256-bit key via WebCrypto</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/js/services/encryption-service.js#L20-L50">js/services/encryption-service.js#L20-L50</a></td><td>Verified in source</td></tr>
+<tr id="ev-ai-worker"><td>Worker handles tailor-resume, generate-cover-letter, analyze-match, parse-job, ingest-jobs and test-api-key against provider APIs</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/workers/ai-worker.js#L15-L40">workers/ai-worker.js#L15-L40</a></td><td>Verified in source</td></tr>
+<tr id="ev-match-prompt"><td>Match analysis is an LLM prompt requiring an analysis.overallScore number plus per-area scores; response validated for that field</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/workers/ai-worker.js#L825-L850">workers/ai-worker.js#L825-L850</a></td><td>Verified in source</td></tr>
+<tr id="ev-server-monetization"><td>Express server wiring Stripe, OAuth, email, admin, subscriptions and sync routes (stripe-service.js, routes/payments.js); not run</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/server/index-monetization.js">server/index-monetization.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-site-license-client"><td>License activation is client-side format/prefix validation that sets localStorage flags</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/activate.html#L172-L200 (jobhuntkit.com)">activate.html#L172-L200 (jobhuntkit.com)</a></td><td>Verified in source</td></tr>
+<tr id="ev-resume-format"><td>JSON Resume document (basics, work, education, skills, projects ...) with extra meta {version,lastModified,name,id}, work.period free text, flat city/region/location and company/name aliases</td><td><a class="mono" href="https://github.com/chrisrobison/resume-tool/blob/HEAD/resume.json">resume.json</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../jobhunt/">jobhunt</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

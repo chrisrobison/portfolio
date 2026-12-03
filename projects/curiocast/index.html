@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurioCast · Christopher Robison</title>
+<meta name="description" content="Local-first media recommender: SQLite taste profile, bounded exploration buckets, optional local LLM rationales.">
+<link rel="canonical" href="https://cdr2.com/projects/curiocast/">
+<meta property="og:title" content="CurioCast">
+<meta property="og:description" content="Local-first media recommender: SQLite taste profile, bounded exploration buckets, optional local LLM rationales.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / CurioCast</p>
+<h1>CurioCast</h1>
+<p class="lede">Local-first media recommender: SQLite taste profile, bounded exploration buckets, optional local LLM rationales.</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">TypeScript</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A single-commit TypeScript/Express MVP that ingests RSS, podcast and YouTube feed metadata into a local SQLite database, learns channel and keyword affinities from interaction events, and generates a daily queue that mixes core-fit items with bounded adjacent, orthogonal and random picks. An OpenAI-compatible local endpoint (LM Studio) is used only to phrase rationales if configured. It was not run in this audit.</p>
+<p><a href="https://github.com/chrisrobison/curiocast">chrisrobison/curiocast</a></p>
+<h2>Overview</h2><p>Server (src/server.ts, better-sqlite3, rss-parser) exposes sources, queue generation, interactions and stats APIs and serves a vanilla-JS frontend. Taste profile (profileService.ts) is a weighted tally of interaction types per keyword and channel plus a preferred duration and per-item fatigue. queueService.ts scores relevance, novelty and quality, assigns each candidate to a core/adjacent/orthogonal/random bucket, fills bucket quotas derived from a randomness percentage preference, enforces simple sequence constraints, and guarantees one longform and one 'weird knowledge' item where candidates exist.</p>
+<h2>Problem</h2><p>Recommendation feeds optimise for more of the same; the project explores a personal, on-device model that deliberately injects bounded novelty while staying a broker (links out to the original provider).</p>
+<h2>Highlights</h2><ul><li>Rules-based taste model from weighted interaction events (launched, completed, liked, saved, skipped, disliked) with channel, keyword, duration and fatigue signals.</li><li>Queue builder with core/adjacent/orthogonal/random buckets sized by a randomness preference and quality floor.</li><li>Optional local LLM adapter with deterministic stub fallback; SQLite as the only store.</li></ul>
+<h2>Architecture</h2><p>Express API over better-sqlite3 repositories; services ingest feeds, build a taste profile on demand from the interaction log, score candidates and assemble a persisted daily queue. An AI adapter interface has a stub and an LM Studio implementation.</p><h3>Components</h3><ul><li>src/db (schema, connection)</li><li>src/repositories (sources, items, interactions, queue)</li><li>src/services/connectors.ts (RSS ingest)</li><li>src/services/profileService.ts</li><li>src/services/queueService.ts</li><li>src/services/ai.ts</li><li>frontend/src (vanilla UI)</li></ul><h3>Design decisions</h3><ul><li>Metadata-only broker: no hosting, restreaming or DRM handling.</li><li>Transparent weights rather than learned embeddings.</li><li>Bounded randomness: injected share clamped to at most 30% of queue length.</li></ul><h3>Tradeoffs</h3><ul><li>Profile is recomputed from the full interaction log on every generation.</li><li>Uses unseeded Math.random, so queues are not reproducible.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Balancing relevance against exploration under hard queue constraints.</li><li>Cold-start scoring with no interactions (keyword hint set).</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=local-first">Local-first applications</a></td><td>core</td><td><a href="#ev-cc-sqlite-local">cc-sqlite-local</a>, <a href="#ev-cc-profile-model">cc-profile-model</a></td></tr>
+<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>supporting</td><td><a href="#ev-cc-sqlite-local">cc-sqlite-local</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-cc-queue-engine">cc-queue-engine</a>, <a href="#ev-cc-sqlite-local">cc-sqlite-local</a></td></tr>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-cc-llm-adapter">cc-llm-adapter</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No tests. Not run: requires npm install (better-sqlite3 native build), which was not permitted.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">All src/*.ts files read; frontend skimmed.</p>
+<h2>Limitations</h2><ul><li>Single commit; never executed here; no tests.</li><li>Recommendation is hand-weighted rules, not a trained model; the embeddings table is unused.</li><li>Local LLM only rewrites per-item rationale text, calls are sequential, and an unreachable endpoint will make queue generation throw.</li><li>Randomness uses Math.random (unseeded), and the 'random' bucket is mostly a relabelling of low-fit candidates; 'weird knowledge' detection is a keyword match on title/description.</li><li>'Curiosity Pool' connector and Watch Later handling are stubs.</li><li>No auth on the local API; binds to default interface.</li></ul>
+
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-cc-sqlite-local"><td>SQLite tables for sources, items, interactions, embeddings, user_prefs and queue; stored locally at data/curiocast.db via better-sqlite3.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/src/db/schema.ts">src/db/schema.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-cc-profile-model"><td>SIGNAL_WEIGHTS per event type feed keyword and channel affinity, preferred duration and per-item fatigue.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/src/services/profileService.ts">src/services/profileService.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-cc-queue-engine"><td>scoreCandidate (relevance/novelty/quality), bucket assignment, bucketTargets from randomness percent (injected clamped 1..30% of length), sequence constraints, longform and weird-knowledge guarantees.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/src/services/queueService.ts#L18">src/services/queueService.ts#L18</a></td><td>Verified in source</td></tr>
+<tr id="ev-cc-llm-adapter"><td>createAiAdapter selects LmStudioAdapter when LM_STUDIO_BASE_URL and LM_STUDIO_MODEL are set, else a stub; only buildRationale is called by the queue code and there is no try/catch around the LLM call.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/src/services/ai.ts">src/services/ai.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-cc-unused-embeddings"><td>embeddings table exists but no code reads or writes it; summarize() and extractTopics() are defined on the adapter but never called.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/src/db/schema.ts#L36">src/db/schema.ts#L36</a></td><td>Verified in source</td></tr>
+<tr id="ev-cc-readme-constraints"><td>README says 10-20% injected content and 'no channel monopolies'; code clamps injected share to at most 30% and the channel rule only prevents the same author twice in a row.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/README.md">README.md</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../curtv/">CURTV (crvideo)</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

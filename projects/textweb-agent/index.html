@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextWeb Agent · Christopher Robison</title>
+<meta name="description" content="Hackathon seller-agent service that renders and summarizes web pages via TextWeb behind Nevermined payment middleware.">
+<link rel="canonical" href="https://cdr2.com/projects/textweb-agent/">
+<meta property="og:title" content="TextWeb Agent">
+<meta property="og:description" content="Hackathon seller-agent service that renders and summarizes web pages via TextWeb behind Nevermined payment middleware.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / TextWeb Agent</p>
+<h1>TextWeb Agent</h1>
+<p class="lede">Hackathon seller-agent service that renders and summarizes web pages via TextWeb behind Nevermined payment middleware.</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">TypeScript</li><li class="badge ">Shell</li></ul>
+<p>A TypeScript Express service exposing POST /v1/render and /v1/summarize with pluggable payment providers (Nevermined middleware or a dummy API-key provider), Redis-or-LRU caching, SSRF checks, rate limiting, an OpenAI-based summarizer with heuristic fallback, and a small client SDK. Built for a Nevermined hackathon; no evidence of production use.</p>
+<p><a href="https://github.com/chrisrobison/textweb-agent">chrisrobison/textweb-agent</a></p>
+<h2>Overview</h2><p>Credit units differ for live versus cached calls. The Nevermined integration delegates validation and settlement to the vendor paymentMiddleware; the repo's own reserve/commit/rollback hooks are no-ops.</p>
+<h2>Problem</h2><p>Show agent-to-agent paid web access: one agent sells token-efficient page renders and summaries, another buys them with metered credits.</p>
+<h2>Highlights</h2><ul><li>Payment-provider interface with a Nevermined adapter and a local dummy adapter that returns 402 when unpaid</li><li>SSRF defences: http/https only, DNS resolution check against private/loopback/link-local ranges, optional host allowlist</li><li>Cache with Redis and automatic LRU fallback; cached summaries billed at lower credit units</li><li>Per-IP in-memory rate limiter and request timeouts</li><li>Lightweight TypeScript client SDK with retry/backoff options and optional Nevermined token acquisition</li></ul>
+<h2>Architecture</h2><p>Express app builds routes behind a PaymentProvider middleware. TextWebAdapter renders pages with a shared AgentBrowser from the textweb npm package after URL safety checks; the summarizer calls OpenAI or falls back to a heuristic summary; results are cached by SHA-256 of normalized request.</p><h3>Components</h3><ul><li>src/api/app.ts routes and dashboard</li><li>src/payments (Nevermined and dummy providers, credit rules)</li><li>src/textweb/adapter.ts and url-safety.ts</li><li>src/summarizer/engine.ts</li><li>src/cache (Redis and LRU)</li><li>src/api/rate-limit.ts</li><li>packages/client SDK</li><li>scripts (smoke and registration)</li></ul><h3>Design decisions</h3><ul><li>PaymentProvider interface keeps vendor SDK behind an adapter so the service can run locally with a dummy provider</li><li>Cache key hashes a stable-stringified request including schema and follow-link options</li></ul><h3>Tradeoffs</h3><ul><li>reserve/commit/rollback are placeholders, so settlement correctness rests entirely on the vendor middleware</li><li>A single shared browser instance is used for all requests (no pooling or queueing found in source)</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
+  B[Buyer agent] --&gt;|payment-signature or x-api-key| MW[Payment middleware]
+  MW --&gt; R[/v1/render, /v1/summarize/]
+  R --&gt; C{Cache}
+  C --&gt;|miss| T[TextWeb render]
+  T --&gt; S[Summarizer: OpenAI or heuristic]
+  S --&gt; C</code></pre></details>
+<h2>Engineering challenges</h2><ul><li>Safe server-side fetching of arbitrary URLs</li><li>Billing cached versus live responses differently</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-api-app">api-app</a>, <a href="#ev-summarizer">summarizer</a></td></tr>
+<tr><td><a href="../?cap=fintech-payments">Fintech &amp; payment infrastructure</a></td><td>supporting</td><td><a href="#ev-nvm-provider">nvm-provider</a>, <a href="#ev-credits">credits</a></td></tr>
+<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-api-app">api-app</a>, <a href="#ev-openapi-spec">openapi-spec</a></td></tr>
+<tr><td><a href="../?cap=sdk-development">SDK development</a></td><td>minor</td><td><a href="#ev-client-sdk">client-sdk</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-url-safety">url-safety</a>, <a href="#ev-cache">cache</a>, <a href="#ev-rate-limit">rate-limit</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — Five test files (api integration, contracts, cache keys, url-safety, credits) use tsx; dependencies not installed so nothing was run.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read payments, cache, rate-limit, url-safety, adapter and SDK sources. No metering, billing or deployment was verified; deployed-smoke defaults point at a hostname but nothing shows it is live.</p>
+<h2>Limitations</h2><ul><li>Hackathon-grade: payment settlement is delegated to a vendor middleware and local hooks are stubs</li><li>Default payment provider is dummy with a documented default API key</li><li>/stats and /dashboard routes are unauthenticated</li><li>Rate limiter and LRU cache are per-process memory</li><li>No LICENSE file; compiled SDK dist/ files are committed</li></ul>
+<h2>Security notes</h2><ul><li>SSRF controls present but DNS-rebinding between check and fetch is not addressed in the code reviewed</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-nvm-provider"><td>Wraps Nevermined paymentMiddleware with per-route credits; validateRequest, reserve, commit, rollback are no-ops</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/payments/nevermined-provider.ts">src/payments/nevermined-provider.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-credits"><td>Fixed credit units: render 1, summarize live 2, summarize cached 1</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/payments/credits.ts">src/payments/credits.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-cache"><td>Redis store with LRU fallback and SHA-256 cache keys</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/cache/index.ts">src/cache/index.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-rate-limit"><td>In-memory fixed-window per-IP limiter returning 429 with Retry-After</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/api/rate-limit.ts">src/api/rate-limit.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-url-safety"><td>IPv4/IPv6 private-range checks and host allowlist wildcard matching</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/textweb/url-safety.ts">src/textweb/url-safety.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-summarizer"><td>OpenAI client when key present, heuristic summary otherwise</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/summarizer/engine.ts">src/summarizer/engine.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-api-app"><td>Routes /v1/render, /v1/summarize, /healthz, /openapi.json, /.well-known/agent.json, /dashboard, /stats</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/api/app.ts">src/api/app.ts</a></td><td>Verified in source</td></tr>
+<tr id="ev-openapi-spec"><td>OpenAPI document served at /openapi.json</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/api/spec.ts">src/api/spec.ts</a></td><td>Inferred</td></tr>
+<tr id="ev-client-sdk"><td>TextWeb client with retry options and Nevermined token support</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/packages/client/src/index.ts">packages/client/src/index.ts</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../textweb/">TextWeb</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

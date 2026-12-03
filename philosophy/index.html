@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering philosophy · Christopher Robison</title>
+<meta name="description" content="How I approach systems design, with examples from public projects.">
+<link rel="canonical" href="https://cdr2.com/philosophy/">
+<meta property="og:title" content="Engineering philosophy">
+<meta property="og:description" content="How I approach systems design, with examples from public projects.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../projects/">Projects</a><a href="../case-studies/">Case studies</a><a href="../career/">Career</a><a href="../philosophy/" aria-current="page">Philosophy</a><a href="../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Engineering philosophy</h1>
+<p class="lede">Principles that show up repeatedly in the work, each tied to a project where you can check it.</p>
+<h2>Prefer the platform to the framework</h2>
+<p>Browsers now ship components, modules and a capable DOM. <a href="../projects/larc-pan/">LARC / PAN (Page Area Network)</a> builds on those directly, and <a href="../projects/panic-backstage/">Panic Backstage</a> runs a multi-tenant ticketing and operations system on static HTML, native Web Components and PHP with no build step and no Composer runtime dependencies. Fewer layers means fewer things to upgrade and a system one person can still hold in their head.</p>
+<h2>Keep authority outside the model</h2>
+<p>An agent that can act should not be able to grant itself permission. In <a href="../projects/u2os/">U2OS</a> a policy engine outside the model decides whether each proposed action is automatic, needs approval or is blocked, and a durable queue records what happened, including outcomes that are uncertain.</p>
+<h2>Own your data, locally first</h2>
+<p><a href="../projects/u2os/">U2OS</a> treats a Markdown vault the owner controls as the source of truth, with a database as an index. <a href="../projects/textweb/">TextWeb</a> approaches browser automation the same way: render pages into compact text that an agent can read and act on.</p>
+<h2>Make workflows explicit</h2>
+<p>Business processes are mostly state, waiting and retries. <a href="../projects/panic-backstage/">Panic Backstage</a> encodes them as data with idempotent conditional updates for resuming waits, and the D. Harris Tours <a href="../case-studies/d-harris-tours/">case study</a> describes running dispatch, quoting and invoicing on software built in-house.</p>
+<h2>Say what is verified</h2>
+<p>A portfolio should not be a list of adjectives. This site is generated from a catalog in which every capability claim cites evidence, each project records whether its source was read, its tests were run and its production use was verified, and every page lists limitations.</p>
+<h2>Operate what you build</h2>
+<p>As CTO of a transportation company I designed and built dispatch, GPS tracking, invoicing and the customer portal, and the company ran on them every day. That is where the habit of favoring observability, idempotency and plain deployments comes from.</p>
+<p class="muted small">Draft written from the catalog's evidence; edit freely, this is your voice to refine.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

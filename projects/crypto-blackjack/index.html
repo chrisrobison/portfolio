@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer Blackjack (bj) · Christopher Robison</title>
+<meta name="description" content="Real-time multiplayer blackjack server and client over WebSockets; the advertised crypto integration is a stub">
+<link rel="canonical" href="https://cdr2.com/projects/crypto-blackjack/">
+<meta property="og:title" content="Multiplayer Blackjack (bj)">
+<meta property="og:description" content="Real-time multiplayer blackjack server and client over WebSockets; the advertised crypto integration is a stub">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Multiplayer Blackjack (bj)</p>
+<h1>Multiplayer Blackjack (bj)</h1>
+<p class="lede">Real-time multiplayer blackjack server and client over WebSockets; the advertised crypto integration is a stub</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li><li class="badge ">SQL</li></ul>
+<p>A Node.js/Express and WebSocket multiplayer blackjack game with JWT login, MySQL storage, table lobby, split/double rules and card animation. Despite the 'safe, secure and fair crypto' description, the code uses Math.random for shuffling and an in-memory balance ledger with no payment or blockchain integration.</p>
+<p><a href="https://github.com/chrisrobison/bj">chrisrobison/bj</a></p>
+
+
+<h2>Highlights</h2><ul><li>About 3,100 lines of server code: table manager, game state manager and blackjack rules (split, double, soft-17)</li><li>Client Web Worker reconnects to the game socket with exponential backoff and jitter</li></ul>
+
+<h2>Engineering challenges</h2><ul><li>Keeping authoritative game state on the server while clients reconnect</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>core</td><td><a href="#ev-bj-app">bj-app</a>, <a href="#ev-bj-worker">bj-worker</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-bj-app">bj-app</a>, <a href="#ev-bj-table">bj-table</a></td></tr>
+<tr><td><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>minor</td><td><a href="#ev-bj-auth">bj-auth</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>Yes — Executed: node --check syntax test on all 14 server JS files. 13 parse; server/tableDefaults.js fails to parse (bare object literal, no module.exports), so it cannot be loaded as written. Jest suite (tests/game.test.js) exists but was not run (no install).</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Setup SQL under setup/ was not opened. package.json author and repository fields are template values.</p>
+<h2>Limitations</h2><ul><li>No crypto payment or provably-fair shuffle despite the repository description</li><li>Balances are in memory and lost on restart</li><li>tableDefaults.js is not valid JavaScript</li><li>Passwords hashed with plain SHA-256 helper (no per-user salt seen in the helper)</li></ul>
+<h2>Security notes</h2><ul><li>Gambling-style prototype; not suitable for real-money play</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-bj-app"><td>772-line Express plus ws server wiring tables, auth and game state over WebSockets.</td><td><a class="mono" href="https://github.com/chrisrobison/bj/blob/HEAD/server/app.js">server/app.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bj-table"><td>Blackjack table logic; shoe built from decks and shuffled with a Fisher-Yates using Math.random (not a cryptographic or verifiable shuffle).</td><td><a class="mono" href="https://github.com/chrisrobison/bj/blob/HEAD/server/blackjackTable.js">server/blackjackTable.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bj-tx"><td>TransactionManager keeps balances in an in-memory Map with a default 1000 test balance; comment says crypto payment integration would go here.</td><td><a class="mono" href="https://github.com/chrisrobison/bj/blob/HEAD/server/transactions.js">server/transactions.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bj-auth"><td>JWT-based auth middleware and SHA-256 password hashing helper.</td><td><a class="mono" href="https://github.com/chrisrobison/bj/blob/HEAD/server/auth.js">server/auth.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-bj-worker"><td>Web Worker WebSocket client with exponential backoff and jitter reconnect.</td><td><a class="mono" href="https://github.com/chrisrobison/bj/blob/HEAD/public/gameWorker.js">public/gameWorker.js</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../crcasino/">CR Casino</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

@@ -54,7 +54,7 @@
     },
     {
       "id": "conversant",
-      "employer": "Conversant, Inc. (formerly Mediaplex / ValueClick)",
+      "employer": "Conversant, Inc. (formerly ValueClick / Mediaplex)",
       "title": "Manager, Software Engineering (earlier: Rich Media Architect)",
       "start": "2010-07",
       "end": "2020-03",
@@ -287,7 +287,8 @@
         "dns"
       ],
       "note": "Appears only in cdr-resume.json (2020). Detail is thin; ask Christopher for specifics before publishing outcomes.",
-      "source": "cdr-resume.json (2020-12-16)"
+      "source": "cdr-resume.json (2020-12-16)",
+      "display": false
     }
   ],
   "discrepancies": [
@@ -295,13 +296,7 @@
       "id": "slip-net-presence",
       "employer": "slip-net",
       "detail": "Slip.net (1997-2000) is only in the 2020 file; The Financial Cafe (2000-08 to 2001-12) is only in the 2025 file. Slip.net 1997-01 to 2000-04 overlaps Food.com.",
-      "treatment": "Both included; Slip.net flagged as thin."
-    },
-    {
-      "id": "name-forms",
-      "employer": "conversant",
-      "detail": "Conversant is shown as 'formerly Mediaplex / ValueClick'. The ValueClick name came from the project brief, not from any resume file. My understanding (to confirm): Mediaplex was a ValueClick company and ValueClick later renamed itself Conversant.",
-      "treatment": "Kept 'formerly Mediaplex / ValueClick' pending confirmation; drop 'ValueClick' if your employer was never called that."
+      "treatment": "Not displayed on the website (display:false) because the current master resume omits it; still available to the resume tooling. Say the word to show it."
     }
   ],
   "resolved": [
@@ -339,6 +334,11 @@
       "id": "conversant-titles",
       "answer": "Master resume uses one title, Manager, Software Engineering, 2010-07 to 2020-03.",
       "by": "master resume pasted 2026-12-02"
+    },
+    {
+      "id": "name-forms",
+      "answer": "Employer was called ValueClick, which acquired Mediaplex; the company later became Conversant. Display: 'Conversant, Inc. (formerly ValueClick / Mediaplex)'.",
+      "by": "Christopher, 2026-12-03"
     }
   ],
   "education": [

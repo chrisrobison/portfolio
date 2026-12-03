@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panic Booking · Christopher Robison</title>
+<meta name="description" content="PHP marketplace for venues, bands and promoters with a booking state machine, event-listing sync and QR ticketing.">
+<link rel="canonical" href="https://cdr2.com/projects/panicbooking/">
+<meta property="og:title" content="Panic Booking">
+<meta property="og:description" content="PHP marketplace for venues, bands and promoters with a booking state machine, event-listing sync and QR ticketing.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Panic Booking</p>
+<h1>Panic Booking</h1>
+<p class="lede">PHP marketplace for venues, bands and promoters with a booking state machine, event-listing sync and QR ticketing.</p>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">SQL</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A lean PHP/SQLite-or-MySQL app with a role-based booking workflow (open-date opportunities, inquiries, holds, offers, contracted status), an adapter-based event ingestion pipeline for San Francisco venues, venue scoring and dark-night detection, and QR-code ticketing with Stripe or Square checkout. It is the earlier prototype that the larger Panic Backstage product superseded for venue operations.</p>
+<p><a href="https://github.com/chrisrobison/panicbooking">chrisrobison/panicbooking</a></p>
+
+<h2>Problem</h2><p>Independent venues and bands coordinate bookings by email and spreadsheet; open dates are hard to discover and deals have no shared status.</p>
+<h2>Highlights</h2><ul><li>Explicit booking lifecycle (inquiry, hold, offer_sent, accepted, contracted, completed/canceled) with a transition map and role-scoped permissions.</li><li>Six venue adapters feed a normalizing event-sync pipeline with source priority, venue scoring tiers and dark-night computation.</li><li>Stripe and Square checkout with signature-verified, idempotent webhook processing (duplicate and payload-hash-mismatch handling).</li><li>QR-token tickets with door check-in and receipt-token verification.</li></ul>
+<h2>Architecture</h2><p>Server-rendered PHP pages under /app plus a JSON API front controller (api/index.php) with per-resource handlers; shared libraries in lib/ for the booking state machine, ticketing, mail, rate limiting and a dual SQLite/MySQL bootstrap. Event ingestion runs from CLI scripts/cron through lib/EventSync adapters.</p><h3>Components</h3><ul><li>api/handlers/* (bookings, ticketing, payments, claims, venues, bands, labels, promoters, agents, scores)</li><li>lib/booking_workflow.php</li><li>lib/ticketing.php + api/includes/payment.php</li><li>lib/EventSync/* (Fillmore, Foopee, GAMH, Regency, Ticketmaster, Warfield adapters)</li><li>scripts/ (sync_events, compute_venue_scores, compute_dark_nights, make-admin, migrate_sqlite_to_mysql)</li><li>app/* role-based UI pages</li></ul><h3>Design decisions</h3><ul><li>Dual-driver DB bootstrap so local dev uses SQLite and production-style installs use MySQL.</li><li>Payment provider switch (demo/stripe/square) behind a single payment module.</li></ul><h3>Tradeoffs</h3><ul><li>Plain PHP with no framework: simple to deploy, but no automated test suite.</li></ul>
+<h2>Engineering challenges</h2><ul><li>Normalizing inconsistent venue calendars into canonical venue/event identities.</li><li>Idempotent webhook finalization across two payment providers.</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=business-process-automation">Business process automation</a></td><td>core</td><td><a href="#ev-pbk-booking-workflow">pbk-booking-workflow</a>, <a href="#ev-pbk-event-sync">pbk-event-sync</a></td></tr>
+<tr><td><a href="../?cap=fintech-payments">Fintech &amp; payment infrastructure</a></td><td>supporting</td><td><a href="#ev-pbk-payments">pbk-payments</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-pbk-ticketing">pbk-ticketing</a>, <a href="#ev-pbk-lint">pbk-lint</a></td></tr>
+<tr><td><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>minor</td><td><a href="#ev-pbk-roles">pbk-roles</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No automated tests in repo. Zero-install check run: php -l over all 114 tracked PHP files, 0 syntax errors.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Read booking workflow, ticketing and payment source selectively. Committed log files show Square webhook traffic was received by some running instance in 2026-04; this does not establish a production deployment.</p>
+<h2>Limitations</h2><ul><li>db/migrations is git-ignored and untracked, so a clean clone has no schema DDL (only the migrations bookkeeping table is created).</li><li>No contract document generation or e-signature: 'contracted' is only a status value.</li><li>No automated tests.</li><li>No reporting module beyond venue scores.</li><li>Superseded for venue operations by panic-backstage.</li></ul>
+<h2>Security notes</h2><ul><li>Uses prepared statements, CSRF tokens, rate limiting and webhook signature verification.</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-pbk-booking-workflow"><td>Status list and transition map (inquiry-&gt;hold|offer_sent|canceled ... contracted-&gt;completed|canceled) with actor-based permission helpers for venue/band/admin.</td><td><a class="mono" href="https://github.com/chrisrobison/panicbooking/blob/HEAD/lib/booking_workflow.php">lib/booking_workflow.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pbk-event-sync"><td>Adapter-based ingestion (six adapters under lib/EventSync/Adapters) with Normalizer, SourcePriority, VenueScorer and DarkNightService.</td><td><a class="mono" href="https://github.com/chrisrobison/panicbooking/blob/HEAD/lib/EventSync/EventSyncPipeline.php">lib/EventSync/EventSyncPipeline.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pbk-payments"><td>Stripe and Square checkout session creation, HMAC signature verification, webhook event acquire/complete tables for idempotency, refund hook.</td><td><a class="mono" href="https://github.com/chrisrobison/panicbooking/blob/HEAD/api/includes/payment.php">api/includes/payment.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pbk-ticketing"><td>Event/ticket-type/order creation, QR token and short-code generation, validation and check-in, receipt token.</td><td><a class="mono" href="https://github.com/chrisrobison/panicbooking/blob/HEAD/lib/ticketing.php">lib/ticketing.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pbk-roles"><td>Multi-role account contexts (venue/band/promoter/agent/label/admin) and role switcher; CSRF and rate-limit helpers in app/includes/csrf.php and lib/rate_limit.php.</td><td><a class="mono" href="https://github.com/chrisrobison/panicbooking/blob/HEAD/lib/user_roles.php">lib/user_roles.php</a></td><td>Verified in source</td></tr>
+<tr id="ev-pbk-lint"><td>php -l over 114 PHP files: no syntax errors (not a functional test).</td><td><a class="mono" href="https://github.com/chrisrobison/panicbooking/blob/HEAD/lib/db_bootstrap.php">lib/db_bootstrap.php</a></td><td>Verified by running it</td></tr>
+<tr id="ev-pbk-readme-schema"><td>README documents setup but the db/migrations directory is git-ignored and absent, so the schema cannot be recreated from the repo.</td><td><a class="mono" href="https://github.com/chrisrobison/panicbooking/blob/HEAD/README.md">README.md</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../panic-backstage/">Panic Backstage</a></li><li><a href="../bandbrief/">BandBrief</a></li><li><a href="../panicmic/">PanicMic</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

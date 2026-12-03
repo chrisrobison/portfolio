@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CR Casino · Christopher Robison</title>
+<meta name="description" content="Firebase-backed browser casino games (video poker, blackjack, hold'em) with server-side dealing in Cloud Functions">
+<link rel="canonical" href="https://cdr2.com/projects/crcasino/">
+<meta property="og:title" content="CR Casino">
+<meta property="og:description" content="Firebase-backed browser casino games (video poker, blackjack, hold'em) with server-side dealing in Cloud Functions">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / CR Casino</p>
+<h1>CR Casino</h1>
+<p class="lede">Firebase-backed browser casino games (video poker, blackjack, hold'em) with server-side dealing in Cloud Functions</p>
+<ul class="badges"><li class="badge ">Entertainment</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<p>A 2017 browser casino built on Firebase for authentication, data and game logic: video poker variants with payout tables stored in the database, blackjack and hold'em tables, and a 1,277-line Cloud Functions file that deals, shuffles and settles hands server-side. Hand ranking uses the vendored pokersolver library.</p>
+<p><a href="https://github.com/chrisrobison/crcasino">chrisrobison/crcasino</a></p>
+
+
+<h2>Highlights</h2><ul><li>Server-side deal, hit, split, double, bet and settle endpoints implemented as Firebase HTTPS functions</li><li>Payout tables per video-poker variant stored in the database</li></ul>
+
+<h2>Engineering challenges</h2><ul><li>Keeping game outcomes server-authoritative on a client-driven realtime database</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-cc-functions">cc-functions</a></td></tr>
+<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-cc-front">cc-front</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No automated tests; bj-test.js is a small ad hoc script. Not run.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">Legacy Firebase 1.x-era functions (functions.config().firebase); would need migration to run today.</p>
+<h2>Limitations</h2><ul><li>Play-money only; bank balance node is client-writable under the committed rules</li><li>Math.random shuffling, not provably fair despite the 'honest games' description</li><li>Deprecated Firebase function config API</li><li>Firebase web API keys committed in HTML (normal for client config, but restrict by referrer)</li></ul>
+<h2>Security notes</h2><ul><li>Entertainment only; not for real-money use</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-cc-functions"><td>Cloud Functions: shuffle, nextCard, newGame, callBet, exchangeCards, checkHand, joinTable, deal, hit, bet, stay, doubledown, split; shuffles use Math.random.</td><td><a class="mono" href="https://github.com/chrisrobison/crcasino/blob/HEAD/functions/index.js">functions/index.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-cc-front"><td>Client game logic and UI for poker and table games (1,277 lines) plus solo.js and bj.js.</td><td><a class="mono" href="https://github.com/chrisrobison/crcasino/blob/HEAD/index.js">index.js</a></td><td>Verified in source</td></tr>
+<tr id="ev-cc-rules"><td>Database rules let each authenticated user write their own bank/$uid node, so a client could alter its own balance (play money).</td><td><a class="mono" href="https://github.com/chrisrobison/crcasino/blob/HEAD/database.rules.json">database.rules.json</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../crypto-blackjack/">Multiplayer Blackjack (bj)</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>

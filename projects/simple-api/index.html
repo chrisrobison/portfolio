@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple API · Christopher Robison</title>
+<meta name="description" content="Express/MySQL service that introspects tables and generates REST CRUD routes with a Clamp-table relationship model (incomplete snapshot)">
+<link rel="canonical" href="https://cdr2.com/projects/simple-api/">
+<meta property="og:title" content="Simple API">
+<meta property="og:description" content="Express/MySQL service that introspects tables and generates REST CRUD routes with a Clamp-table relationship model (incomplete snapshot)">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Christopher Robison</a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="small"><a href="../">Projects</a> / Simple API</p>
+<h1>Simple API</h1>
+<p class="lede">Express/MySQL service that introspects tables and generates REST CRUD routes with a Clamp-table relationship model (incomplete snapshot)</p>
+<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li></ul>
+<p>A Node.js and Express prototype that reads SHOW TABLES at startup, registers CRUD routes for each table, and links records through a generic 'Clamp' join table. The committed snapshot is internally inconsistent and does not start as published, and the advertised support for MongoDB and file-based stores is not present in the code.</p>
+<p><a href="https://github.com/chrisrobison/simple-api">chrisrobison/simple-api</a></p>
+<h2>Overview</h2><p>Core idea: a generic Boss controller plus a DataService wrapper over mysql2, with optional per-table subclasses discovered by a ClassLoader. Nested JSON on create or update ('id':'new') creates related rows and records them in Clamp.</p>
+<h2>Problem</h2><p>Avoid hand-writing boilerplate CRUD endpoints and join logic for every table in a small MySQL-backed application.</p>
+<h2>Highlights</h2><ul><li>Registers GET/PUT/POST/DELETE routes per table discovered via SHOW TABLES at startup</li><li>Generic Clamp(local, local_id, remote, remote_id) table models relations; nested payloads create related rows</li><li>Per-table controller subclasses with before/after create, update and delete hooks</li></ul>
+<h2>Architecture</h2><p>server.js connects to MySQL, lists tables, and for each table instantiates a Boss controller (or a subclass found by ClassLoader) and mounts CRUD routes. DataService wraps parameterised mysql2 queries; relationships are stored in a Clamp table and merged into responses.</p><h3>Components</h3><ul><li>server.js (route registration, HTTPS startup)</li><li>lib/Boss.js (generic controller with hooks)</li><li>lib/DataService.js (mysql2 wrapper)</li><li>lib/ClassLoader.js and utils/ClassLoader.js (two diverging copies)</li><li>lib/auth.js (JWT bearer middleware)</li></ul><h3>Design decisions</h3><ul><li>Table-name based convention (&lt;Table&gt;ID primary key) instead of schema declarations</li><li>Polymorphic Clamp join table instead of per-relation foreign keys</li><li>Controller subclass hook points for custom behaviour</li></ul><h3>Tradeoffs</h3><ul><li>Convention-only schema introspection (table names and keys only, no column metadata, no query planning)</li><li>N+1 queries when attaching related rows</li><li>Only MySQL is implemented, so the 'DB abstraction' is a thin wrapper rather than an adapter layer</li></ul>
+<h2>Engineering challenges</h2><ul><li>Keeping relationship handling generic across arbitrary tables</li></ul>
+
+<h2>Capabilities</h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>core</td><td><a href="#ev-introspection">introspection</a>, <a href="#ev-clamp-relations">clamp-relations</a></td></tr>
+<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-route-gen">route-gen</a>, <a href="#ev-hooks">hooks</a></td></tr>
+<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-broken-wiring">broken-wiring</a></td></tr>
+</tbody></table></div>
+<h2>Verification</h2>
+<dl class="facts">
+<dt>Source reviewed</dt><dd>Yes</dd>
+<dt>Tests executed</dt><dd>No — No tests in the repository (package.json declares jest but there are no test files). Not run.</dd>
+<dt>Demo verified</dt><dd>No</dd>
+<dt>Production verified</dt><dd>No</dd>
+<dt>Last reviewed</dt><dd>2026-12-02</dd>
+</dl>
+<p class="muted">server.js requires './services/DataService' which does not exist (the file is lib/DataService.js) and references authMiddleware/optionalAuth without importing them; lib/index.js requires './custom/UserController' which does not exist; lib/ext/User.js contains a directory-tree text block, not code. The snapshot cannot run as committed.</p>
+<h2>Limitations</h2><ul><li>Does not run as committed: missing ./services module, missing authMiddleware import and missing UserController</li><li>Only MySQL is implemented; MongoDB, file-system and JSON-file backends in the repository description are not present</li><li>No tests; no relational query generation beyond per-record Clamp lookups and simple equality/LIKE search</li><li>Column names from request bodies and the search criteria are interpolated into SQL (injection risk)</li><li>No login or registration backend although HTML pages for them exist</li></ul>
+<h2>Security notes</h2><ul><li>See private security audit: SQL built from request keys, hard-coded TLS key path, committed-but-unused auth pages</li></ul>
+<h2>Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>
+<tr id="ev-introspection"><td>Routes are generated from SHOW TABLES results at startup (dataService.getTables)</td><td><a class="mono" href="https://github.com/chrisrobison/simple-api/blob/HEAD/server.js#L118-L125">server.js#L118-L125</a></td><td>Verified in source</td></tr>
+<tr id="ev-route-gen"><td>Per-table GET list (pg/cnt pagination), GET by id, PUT create, POST update, DELETE, clamp route and search route</td><td><a class="mono" href="https://github.com/chrisrobison/simple-api/blob/HEAD/server.js#L124-L190">server.js#L124-L190</a></td><td>Verified in source</td></tr>
+<tr id="ev-clamp-relations"><td>handleRelationships creates or links related rows and stores them in the Clamp table; getRelatedRecords merges them into responses</td><td><a class="mono" href="https://github.com/chrisrobison/simple-api/blob/HEAD/lib/Boss.js#L162-L230">lib/Boss.js#L162-L230</a></td><td>Verified in source</td></tr>
+<tr id="ev-hooks"><td>Optional beforeCreate/afterCreate/beforeUpdate/afterUpdate/beforeDelete/afterDelete hooks</td><td><a class="mono" href="https://github.com/chrisrobison/simple-api/blob/HEAD/lib/Boss.js#L63-L120">lib/Boss.js#L63-L120</a></td><td>Verified in source</td></tr>
+<tr id="ev-broken-wiring"><td>server.js requires ./services/DataService which is not in the repository; the snapshot is inconsistent</td><td><a class="mono" href="https://github.com/chrisrobison/simple-api/blob/HEAD/server.js#L8-L9">server.js#L8-L9</a></td><td>Verified in source</td></tr>
+</tbody></table></div>
+<h2>Related</h2><ul><li><a href="../dbtool2/">dbtool2</a></li></ul>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
+</div></footer>
+</body>
+</html>
