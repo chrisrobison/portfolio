@@ -1,0 +1,7 @@
+{
+  "note": "Explicit exceptions for `portfolio scan`. Each entry must say why publishing the string is intended.",
+  "privateRepoNames": {
+    "clonesoft": "Name of the CloneSoft system as it appears on the public resume; the sanitized case study discusses it by name. No repository URL, code or data is published.",
+    "dharristours": "Appears only as part of the employer name and the public company domain; the private repository itself is never linked or described."
+  }
+}

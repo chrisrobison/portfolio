@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { validateSchema, checkCatalog } from './lib/validate.mjs';
 import { buildSite } from './lib/site.mjs';
 import { loadModel, analyze, formatReport } from './lib/match.mjs';
+import { checkLinks, leakScan } from './lib/checks.mjs';
 import { exportResume, resumeMarkdown, selectForJob } from './lib/resume.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,6 +120,22 @@ const commands = {
     emit(args, args.includes('--format') && args[args.indexOf('--format') + 1] === 'md' ? resumeMarkdown(r) : JSON.stringify(r.resume, null, 2) + '\n', 0o600);
     return 0;
   },
+
+  // Verify internal links and anchors in generated pages. --external also checks http(s) links (network).
+  async 'check-links'(args) {
+    const r = await checkLinks(ROOT, { external: args.includes('--external') });
+    console.log(`${r.pages} pages; ${r.internalErrors} internal link errors; ${r.externalChecked}/${r.externalUnique} external links checked`);
+    r.errors.forEach(e => console.log('  ' + e));
+    return r.errors.length ? 1 : 0;
+  },
+
+  // Scan every tracked file for contact details, private repo names and secret-shaped strings.
+  scan() {
+    const r = leakScan(ROOT, PRIVATE_DIR);
+    console.log(`${r.filesScanned} files scanned; ${r.privateNamesChecked} private repo names checked; ${r.findings.length} findings`);
+    r.findings.forEach(f => console.log(`  ${f.kind}: ${f.file}`));
+    return r.findings.length ? 1 : 0;
+  },
 };
 
 function modelFor(args) { return loadModel(ROOT, { privateDir: PRIVATE_DIR, includePrivate: args.includes('--private') }); }
@@ -139,4 +156,4 @@ if (!cmd || !commands[cmd]) {
   console.log(`usage: portfolio <${Object.keys(commands).join('|')}> [--dry-run]`);
   process.exit(cmd ? 2 : 0);
 }
-process.exit(commands[cmd](args) || 0);
+process.exit((await commands[cmd](args)) || 0);
