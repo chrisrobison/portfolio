@@ -46,7 +46,7 @@ p, li { max-width: var(--measure); overflow-wrap: break-word; }
 .card:hover { border-color: var(--accent); }
 .card p { margin: 0; font-size: .95rem; }
 .badges { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: 0; list-style: none; }
-.badge { font-size: .75rem; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 99px; color: var(--neutral); background: transparent; white-space: nowrap; }
+.badge { font-size: .75rem; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 99px; color: var(--neutral); background: transparent; overflow-wrap: anywhere; }
 .badge.ok { color: var(--ok); border-color: currentColor; }
 .badge.warn { color: var(--warn); border-color: currentColor; }
 .tags { color: var(--muted); font-size: .8rem; margin: 0; }

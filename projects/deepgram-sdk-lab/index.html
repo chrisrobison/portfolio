@@ -50,10 +50,10 @@
 <h2>Verification</h2>
 <dl class="facts">
 <dt>Source reviewed</dt><dd>Yes</dd>
-<dt>Tests executed</dt><dd>Yes — Executed locally with no installs: python3 -B tools/validate-spec (both spec files valid, SHA-256 match source.json), python3 -B tools/parity --check ('parity table is current'), and php sdks/php/tests/run.php with PHP 8.2.35 ('PHP offline contracts passed', 21 check() assertions, fake transport/socket). Not run: Swift tests (no Swift toolchain), tools/check-generated (regenerates files in the repo, violating read-only), Python loopback contract tests (start local servers), all live tests (need an API key). No live-service verification exists.</dd>
+<dt>Tests executed</dt><dd>Yes — Spec validation, parity check, generated-code drift check, PHP offline suite and both Python loopback contract tests pass (2026-12-03). Swift was not run (no toolchain); CI results were not checked.</dd>
 <dt>Demo verified</dt><dd>No</dd>
 <dt>Production verified</dt><dd>No</dd>
-<dt>Last reviewed</dt><dd>2026-12-02</dd>
+<dt>Last reviewed</dt><dd>2026-12-03</dd>
 </dl>
 <p class="muted">Independent and unofficial; the README, staff-review.md and parity table are consistent with the source on scope and on 'experimental' status. No tag or registry package has been published.</p>
 <h2>Limitations</h2><ul><li>Independent and unofficial; not affiliated with, endorsed by or supported by Deepgram</li><li>No capability is verified against the live service; all are experimental or planned</li><li>PHP lacks Speak streaming and Voice Agent; Flux TTS v2 planned in both languages</li><li>Swift Voice Agent is a handshake client only</li><li>No version tag, SwiftPM tag install or Packagist package has been published</li><li>Swift tests and CI were not executed by this audit</li></ul>

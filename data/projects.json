@@ -223,11 +223,11 @@
       ],
       "verification": {
         "sourceReviewed": true,
-        "testsExecuted": false,
-        "testsStatus": "219 test files (about 38k lines) plus Playwright e2e specs exist. Attempted node --test on six policy/queue/injection test files in an isolated HOME; all six failed at import with ERR_MODULE_NOT_FOUND for js-yaml because dependencies are not installed (install was prohibited). No test results were obtained.",
-        "demoVerified": false,
+        "testsExecuted": true,
+        "testsStatus": "npm test (2026-12-03): 1941 tests, 1903 pass, 8 fail, 30 skipped. All 8 failures are in tests/jobs-mcp.test.js ('No Chromium found', environmental). Playwright end-to-end suite and personal-mode npm start were not run.",
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "Read policy-engine, data-processing-policy, action-queue-store/worker, run-store, security/loopback, MCP client and README/SECURITY. README itself states the project is pre-alpha and not validated with real accounts and a real model. No server was run."
       },
       "evidence": [
@@ -336,7 +336,8 @@
         "Relies on experimental node:sqlite",
         "Vault is plain text; protection depends on the user's disk encryption",
         "Voice similarity is explicitly not authentication",
-        "Test suite could not be executed in this audit (dependencies not installed)"
+        "Test suite could not be executed in this audit (dependencies not installed)",
+        "Environmental test failures: 8 tests need a Chromium binary that was not present in the review environment."
       ],
       "securityNotes": [
         "Binds to 127.0.0.1 by default and requires owner setup before non-loopback bind",
@@ -371,7 +372,19 @@
           "Backend engineering",
           "Security-conscious platform engineering"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/u2os/demo-home.png",
+          "alt": "U2OS home dashboard in the demo home showing one item that needs a decision (an email send with Approve, Reject and Why? controls), the day's journal and system trust panel",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/u2os/demo-approval-pending.png",
+          "alt": "U2OS morning briefing with schedule, tasks, email and an approval card for an email reply, next to the agent chat panel showing 'Waiting for approval'",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "panic-backstage",
@@ -588,11 +601,11 @@
       "verification": {
         "sourceReviewed": true,
         "testsExecuted": true,
-        "demoVerified": false,
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "Read selected source for each domain (see evidence). The repo's CLAUDE.md claims the checkout is a live production site; deploy/apache and deploy/php-fpm configs exist, but production was not verified, so status is working-prototype rather than production. The 712 commits span 2026-04-30 to 2026-10-03.",
-        "testsStatus": "Ran ./tests/run-php-tests.sh (PHP 8 CLI, no composer): 30 hermetic scripts passed, 27 DB-backed scripts skipped by design, 2 failed (physical_ticket_batch_db_test.php and printed_ticket_registration_db_test.php) because they attempted a MySQL connection with no database available, i.e. an environmental failure, not an assertion failure. php -l over 212 tracked src/public PHP files: 0 syntax errors. Shell integration tests, PHPStan and CI results were not run."
+        "testsStatus": "Hermetic suite: 32 passed, 28 skipped. With RUN_DB_TESTS=1 on a seeded throwaway database (2026-12-03): 58 ok, 1 manual skip, 1 failed (event_owner_guard_db_test.php needs a second non-admin user the seed does not create). Shell, UI and PHPStan suites were not run."
       },
       "evidence": [
         {
@@ -707,7 +720,8 @@
         "Promotion adapters, Dropbox Sign, Square, Stripe, Google and FCM integrations were not exercised against live services.",
         "Internal e-signature is a magic-link flow; the docs state clause text is starter boilerplate, not legal advice.",
         "Payroll is a CSV export, not payroll processing.",
-        "Contains venue-specific business data and fixtures (see security file)."
+        "Contains venue-specific business data and fixtures (see security file).",
+        "After seed.php alone, 48 migrations are pending and public event pages return HTTP 500 until scripts/migrate.php runs (observed 2026-12-03); the README states a fresh database has none pending."
       ],
       "securityNotes": [
         "Credentials at rest are encrypted with a key-rotation script; webhooks verify HMAC signatures with constant-time comparison; scanner tokens are stored as hashes."
@@ -739,7 +753,34 @@
           "Product engineering",
           "SaaS"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/panic-backstage/dashboard.png",
+          "alt": "Dashboard listing upcoming demo events with a date filter sidebar",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/panic-backstage/event-workspace.png",
+          "alt": "Event workspace for the demo event \"Local Band Showcase\", showing the readiness panel and tabs",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/panic-backstage/pipeline.png",
+          "alt": "Pipeline board grouping demo events by operational status",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/panic-backstage/booking-inbox.png",
+          "alt": "Booking Inbox showing one synthetic demo inquiry with claim, reply and onboard actions",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/panic-backstage/public-event-page.png",
+          "alt": "Public event page for the demo event \"Punk Rock Karaoke\"",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "mindgraph",
@@ -766,7 +807,7 @@
       "origin": "original",
       "workType": "independent",
       "employer": null,
-      "status": "working-prototype",
+      "status": "experimental",
       "categories": [
         "workflow-orchestration",
         "ai-agent-infrastructure",
@@ -933,7 +974,7 @@
         "demoVerified": false,
         "productionVerified": false,
         "lastReviewed": "2026-12-02",
-        "notes": "UI and WebGPU inference were not run in a browser. No Temporal or durable-execution recovery exists in source."
+        "notes": "UI and WebGPU inference were not run in a browser. No Temporal or durable-execution recovery exists in source. 2026-12-03: UI fails to load at HEAD (see limitations); status lowered from working-prototype to experimental until fixed."
       },
       "evidence": [
         {
@@ -1028,7 +1069,8 @@
         "Human-approval checkpoint execution is implemented in the mock runtime only; WebLLM/HTTP runtimes have no checkpoint handling in source",
         "Planner recomputes in memory; contracts are not full JSON Schema",
         "No LICENSE file in the repository",
-        "WebLLM loaded from a CDN, so first load needs network access"
+        "WebLLM loaded from a CDN, so first load needs network access",
+        "At commit 3f54859 the UI renders a blank page: js/runtime/http-agent-runtime.js line 562 mixes ?? and || without parentheses, a SyntaxError in Chromium 149 (observed 2026-12-03). The 231 unit tests still pass because they do not import that file."
       ],
       "securityNotes": [
         "Provider API keys are session-only by default; persistence requires an explicit opt-in per README",
@@ -1082,7 +1124,7 @@
           "lastPush": "2026-11-18"
         }
       ],
-      "website": "https://chrisrobison.github.io/textweb",
+      "website": null,
       "demoUrl": null,
       "visibility": "public",
       "origin": "original",
@@ -1211,11 +1253,11 @@
       ],
       "verification": {
         "sourceReviewed": true,
-        "testsExecuted": false,
-        "testsStatus": "Eight test scripts exist (offline fixtures for layout, legend, modal isolation, diff, output modes, form, ATS, plus live-network). Attempted layout-compression, hybrid-legend, modal-isolation, diff-snapshots and output-modes: all failed at require time because playwright is not installed (install prohibited). packages/app-runtime-prototype tests ran with no dependencies: 11 passed, 0 failed.",
-        "demoVerified": false,
+        "testsExecuted": true,
+        "testsStatus": "Seven offline test scripts and packages/app-runtime-prototype (11 and 12 checks) pass (2026-12-03). test-live.js needs network and was not run.",
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "npm registry lookup shows textweb 0.2.5 published with maintainer and author matching the repo. Size claims (2-5KB per page, ~500 bytes example) are README statements, not measured here."
       },
       "evidence": [
@@ -1280,7 +1322,8 @@
         "Core test scripts require Playwright and could not be run in this audit",
         "README size and speed comparison table is unmeasured",
         "Retry delay is fixed",
-        "Experimental app-runtime-prototype package is included in the repo but isolated"
+        "Experimental app-runtime-prototype package is included in the repo but isolated",
+        "The GitHub Pages address listed in the repository metadata returned 404 on 2026-12-03, so it is not linked."
       ],
       "securityNotes": [
         "HTTP server and MCP server drive a real browser; run them only in trusted environments"
@@ -1313,7 +1356,19 @@
           "Developer tools",
           "Browser automation"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/textweb/textweb-multicolumn-grid.png",
+          "alt": "Terminal output of a real run: textweb rendering test/fixtures/multicolumn.html as a three-column text grid with numbered link refs and a refs list",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/textweb/textweb-modal-isolation.png",
+          "alt": "Terminal output of a real run: textweb rendering test/fixtures/modal.html, showing the active modal isolated from the inactive background content",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "larc-pan",
@@ -1562,10 +1617,10 @@
       "verification": {
         "sourceReviewed": true,
         "testsExecuted": true,
-        "testsStatus": "Not run: Playwright and Vitest suites need npm install, which was not permitted. Counted test/spec files: chrisrobison/pan 78; larcjs/larc packages/ui 52 and packages/core 6 (react-adapter has a vitest setup only). Dependency-free runner sanity check in pan (tests/simple.test.mjs) passed 3/3 and proves nothing about the bus. larc has GitHub Actions workflows (core-tests, ui-tests on chromium/firefox/webkit, changeset-release, deploy-playground, generate-docs) whose run history was not checked; pan has no CI. Benchmark script in pan not run, so 300k msg/s is unverified.",
-        "demoVerified": false,
+        "testsStatus": "packages/core, Chromium only (2026-12-03): 140 passed, 1 failed (pan-routes 'should match by multiple types'), which passed on rerun and looks flaky. packages/ui, Firefox and WebKit were not run.",
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "Reviewed from source on 2026-12-02: chrisrobison/pan and depth-1 clones of larcjs/larc (v3.0.2), larcjs/core, larcjs/components and larcjs/devtools. Not cloned: standalone larcjs/examples, apps, site. npm registry (npm view/search, 2026-12-02): larc 1.1.0 (repo chrisrobison/pan), @larcjs/core 3.0.2, @larcjs/ui 3.0.2, @larcjs/components 2.0.0, plus core-lite, core-debug, core-routing, core-types, ui-types, components-types, registry, react-adapter, examples, apps, create-larc-app; 15 names total; @larcjs/devtools and @pan/bus are 404. Registry presence is not usage; no download figures were checked. Canonical source is larcjs/larc; chrisrobison/pan is the origin and carries the same unverified audit, test-count and performance claims that also appear in the larcjs repos (core README, ui CHANGELOG)."
       },
       "evidence": [
@@ -1768,13 +1823,30 @@
         "Rate limiting and client identity are caller-supplied",
         "DevTools extension has no recorded passing run: larcjs/devtools EXTENSION_TEST_RESULTS.md records an attempted automated load as FAILED (tooling limitation), and the README's screenshot.png is not in the repo",
         "Component registry holds 2 entries (pan-button, pan-card); pan-button has no matching module in packages/ui",
-        "larcjs/core and larcjs/components are stale (v1.1.2) relative to the 3.0.2 monorepo; @larcjs/components 2.0.0 on npm is likewise behind @larcjs/ui 3.0.2"
+        "larcjs/core and larcjs/components are stale (v1.1.2) relative to the 3.0.2 monorepo; @larcjs/components 2.0.0 on npm is likewise behind @larcjs/ui 3.0.2",
+        "One test in packages/core (pan-routes 'should match by multiple types') failed once and passed on rerun, which suggests flakiness; the test setup hard-codes port 9323 unless PLAYWRIGHT_BASE_URL is set."
       ],
       "securityNotes": [
         "The in-repo 'security audit' (COMPONENT_SECURITY_AUDIT.md, identical in pan and larc packages/ui) names 'Claude Code Assistant' as auditor and is dated 2024-11-07; it is not an independent third-party audit. larc's SECURITY.md audit history lists only npm audit results. Do not describe the project as security-audited",
         "The spec states security is a non-goal; mirror only non-sensitive topics across tabs"
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "path": "assets/screenshots/larc-pan/larc-pan-tree-demo.png",
+          "alt": "PAN Tree Component Demo at /examples/pan-tree-demo.html: four tree components (read-only, editable, custom icons, programmatic control) driven by the PAN bus",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/larc-pan/larc-pan-tree-collapse-all.png",
+          "alt": "PAN Tree demo after clicking Collapse All, scrolled to the Programmatic Control card, with the PAN Message Log showing api.node.collapsed messages",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/larc-pan/larc-notes-app-tree.png",
+          "alt": "Notes App with Tree Navigation at /examples/notes-app-tree.html: folder/note tree sidebar and an empty Select a note pane",
+          "source": "captured-from-running-app"
+        }
+      ],
       "relatedProjects": [
         "dbtool2",
         "simple-api"
@@ -1979,10 +2051,10 @@
       "verification": {
         "sourceReviewed": true,
         "testsExecuted": true,
-        "testsStatus": "Ran in a scratchpad copy (repo untouched; large media, PNGs and .git excluded, data JSON copied): php channels/publish/tests/run-tests.php 158/158 passed; server 157/157; ia-import 88/88; youtube-import 56/56; channels/announcer 51/51; node --test channels/tests/*.test.js 236/236 passed. A first run on an incomplete copy showed 7 ENOENT failures caused by missing data files in the copy, which disappeared once the data was copied. No browser playback, network import or production site was verified.",
-        "demoVerified": false,
+        "testsStatus": "All six suites re-run 2026-12-03 and pass (PHP: 158, 157, 88, 56, 51 tests; Node: 236 tests).",
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "README says the USTV channel is 'still live' but no deployment was checked. Repo is about 280 MB cloned (162 MB tree, 120 MB .git)."
       },
       "evidence": [
@@ -2070,7 +2142,8 @@
         "Playback relies on third-party providers (YouTube embeds, Internet Archive, Drive cache); content rights and availability are outside the repo's control.",
         "Repo carries about 100 MB of media (background MP4s, music) and 28 MB of series metadata plus multi-MB generated schedule files; clone is about 280 MB.",
         "No viewer-side telemetry, CDN, adaptive streaming or DRM; this is a scheduler and player, not a delivery network.",
-        "No production deployment, audience or reliability data was verified."
+        "No production deployment, audience or reliability data was verified.",
+        "Preview tiles could not play video in the sandboxed review (network blocked); the admin scheduler loads without a login and is intended for local use only."
       ],
       "securityNotes": [
         "Admin endpoints are intentionally unauthenticated and documented as such; deployment must restrict access."
@@ -2099,7 +2172,29 @@
           "Full-stack",
           "Scheduling / orchestration"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/curtv/curtv-channel-guide.png",
+          "alt": "CURTV channel guide at /channels/: cable-style grid with live preview tile, now-airing details and a time-grid of programs per channel",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/curtv/curtv-channel-page-science.png",
+          "alt": "CURTV channel page for Science & Engineering: channel tabs, live preview tile in a loading state, now-playing details and the day lineup",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/curtv/curtv-browse-finder.png",
+          "alt": "CURTV Finder at /channels/browse.html: poster grid of 74 shows with search, channel and airing filters",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/curtv/curtv-admin-schedule.png",
+          "alt": "CURTV Admin at /scheduler/ showing the Broadcast Schedule view for Comedy Club, reached with no login",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "deepgram-sdk-lab",
@@ -2252,10 +2347,10 @@
       "verification": {
         "sourceReviewed": true,
         "testsExecuted": true,
-        "testsStatus": "Executed locally with no installs: python3 -B tools/validate-spec (both spec files valid, SHA-256 match source.json), python3 -B tools/parity --check ('parity table is current'), and php sdks/php/tests/run.php with PHP 8.2.35 ('PHP offline contracts passed', 21 check() assertions, fake transport/socket). Not run: Swift tests (no Swift toolchain), tools/check-generated (regenerates files in the repo, violating read-only), Python loopback contract tests (start local servers), all live tests (need an API key). No live-service verification exists.",
+        "testsStatus": "Spec validation, parity check, generated-code drift check, PHP offline suite and both Python loopback contract tests pass (2026-12-03). Swift was not run (no toolchain); CI results were not checked.",
         "demoVerified": false,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "Independent and unofficial; the README, staff-review.md and parity table are consistent with the source on scope and on 'experimental' status. No tag or registry package has been published."
       },
       "evidence": [
@@ -2544,11 +2639,11 @@
       "verification": {
         "sourceReviewed": true,
         "testsExecuted": true,
-        "demoVerified": false,
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "Read core tenancy, auth, plugin loader, event bus, DB factory and transportation module source. No deployment evidence checked; not verified in production. The repo ships three populated per-tenant SQLite files under data/tenants (sample/showcase tenants; zero users and zero auth identities at check time).",
-        "testsStatus": "Executed zero-install: node --test tests/eventBus.test.js tests/event-registry.test.js -> 5 tests, 5 pass (Node v22.22.0). tests/integration.test.js, realtimeGateway.test.js, bridge.test.js and the migration smoke script need npm dependencies (express, ws, sqlite3) and were NOT run. A CI workflow (npm test + sqlite/postgres migration smoke) exists but CI results were not checked."
+        "testsStatus": "npm test (2026-12-03): 13 tests pass; SQLite migration smoke test passes, Postgres smoke test skipped."
       },
       "evidence": [
         {
@@ -2635,7 +2730,9 @@
         "Transportation 'dispatch snapshot' job and event subscribers only log counts/ids; no notifications, GPS telemetry, route optimisation or customer portal.",
         "Signing is HS256 with a single shared secret; no refresh tokens, revocation list or SSO.",
         "Event replay window is in-memory per process; no multi-node fan-out.",
-        "Committed per-tenant SQLite files under data/tenants (sample data) should not ship in a template repo."
+        "Committed per-tenant SQLite files under data/tenants (sample data) should not ship in a template repo.",
+        "The /dashboard/ and /app/ UIs send no Authorization header and show 'Authentication required' in the tested version; only /admin/ has a login form.",
+        "Core entity modules (invoices, payments, products, customers, users) are manifest-only scaffolds; there is no payment processing."
       ],
       "securityNotes": [
         "Auth uses PBKDF2 password hashing, timing-safe signature comparison, helmet, rate limiting and request body limits; tenant override headers are disabled by default."
@@ -2666,7 +2763,19 @@
           "Platform",
           "SaaS architecture"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/business-os/admin-customers.png",
+          "alt": "Admin UI after signing in, showing the Customers section with the bootstrap customer, its details, and the Instances, Mappings and Schemas navigation counts",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/business-os/dashboard-auth-required.png",
+          "alt": "Dashboard UI at /dashboard/ with the table list on the left and the status message 'Authentication required' because no bearer token is sent",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "plantrace",
@@ -2828,7 +2937,7 @@
         "sourceReviewed": true,
         "testsExecuted": true,
         "testsStatus": "No test suite in the repo (README describes a headless-Chromium QA pass whose scripts are not committed). Executed a zero-install Node script from the scratchpad that imports the real demo-project, dxf-export and svg-export ES modules: createDemoProject produced 3 sheets; the First Floor sheet (36 elements) exported a DXF of 7,762 characters with 85 entities ending in EOF, and an XML-prolog SVG of 10,333 characters. DXF was not opened in any CAD application and no browser or PHP server was run.",
-        "demoVerified": false,
+        "demoVerified": true,
         "productionVerified": false,
         "lastReviewed": "2026-12-02",
         "notes": "Repo unchanged. Exporter run used the synthetic demo document only; no real scan was processed."
@@ -2940,7 +3049,24 @@
           "Geometry software",
           "Human-in-the-loop systems"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/plantrace/prepare.png",
+          "alt": "PlanTrace Prepare step showing the sheet list, rotate/crop/calibration controls and the review queue for the synthetic demo project",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/plantrace/review.png",
+          "alt": "PlanTrace Review step with the SVG workspace in overlay mode and the review queue of low-confidence findings",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/plantrace/export.png",
+          "alt": "PlanTrace Export dialog listing per-sheet DXF and SVG downloads and whole-project JSON export, with the \"starting point only\" warning",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "panicmic",
@@ -3086,12 +3212,12 @@
       ],
       "verification": {
         "sourceReviewed": true,
-        "testsExecuted": false,
-        "demoVerified": false,
+        "testsExecuted": true,
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
+        "lastReviewed": "2026-12-03",
         "notes": "Read README, tenant context, Stripe service and directory structure. docs/production.md and config exist; production deployment not verified. Despite the 'Panic' prefix this is a karaoke product, not venue operations.",
-        "testsStatus": "PHPUnit suite exists (tests/Services, Support, Tenant, Auth, plus Playwright browser tests) but needs composer/npm installs and was NOT run. php -l over 147 tracked PHP files: 0 syntax errors."
+        "testsStatus": "make lint clean; make test OK (227 tests, 485 assertions); make stan no errors (2026-12-03). Playwright browser tests, the WebSocket daemon, Stripe and other integrations were not run."
       },
       "evidence": [
         {
@@ -3178,7 +3304,29 @@
           "Backend",
           "SaaS"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/panicmic/kj-dashboard.png",
+          "alt": "KJ console dashboard for the Bluebird Bar demo tenant, showing the rotation queue with three requests",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/panicmic/display.png",
+          "alt": "Crowd projection display showing the up-next singer, the singer queue with wait estimates and a join QR code",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/panicmic/super-admin-tenants.png",
+          "alt": "Super-admin tenants list showing the two seeded demo tenants, their domains and databases",
+          "source": "captured-from-running-app"
+        },
+        {
+          "path": "assets/screenshots/panicmic/signup.png",
+          "alt": "Self-serve signup form for creating a KJ account and subdomain",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "docchain",

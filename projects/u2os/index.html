@@ -21,7 +21,7 @@
 <p class="small"><a href="../">Projects</a> / U2OS</p>
 <h1>U2OS</h1>
 <p class="lede">Local-first personal-agent runtime: a Markdown vault of your digital self, with a policy engine outside the model gating every action.</p>
-<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">Rust</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">Rust</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
 <p>A single-owner Node.js service that indexes a user-owned Markdown vault, runs routines and triggers, and has a replaceable model propose structured actions. Every action passes an action policy (allow, ask, block) and a separate data-processing policy before a durable SQLite queue executes it. Self-described pre-alpha, not yet validated with real accounts and a real model.</p>
 <p><a href="https://github.com/chrisrobison/u2os">chrisrobison/u2os</a></p>
 <h2>Overview</h2><p>U2OS treats the user's files as the authority for who they are and what they have promised. The vault is indexed into SQLite alongside runtime state; a planner proposes actions, a policy engine that the model cannot influence decides whether each is automatic, needs approval or is blocked, and a lease-based action queue delivers them with idempotency and uncertain-outcome handling. Tools arrive from MCP servers, vault skills and routines.</p>
@@ -39,7 +39,7 @@
   Q --&gt; T[Tools / MCP servers]
   T --&gt; E[Event log, audit, Why? views]</code></pre></details>
 <h2>Engineering challenges</h2><ul><li>Preventing prompt-injected content (email bodies, web results) from authorizing actions</li><li>Delivering side-effecting actions at-least-once without duplicate sends when the outcome is uncertain</li><li>Keeping the permission model and the data-privacy model independent yet consistently applied</li></ul>
-
+<h2>Screenshots</h2><figure><img src="../../assets/screenshots/u2os/demo-home.png" alt="U2OS home dashboard in the demo home showing one item that needs a decision (an email send with Approve, Reject and Why? controls), the day's journal and system trust panel" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure><figure><img src="../../assets/screenshots/u2os/demo-approval-pending.png" alt="U2OS morning briefing with schedule, tasks, email and an approval card for an email reply, next to the agent chat panel showing 'Waiting for approval'" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure>
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
 <tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>core</td><td><a href="#ev-policy-engine">policy-engine</a>, <a href="#ev-model-router">model-router</a>, <a href="#ev-mcp-client">mcp-client</a>, <a href="#ev-context-privacy">context-privacy</a></td></tr>
@@ -58,13 +58,13 @@
 <h2>Verification</h2>
 <dl class="facts">
 <dt>Source reviewed</dt><dd>Yes</dd>
-<dt>Tests executed</dt><dd>No — 219 test files (about 38k lines) plus Playwright e2e specs exist. Attempted node --test on six policy/queue/injection test files in an isolated HOME; all six failed at import with ERR_MODULE_NOT_FOUND for js-yaml because dependencies are not installed (install was prohibited). No test results were obtained.</dd>
-<dt>Demo verified</dt><dd>No</dd>
+<dt>Tests executed</dt><dd>Yes — npm test (2026-12-03): 1941 tests, 1903 pass, 8 fail, 30 skipped. All 8 failures are in tests/jobs-mcp.test.js ('No Chromium found', environmental). Playwright end-to-end suite and personal-mode npm start were not run.</dd>
+<dt>Demo verified</dt><dd>Yes</dd>
 <dt>Production verified</dt><dd>No</dd>
-<dt>Last reviewed</dt><dd>2026-12-02</dd>
+<dt>Last reviewed</dt><dd>2026-12-03</dd>
 </dl>
 <p class="muted">Read policy-engine, data-processing-policy, action-queue-store/worker, run-store, security/loopback, MCP client and README/SECURITY. README itself states the project is pre-alpha and not validated with real accounts and a real model. No server was run.</p>
-<h2>Limitations</h2><ul><li>README states it is pre-alpha and has not been validated in daily use with real accounts and a real model</li><li>Deterministic planner and connector mocks exist for demo only; real-model behaviour is unproven</li><li>Relies on experimental node:sqlite</li><li>Vault is plain text; protection depends on the user's disk encryption</li><li>Voice similarity is explicitly not authentication</li><li>Test suite could not be executed in this audit (dependencies not installed)</li></ul>
+<h2>Limitations</h2><ul><li>README states it is pre-alpha and has not been validated in daily use with real accounts and a real model</li><li>Deterministic planner and connector mocks exist for demo only; real-model behaviour is unproven</li><li>Relies on experimental node:sqlite</li><li>Vault is plain text; protection depends on the user's disk encryption</li><li>Voice similarity is explicitly not authentication</li><li>Test suite could not be executed in this audit (dependencies not installed)</li><li>Environmental test failures: 8 tests need a Chromium binary that was not present in the review environment.</li></ul>
 <h2>Security notes</h2><ul><li>Binds to 127.0.0.1 by default and requires owner setup before non-loopback bind</li><li>Documented as not safe to expose to the public internet</li><li>MCP servers run with the owner's OS permissions; only declare trusted servers</li></ul>
 <h2>Evidence</h2>
 <div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>

@@ -37,17 +37,19 @@ No framework, no bundler, no runtime dependencies. Tools are Node >= 18 ES modul
 - [ ] Set `baseUrl` in `data/site.json` when the final address is decided (currently https://cdr2.com/)
 
 ## Phase 3: Repository improvements
-- [ ] Priority READMEs, screenshots and diagrams for 10 repos as pull requests (agents in progress; see final report). Existing README claims are intentionally not corrected, by owner decision.
-- [ ] Screenshots integrated into the catalog (`assets/screenshots/`) after the PRs exist
+- [x] README pull requests (status, screenshots, architecture, quick start, tests, limitations) for 10 repos: u2os, business-os, mindgraph, deepgram-sdk-lab, panic-backstage, panicmic, plantrace, textweb, larc, crvideo. Existing README claims are intentionally not corrected, by owner decision; contradictions are recorded in each project's limitations.
+- [x] Real screenshots (25) from running apps integrated into the catalog (`assets/screenshots/`); mindgraph and deepgram-sdk-lab have none (mindgraph's UI is blank at HEAD; deepgram-sdk-lab is a library)
+- [ ] Merge the README PRs (yours to do)
 
 ## Phase 4: Career intelligence
 - [x] `portfolio match`, `select-projects`, `export-resume` with unit tests
 - [ ] Save the master resume JSON to `~/.portfolio-private/resume/master.json` (needed for contact details and for using your own wording of highlights)
-- [ ] Employer scenario run (job descriptions and results are private; see final report)
+- [x] Employer scenario run: 11 of 12 postings found and scored; Pond AI had no public posting. Postings and results are private (`~/.portfolio-private/jd`, `~/.portfolio-private/match`).
 
 ## Phase 5: Testing and delivery
 - [x] `portfolio check-links` (0 internal errors), `portfolio scan` (0 findings), responsive and console checks in headless Chromium, 11 unit tests
-- [ ] Final report
+- [x] `check-links --external` (277 external links, 0 errors after fixing one dead homepage link), `PORTFOLIO_AUDIT.md` (public catalog health)
+- [x] Final report (private: `~/.portfolio-private/FINAL_REPORT.md`)
 
 ## Decisions
 Resolved: current employment, Simple Software and GSC dates and titles, ValueClick naming (employer was ValueClick, which acquired Mediaplex), new public `portfolio` repo, sanitized case studies, README claims left as-is for now.

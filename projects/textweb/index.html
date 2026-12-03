@@ -21,9 +21,9 @@
 <p class="small"><a href="../">Projects</a> / TextWeb</p>
 <h1>TextWeb</h1>
 <p class="lede">Text-grid web renderer and MCP server that lets LLM agents browse and operate pages without screenshots.</p>
-<ul class="badges"><li class="badge ok">Released library</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">Python</li><li class="badge ">HTML</li></ul>
+<ul class="badges"><li class="badge ok">Released library</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">Python</li><li class="badge ">HTML</li></ul>
 <p>A Playwright-backed library, CLI, HTTP server and MCP server that converts a rendered page into a spatial character grid with numbered refs for interactive elements. Agents act by ref (click, type, select, upload, wait, assert). Published on npm as textweb (author matches).</p>
-<p><a href="https://github.com/chrisrobison/textweb">chrisrobison/textweb</a> · <a href="https://chrisrobison.github.io/textweb">Website</a></p>
+<p><a href="https://github.com/chrisrobison/textweb">chrisrobison/textweb</a></p>
 <h2>Overview</h2><p>Extracts element geometry from real Chromium, projects pixels to a character grid with elastic column compression, annotates interactive elements, isolates active modals, hides occluded controls, emits compact-hybrid legends, and can return diffs between snapshots with stable refs.</p>
 <h2>Problem</h2><p>Vision-model browsing is slow and expensive, accessibility trees lose spatial layout, and raw HTML is bloated. TextWeb gives agents a compact, layout-preserving text view with directly actionable element references.</p>
 <h2>Highlights</h2><ul><li>Renders pages as a character grid with elastic column compression that keeps left/centre/right alignment</li><li>Annotates interactive elements with numeric refs mapped to stable CSS selectors (id, data-testid, aria-label, role, name, href, nth-child fallback)</li><li>Exposes the same capabilities through Node library, CLI, HTTP endpoints and 14 MCP tools with per-call session_id</li><li>Isolates active modals and drops refs for occluded controls using hit-testing so agents cannot attempt invalid clicks</li><li>Optional diff snapshots keep refs stable across snapshots of the same page</li><li>Published to npm as textweb 0.2.5 under the MIT license</li></ul>
@@ -35,7 +35,7 @@
   R --&gt; G[Grid layout + legend + diff]
   G --&gt; A</code></pre></details>
 <h2>Engineering challenges</h2><ul><li>Mapping proportional-font pixel layout to a monospace grid without losing alignment</li><li>Detecting occluded and modal-blocked elements reliably</li><li>Keeping element refs stable across dynamic updates</li></ul>
-
+<h2>Screenshots</h2><figure><img src="../../assets/screenshots/textweb/textweb-multicolumn-grid.png" alt="Terminal output of a real run: textweb rendering test/fixtures/multicolumn.html as a three-column text grid with numbered link refs and a refs list" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure><figure><img src="../../assets/screenshots/textweb/textweb-modal-isolation.png" alt="Terminal output of a real run: textweb rendering test/fixtures/modal.html, showing the active modal isolated from the inactive background content" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure>
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
 <tr><td><a href="../?cap=browser-automation">Browser internals &amp; automation</a></td><td>core</td><td><a href="#ev-renderer">renderer</a>, <a href="#ev-browser-api">browser-api</a>, <a href="#ev-selector-strategy">selector-strategy</a></td></tr>
@@ -47,13 +47,13 @@
 <h2>Verification</h2>
 <dl class="facts">
 <dt>Source reviewed</dt><dd>Yes</dd>
-<dt>Tests executed</dt><dd>No — Eight test scripts exist (offline fixtures for layout, legend, modal isolation, diff, output modes, form, ATS, plus live-network). Attempted layout-compression, hybrid-legend, modal-isolation, diff-snapshots and output-modes: all failed at require time because playwright is not installed (install prohibited). packages/app-runtime-prototype tests ran with no dependencies: 11 passed, 0 failed.</dd>
-<dt>Demo verified</dt><dd>No</dd>
+<dt>Tests executed</dt><dd>Yes — Seven offline test scripts and packages/app-runtime-prototype (11 and 12 checks) pass (2026-12-03). test-live.js needs network and was not run.</dd>
+<dt>Demo verified</dt><dd>Yes</dd>
 <dt>Production verified</dt><dd>No</dd>
-<dt>Last reviewed</dt><dd>2026-12-02</dd>
+<dt>Last reviewed</dt><dd>2026-12-03</dd>
 </dl>
 <p class="muted">npm registry lookup shows textweb 0.2.5 published with maintainer and author matching the repo. Size claims (2-5KB per page, ~500 bytes example) are README statements, not measured here.</p>
-<h2>Limitations</h2><ul><li>Core test scripts require Playwright and could not be run in this audit</li><li>README size and speed comparison table is unmeasured</li><li>Retry delay is fixed</li><li>Experimental app-runtime-prototype package is included in the repo but isolated</li></ul>
+<h2>Limitations</h2><ul><li>Core test scripts require Playwright and could not be run in this audit</li><li>README size and speed comparison table is unmeasured</li><li>Retry delay is fixed</li><li>Experimental app-runtime-prototype package is included in the repo but isolated</li><li>The GitHub Pages address listed in the repository metadata returned 404 on 2026-12-03, so it is not linked.</li></ul>
 <h2>Security notes</h2><ul><li>HTTP server and MCP server drive a real browser; run them only in trusted environments</li></ul>
 <h2>Evidence</h2>
 <div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>

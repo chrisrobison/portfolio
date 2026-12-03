@@ -12,7 +12,7 @@ Based in San Francisco, CA. CTO of D. Harris Tours; before that, rich-media ad-s
 |---|---|---|
 | [U2OS](https://github.com/chrisrobison/u2os) | Working prototype | Local-first personal-agent runtime: a Markdown vault of your digital self, with a policy engine outside the model gating every action. |
 | [Panic Backstage](https://github.com/chrisrobison/panic-backstage) | Working prototype | Venue operating system from booking inquiry to settlement: contracts, ticketing, payments, staffing, promotion, optional multi-tenancy. |
-| [MindGraph AI](https://github.com/chrisrobison/mindgraph) | Working prototype | Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates. |
+| [MindGraph AI](https://github.com/chrisrobison/mindgraph) | Experimental | Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates. |
 | [TextWeb](https://github.com/chrisrobison/textweb) | Released library | Text-grid web renderer and MCP server that lets LLM agents browse and operate pages without screenshots. |
 | [LARC / PAN (Page Area Network)](https://github.com/larcjs/larc) | Released library | DOM-native pub/sub, request/reply and retained-state message bus for Web Components, with no build step |
 | [CURTV (crvideo)](https://github.com/chrisrobison/crvideo) | Working prototype | Self-hosted always-on 'TV station': wall-clock-synchronised channels compiled from catalogs, with a guide and editorial admin. |

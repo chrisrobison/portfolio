@@ -167,7 +167,7 @@ ${body}
   for (const p of projects) {
     const v = p.verification;
     const primary = p.repositories.find(r => r.role === 'primary') || p.repositories[0];
-    const blob = ref => (primary?.visibility === 'public' && ref ? `${primary.url}/blob/HEAD/${ref.replace(/#.*/, '')}${ref.includes('#') ? ref.slice(ref.indexOf('#')) : ''}` : '');
+    const blob = ref => (primary?.visibility === 'public' && ref && /^[\w./@#-]+$/.test(ref) ? `${primary.url}/blob/HEAD/${ref.replace(/#.*/, '')}${ref.includes('#') ? ref.slice(ref.indexOf('#')) : ''}` : '');
     const y = b => (b ? 'Yes' : 'No');
     const a = p.architecture;
     const related = (p.relatedProjects || []).filter(r => byId[r]);

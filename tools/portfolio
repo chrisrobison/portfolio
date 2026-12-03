@@ -39,12 +39,12 @@ const commands = {
     return failed ? 1 : 0;
   },
 
-  // Read-only: summarize catalog health. Use --out FILE to write Markdown (otherwise stdout).
+  // Read-only: summarize catalog health. --public excludes the private catalog (safe to commit). Use --out FILE to write Markdown (otherwise stdout).
   audit(args) {
     const pubF = join(ROOT, 'data/projects.json');
     const privF = join(PRIVATE_DIR, 'catalog/projects.private.json');
     const pub = readJson(pubF).projects.map(p => ({ ...p, _cat: 'public' }));
-    const priv = existsSync(privF) ? readJson(privF).projects.map(p => ({ ...p, _cat: 'private' })) : [];
+    const priv = existsSync(privF) && !args.includes('--public') ? readJson(privF).projects.map(p => ({ ...p, _cat: 'private' })) : [];
     const all = [...pub, ...priv].sort((a, b) => b.portfolioPriority - a.portfolioPriority);
     const v = p => p.verification;
     const flag = b => (b ? 'yes' : 'no');
@@ -125,7 +125,7 @@ const commands = {
   // Verify internal links and anchors in generated pages. --external also checks http(s) links (network).
   async 'check-links'(args) {
     const r = await checkLinks(ROOT, { external: args.includes('--external') });
-    console.log(`${r.pages} pages; ${r.internalErrors} internal link errors; ${r.externalChecked}/${r.externalUnique} external links checked`);
+    console.log(`${r.pages} pages; ${r.internalErrors} internal link errors; ${r.externalChecked}/${r.externalUnique} external links checked${r.rateLimited ? ` (${r.rateLimited} still rate-limited after retries, not counted as errors)` : ''}`);
     r.errors.forEach(e => console.log('  ' + e));
     return r.errors.length ? 1 : 0;
   },

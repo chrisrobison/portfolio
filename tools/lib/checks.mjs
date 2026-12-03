@@ -20,6 +20,7 @@ function walk(dir) {
 
 // ---------- links ----------
 export async function checkLinks(root, { external = false } = {}) {
+  const site = existsSync(join(root, 'data/site.json')) ? JSON.parse(readFileSync(join(root, 'data/site.json'), 'utf8')) : {};
   const pages = publishedFiles(root).filter(f => f.endsWith('.html'));
   const errors = [], ext = new Map();
   const idCache = new Map();
@@ -32,7 +33,8 @@ export async function checkLinks(root, { external = false } = {}) {
     for (const m of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
       const raw = m[1];
       if (!raw || raw.startsWith('mailto:') || raw.startsWith('data:')) continue;
-      if (/^https?:\/\//.test(raw)) { if (!ext.has(raw)) ext.set(raw, page); continue; }
+      // Canonical/sitemap URLs point at the not-yet-deployed final address, so they are not checked.
+      if (/^https?:\/\//.test(raw)) { if (!(site.baseUrl && raw.startsWith(site.baseUrl)) && !ext.has(raw)) ext.set(raw, page); continue; }
       const [pathNoFrag, frag] = raw.split('#');
       const pathPart = pathNoFrag.split('?')[0];
       let target = pathPart ? resolve(dirname(join(root, page)), pathPart) : join(root, page);
@@ -42,7 +44,7 @@ export async function checkLinks(root, { external = false } = {}) {
       if (frag && target.endsWith('.html') && !ids(rel).has(frag)) errors.push(`${page}: missing anchor #${frag} in ${rel}`);
     }
   }
-  const externalResults = [];
+  const externalResults = [], rateLimited = [];
   if (external) {
     const queue = [...ext.entries()];
     const run = async () => {
@@ -52,15 +54,17 @@ export async function checkLinks(root, { external = false } = {}) {
           const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
           let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl.signal });
           if (res.status === 405 || res.status === 403) res = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctl.signal });
+          for (let n = 0; res.status === 429 && n < 3; n++) { await new Promise(r => setTimeout(r, 3000 * (n + 1))); res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl.signal }); }
           clearTimeout(t);
           externalResults.push({ url, status: res.status });
-          if (res.status >= 400) errors.push(`${page}: external ${res.status} ${url}`);
+          if (res.status === 429) rateLimited.push(url);
+          else if (res.status >= 400) errors.push(`${page}: external ${res.status} ${url}`);
         } catch (e) { externalResults.push({ url, status: 0 }); errors.push(`${page}: external unreachable ${url} (${e.name})`); }
       }
     };
-    await Promise.all(Array.from({ length: 6 }, run));
+    await Promise.all(Array.from({ length: 3 }, run));
   }
-  return { pages: pages.length, internalErrors: errors.filter(e => !e.includes('external')).length, externalChecked: externalResults.length, externalUnique: ext.size, errors };
+  return { pages: pages.length, internalErrors: errors.filter(e => !e.includes('external')).length, externalChecked: externalResults.length, rateLimited: rateLimited.length, externalUnique: ext.size, errors };
 }
 
 // ---------- leak scan ----------

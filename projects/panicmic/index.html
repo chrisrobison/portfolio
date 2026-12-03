@@ -21,7 +21,7 @@
 <p class="small"><a href="../">Projects</a> / PanicMic</p>
 <h1>PanicMic</h1>
 <p class="lede">Multi-tenant karaoke-night SaaS for KJs with subdomain tenants, Stripe billing, live queue and synchronized multi-screen playback.</p>
-<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">SQL</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">SQL</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
 <p>PHP 8/MySQL SaaS sold per karaoke host rather than per venue: self-serve signup provisions an isolated database and subdomain, with Stripe Checkout billing, a request queue, song catalog tooling, projection displays driven by SSE/WebSocket, and a super-admin console. It is a karaoke product, not a venue-operations tool.</p>
 <p><a href="https://github.com/chrisrobison/panicmic">chrisrobison/panicmic</a></p>
 
@@ -29,7 +29,7 @@
 <h2>Highlights</h2><ul><li>Hostname-based tenant resolution against a super-admin database, with a provisioned schema per KJ and self-serve signup.</li><li>Stripe Checkout plan selection with HMAC-verified webhook handling and 14-day trial.</li><li>Server-authoritative synchronized playback across multiple display screens via a standalone WebSocket daemon.</li><li>Fault-isolated event bus, migration runner and 26 PHPUnit service test classes.</li></ul>
 <h2>Architecture</h2><p>Front controller in public/index.php dispatches to controllers in src/Http; services in src/Services hold logic. TenantContext maps host to tenant DB; a separate super database holds tenants, domains, billing and a shared song catalog. Displays subscribe by SSE or the ws-server.php daemon.</p><h3>Components</h3><ul><li>src/Tenant/TenantContext.php and TenantProvisioner.php</li><li>src/Http/* controllers</li><li>src/Services/* (Queue, Session, Display, Billing, Stripe, Catalog import and scoring, Schedule, Team)</li><li>scripts/ws-server.php (WebSocket daemon, 876 lines)</li><li>migrations/super and migrations/tenant</li><li>views and ES-module front end</li></ul><h3>Design decisions</h3><ul><li>Tenant equals one KJ's show, not a venue, so a KJ carries one console between rooms.</li><li>Shared curated song catalog in the super database, per-tenant catalog on top.</li></ul><h3>Tradeoffs</h3><ul><li>Database per tenant isolates data but requires provisioning and migration across tenants.</li></ul>
 <h2>Engineering challenges</h2><ul><li>Keeping multiple display screens in synchronized, reconnect-safe playback.</li><li>Provisioning a tenant database during self-serve signup.</li></ul>
-
+<h2>Screenshots</h2><figure><img src="../../assets/screenshots/panicmic/kj-dashboard.png" alt="KJ console dashboard for the Bluebird Bar demo tenant, showing the rotation queue with three requests" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure><figure><img src="../../assets/screenshots/panicmic/display.png" alt="Crowd projection display showing the up-next singer, the singer queue with wait estimates and a join QR code" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure><figure><img src="../../assets/screenshots/panicmic/super-admin-tenants.png" alt="Super-admin tenants list showing the two seeded demo tenants, their domains and databases" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure><figure><img src="../../assets/screenshots/panicmic/signup.png" alt="Self-serve signup form for creating a KJ account and subdomain" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure>
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
 <tr><td><a href="../?cap=multi-tenant-saas">Multi-tenant SaaS</a></td><td>core</td><td><a href="#ev-pm-tenant">pm-tenant</a>, <a href="#ev-pm-provisioner">pm-provisioner</a></td></tr>
@@ -41,10 +41,10 @@
 <h2>Verification</h2>
 <dl class="facts">
 <dt>Source reviewed</dt><dd>Yes</dd>
-<dt>Tests executed</dt><dd>No — PHPUnit suite exists (tests/Services, Support, Tenant, Auth, plus Playwright browser tests) but needs composer/npm installs and was NOT run. php -l over 147 tracked PHP files: 0 syntax errors.</dd>
-<dt>Demo verified</dt><dd>No</dd>
+<dt>Tests executed</dt><dd>Yes — make lint clean; make test OK (227 tests, 485 assertions); make stan no errors (2026-12-03). Playwright browser tests, the WebSocket daemon, Stripe and other integrations were not run.</dd>
+<dt>Demo verified</dt><dd>Yes</dd>
 <dt>Production verified</dt><dd>No</dd>
-<dt>Last reviewed</dt><dd>2026-12-02</dd>
+<dt>Last reviewed</dt><dd>2026-12-03</dd>
 </dl>
 <p class="muted">Read README, tenant context, Stripe service and directory structure. docs/production.md and config exist; production deployment not verified. Despite the 'Panic' prefix this is a karaoke product, not venue operations.</p>
 <h2>Limitations</h2><ul><li>Automated tests were not run in this audit.</li><li>Licensed karaoke provider integrations (KaraFun, Stingray) are stored as URLs only (TODO.md).</li><li>No error tracker or log aggregation (TODO.md).</li><li>Per-tenant CSV song importer not yet written (TODO.md).</li><li>Production use and customer adoption not verified.</li></ul>
