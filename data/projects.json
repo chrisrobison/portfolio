@@ -807,7 +807,7 @@
       "origin": "original",
       "workType": "independent",
       "employer": null,
-      "status": "experimental",
+      "status": "working-prototype",
       "categories": [
         "workflow-orchestration",
         "ai-agent-infrastructure",
@@ -970,11 +970,11 @@
       "verification": {
         "sourceReviewed": true,
         "testsExecuted": true,
-        "testsStatus": "Ran `node --test tests/*.test.mjs` (no install needed): 231 tests, 231 pass, 0 fail, about 8 seconds. Tests cover planner fixtures, batch runner, graph semantics, migrations, graph store, WebLLM runtime (mocked), PAN bus and run-session model.",
-        "demoVerified": false,
+        "testsStatus": "Ran `node --test tests/*.test.mjs` (no install needed): 232 tests, 232 pass, 0 fail, about 7 seconds, including a new test that parses every tracked JS file as an ES module. Tests cover planner fixtures, batch runner, graph semantics, migrations, graph store, WebLLM runtime (mocked), PAN bus and run-session model.",
+        "demoVerified": true,
         "productionVerified": false,
-        "lastReviewed": "2026-12-02",
-        "notes": "UI and WebGPU inference were not run in a browser. No Temporal or durable-execution recovery exists in source. 2026-12-03: UI fails to load at HEAD (see limitations); status lowered from working-prototype to experimental until fixed."
+        "lastReviewed": "2026-12-03",
+        "notes": "UI loads and renders the sample workflow in headless Chromium 149 with no console errors (2026-12-03, after fixing a ?? / || syntax error in js/runtime/http-agent-runtime.js, PR #5). WebGPU inference and the HTTP edge proxy against a real provider were not run. No Temporal or durable-execution recovery exists in source."
       },
       "evidence": [
         {
@@ -1069,8 +1069,7 @@
         "Human-approval checkpoint execution is implemented in the mock runtime only; WebLLM/HTTP runtimes have no checkpoint handling in source",
         "Planner recomputes in memory; contracts are not full JSON Schema",
         "No LICENSE file in the repository",
-        "WebLLM loaded from a CDN, so first load needs network access",
-        "At commit 3f54859 the UI renders a blank page: js/runtime/http-agent-runtime.js line 562 mixes ?? and || without parentheses, a SyntaxError in Chromium 149 (observed 2026-12-03). The 231 unit tests still pass because they do not import that file."
+        "WebLLM loaded from a CDN, so first load needs network access"
       ],
       "securityNotes": [
         "Provider API keys are session-only by default; persistence requires an explicit opt-in per README",
@@ -1103,7 +1102,14 @@
           "Frontend platform",
           "Workflow engineering"
         ]
-      }
+      },
+      "screenshots": [
+        {
+          "path": "assets/screenshots/mindgraph/workbench.png",
+          "alt": "MindGraph workbench showing a sample campaign workflow as a node graph with typed edges, the node inspector, the activity log and the tools palette",
+          "source": "captured-from-running-app"
+        }
+      ]
     },
     {
       "id": "textweb",

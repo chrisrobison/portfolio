@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://cdr2.com/sitemap.xml
+Sitemap: https://cdr2.com/portfolio/sitemap.xml

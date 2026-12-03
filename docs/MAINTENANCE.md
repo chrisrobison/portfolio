@@ -52,4 +52,4 @@ Read a result as "what the evidence supports", not as a prediction. A `weak` sco
 
 ## Deployment
 
-Nothing here deploys itself. The site is plain static files; point any static host or Apache at the repository root. `.htaccess` blocks tooling, markdown and dotfiles. Set `baseUrl` in `data/site.json` to the final address before publishing (it drives canonical URLs and the sitemap).
+Nothing here deploys itself. The site is plain static files; point any static host or Apache at the repository root. `.htaccess` blocks tooling, markdown and dotfiles. The site is served from `/portfolio/` (`baseUrl` in `data/site.json` is `https://cdr2.com/portfolio/`; it drives canonical URLs and the sitemap). Search engines read `robots.txt` only from the domain root, so the one in this folder is informational unless the same line is added to the root robots.txt.

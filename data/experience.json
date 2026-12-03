@@ -19,7 +19,7 @@
       "summary": "Designed and built an end-to-end transportation management platform for an accessible-transportation and charter bus company: CRM, driver and bus scheduling, automated notifications, GPS tracking, invoicing, payment collection and a customer portal.",
       "outcomes": [
         "Led the technology transformation as the fleet grew from 2 to 14 buses (self-reported).",
-        "Reports growing yearly revenue from about $500k to $3M+ (self-reported).",
+        "Reports growing yearly revenue from about $400k to $4M+ (self-reported; owner holds supporting charts and figures).",
         "Reports AI-driven trip and route optimization that raised bus and driver utilization and daily revenue by about 30% without added overhead (self-reported; an optimization module was not found in the sampled source).",
         "Redefined quoting, fulfillment and invoicing processes; automated trip, driver-confirmation and maintenance notifications by email and SMS (notification code not found in the sampled source).",
         "Acted as both hands-on developer and strategic leader: full-stack GPS, SMS/email, scheduling and customer CRM."
@@ -286,9 +286,9 @@
       "projects": [
         "dns"
       ],
-      "note": "Appears only in cdr-resume.json (2020). Detail is thin; ask Christopher for specifics before publishing outcomes.",
+      "note": "Shown at the owner's request (2026-12-03). Detail is thin and no outcomes are claimed. Dates overlap Food.com; see discrepancies.",
       "source": "cdr-resume.json (2020-12-16)",
-      "display": false
+      "display": true
     }
   ],
   "discrepancies": [
@@ -296,7 +296,7 @@
       "id": "slip-net-presence",
       "employer": "slip-net",
       "detail": "Slip.net (1997-2000) is only in the 2020 file; The Financial Cafe (2000-08 to 2001-12) is only in the 2025 file. Slip.net 1997-01 to 2000-04 overlaps Food.com.",
-      "treatment": "Not displayed on the website (display:false) because the current master resume omits it; still available to the resume tooling. Say the word to show it."
+      "treatment": "Displayed on the website at the owner's request (2026-12-03). The overlap with Food.com (1997-01 to 2000-04) is unresolved and recorded here."
     }
   ],
   "resolved": [
@@ -338,6 +338,21 @@
     {
       "id": "name-forms",
       "answer": "Employer was called ValueClick, which acquired Mediaplex; the company later became Conversant. Display: 'Conversant, Inc. (formerly ValueClick / Mediaplex)'.",
+      "by": "Christopher, 2026-12-03"
+    },
+    {
+      "id": "slip-net-display",
+      "answer": "Show Slip.net on the website.",
+      "by": "Christopher, 2026-12-03"
+    },
+    {
+      "id": "dht-revenue",
+      "answer": "D. Harris Tours yearly revenue grew from about $400k to $4M+ this year. Owner holds charts and numbers to back it up; they are not in this repository, so the claim stays labelled self-reported.",
+      "by": "Christopher, 2026-12-03"
+    },
+    {
+      "id": "site-location",
+      "answer": "Site lives at /portfolio, final address https://cdr2.com/portfolio/.",
       "by": "Christopher, 2026-12-03"
     }
   ],

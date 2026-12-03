@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MindGraph AI · Christopher Robison</title>
 <meta name="description" content="Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates.">
-<link rel="canonical" href="https://cdr2.com/projects/mindgraph/">
+<link rel="canonical" href="https://cdr2.com/portfolio/projects/mindgraph/">
 <meta property="og:title" content="MindGraph AI">
 <meta property="og:description" content="Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates.">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <p class="small"><a href="../">Projects</a> / MindGraph AI</p>
 <h1>MindGraph AI</h1>
 <p class="lede">Browser-native workbench that plans and runs typed AI workflow graphs client-side with WebLLM, retries, cancellation and approval gates.</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
+<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
 <p>A framework-free web app where users build graphs of typed nodes and semantically typed edges, then run them. A planner computes readiness, dependency order and cycles; a runtime service executes nodes with retry/backoff, bounded parallelism, cancellation and upstream-failure propagation, using in-browser WebLLM, a mock runtime, or an optional stateless cloud proxy.</p>
 <p><a href="https://github.com/chrisrobison/mindgraph">chrisrobison/mindgraph</a></p>
 <h2>Overview</h2><p>Plain ES modules and custom elements with a PAN event bus; stores own graph state and mutation. Execution plans, run traces and planner snapshots are persisted into the graph document. Human-approval checkpoint nodes pause a run and are resolved through an IndexedDB-backed store and a standalone approval page synced over BroadcastChannel.</p>
@@ -40,7 +40,7 @@
   RS --&gt; CK[Checkpoint store IndexedDB]
   RS --&gt; AU[Audit traces in graph metadata]</code></pre></details>
 <h2>Engineering challenges</h2><ul><li>Keeping planner results, batch scheduling and cancellation consistent when nodes fail mid-batch</li><li>Making human approval work across tabs without a backend</li><li>Falling back gracefully when WebGPU is unavailable</li></ul>
-
+<h2>Screenshots</h2><figure><img src="../../assets/screenshots/mindgraph/workbench.png" alt="MindGraph workbench showing a sample campaign workflow as a node graph with typed edges, the node inspector, the activity log and the tools palette" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">Captured from the running application.</figcaption></figure>
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
 <tr><td><a href="../?cap=workflow-orchestration">Workflow orchestration</a></td><td>core</td><td><a href="#ev-planner-cycles">planner-cycles</a>, <a href="#ev-runtime-retry-cancel">runtime-retry-cancel</a>, <a href="#ev-batch-runner">batch-runner</a></td></tr>
@@ -56,13 +56,13 @@
 <h2>Verification</h2>
 <dl class="facts">
 <dt>Source reviewed</dt><dd>Yes</dd>
-<dt>Tests executed</dt><dd>Yes — Ran `node --test tests/*.test.mjs` (no install needed): 231 tests, 231 pass, 0 fail, about 8 seconds. Tests cover planner fixtures, batch runner, graph semantics, migrations, graph store, WebLLM runtime (mocked), PAN bus and run-session model.</dd>
-<dt>Demo verified</dt><dd>No</dd>
+<dt>Tests executed</dt><dd>Yes — Ran `node --test tests/*.test.mjs` (no install needed): 232 tests, 232 pass, 0 fail, about 7 seconds, including a new test that parses every tracked JS file as an ES module. Tests cover planner fixtures, batch runner, graph semantics, migrations, graph store, WebLLM runtime (mocked), PAN bus and run-session model.</dd>
+<dt>Demo verified</dt><dd>Yes</dd>
 <dt>Production verified</dt><dd>No</dd>
-<dt>Last reviewed</dt><dd>2026-12-02</dd>
+<dt>Last reviewed</dt><dd>2026-12-03</dd>
 </dl>
-<p class="muted">UI and WebGPU inference were not run in a browser. No Temporal or durable-execution recovery exists in source. 2026-12-03: UI fails to load at HEAD (see limitations); status lowered from working-prototype to experimental until fixed.</p>
-<h2>Limitations</h2><ul><li>No durable execution: runs, backoff timers and pending approval promises live in tab memory; the IndexedDB approval record survives a reload but nothing resumes the run</li><li>Graph autosave and the workflow library use localStorage; IndexedDB is used only for approval checkpoints</li><li>Both schema migrations are placeholders, so migration logic is untested against real schema changes</li><li>Human-approval checkpoint execution is implemented in the mock runtime only; WebLLM/HTTP runtimes have no checkpoint handling in source</li><li>Planner recomputes in memory; contracts are not full JSON Schema</li><li>No LICENSE file in the repository</li><li>WebLLM loaded from a CDN, so first load needs network access</li><li>At commit 3f54859 the UI renders a blank page: js/runtime/http-agent-runtime.js line 562 mixes ?? and || without parentheses, a SyntaxError in Chromium 149 (observed 2026-12-03). The 231 unit tests still pass because they do not import that file.</li></ul>
+<p class="muted">UI loads and renders the sample workflow in headless Chromium 149 with no console errors (2026-12-03, after fixing a ?? / || syntax error in js/runtime/http-agent-runtime.js, PR #5). WebGPU inference and the HTTP edge proxy against a real provider were not run. No Temporal or durable-execution recovery exists in source.</p>
+<h2>Limitations</h2><ul><li>No durable execution: runs, backoff timers and pending approval promises live in tab memory; the IndexedDB approval record survives a reload but nothing resumes the run</li><li>Graph autosave and the workflow library use localStorage; IndexedDB is used only for approval checkpoints</li><li>Both schema migrations are placeholders, so migration logic is untested against real schema changes</li><li>Human-approval checkpoint execution is implemented in the mock runtime only; WebLLM/HTTP runtimes have no checkpoint handling in source</li><li>Planner recomputes in memory; contracts are not full JSON Schema</li><li>No LICENSE file in the repository</li><li>WebLLM loaded from a CDN, so first load needs network access</li></ul>
 <h2>Security notes</h2><ul><li>Provider API keys are session-only by default; persistence requires an explicit opt-in per README</li><li>Edge proxy CORS defaults to * unless ALLOWED_ORIGINS is set; bearer auth is optional</li></ul>
 <h2>Evidence</h2>
 <div class="table-wrap"><table><thead><tr><th>Claim</th><th>Source</th><th>Confidence</th></tr></thead><tbody>

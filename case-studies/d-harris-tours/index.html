@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Running a bus company on software you built yourself · Christopher Robison</title>
 <meta name="description" content="Sanitized case study: Running a bus company on software you built yourself">
-<link rel="canonical" href="https://cdr2.com/case-studies/d-harris-tours/">
+<link rel="canonical" href="https://cdr2.com/portfolio/case-studies/d-harris-tours/">
 <meta property="og:title" content="Running a bus company on software you built yourself">
 <meta property="og:description" content="Sanitized case study: Running a bus company on software you built yourself">
 <meta property="og:type" content="website">
@@ -30,7 +30,7 @@
 <p>The platform's source was reviewed on 2026-12-02 by sampling seven first-party files through the GitHub API: the telematics scripts, the portal API, the trip request and quote pages, and the payroll script. The review inspected structure, function names and integration points. It did <strong>not</strong> execute the code, run tests or test the production system.</p>
 <h2>Reported outcomes</h2>
 <p>These come from Christopher's resume and have not been independently verified:</p>
-<ul><li>The fleet grew from 2 to 14 buses during his tenure.</li><li>Yearly revenue is reported to have grown from roughly $500k to more than $3M.</li><li>AI-driven trip and route optimization is reported to have raised bus and driver utilization and daily revenue by about 30% with no added overhead.</li><li>Quoting, fulfillment and invoicing were redesigned around the platform, and trip, driver-confirmation and maintenance notifications were automated by email and SMS.</li></ul>
+<ul><li>The fleet grew from 2 to 14 buses during his tenure.</li><li>Yearly revenue is reported to have grown from roughly $400k to more than $4M this year. This is a figure reported by Christopher; the supporting charts and numbers are held by him and are not published here.</li><li>AI-driven trip and route optimization is reported to have raised bus and driver utilization and daily revenue by about 30% with no added overhead.</li><li>Quoting, fulfillment and invoicing were redesigned around the platform, and trip, driver-confirmation and maintenance notifications were automated by email and SMS.</li></ul>
 <p>The sampled code did not contain a route-optimization module or an SMS/email notification module. Those capabilities may live in files that were not sampled, so they are listed as reported, not demonstrated.</p>
 <h2>Engineering notes</h2>
 <ul><li><strong>One system instead of many tools.</strong> Quoting, dispatch, billing and payroll share one data model, so a quote becomes a trip, then an invoice, without re-entry.</li><li><strong>Integrate, don't rebuild.</strong> GPS and driver logs come from an existing telematics service rather than custom hardware work.</li><li><strong>Pragmatic stack.</strong> Server-rendered PHP and plain JavaScript keep a small business's platform cheap to run and easy for one engineer to maintain.</li></ul>

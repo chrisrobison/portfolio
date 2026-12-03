@@ -24,7 +24,7 @@ The platform's source was reviewed on 2026-12-02 by sampling seven first-party f
 ## Reported outcomes
 These come from Christopher's resume and have not been independently verified:
 - The fleet grew from 2 to 14 buses during his tenure.
-- Yearly revenue is reported to have grown from roughly $500k to more than $3M.
+- Yearly revenue is reported to have grown from roughly $400k to more than $4M this year. This is a figure reported by Christopher; the supporting charts and numbers are held by him and are not published here.
 - AI-driven trip and route optimization is reported to have raised bus and driver utilization and daily revenue by about 30% with no added overhead.
 - Quoting, fulfillment and invoicing were redesigned around the platform, and trip, driver-confirmation and maintenance notifications were automated by email and SMS.
 

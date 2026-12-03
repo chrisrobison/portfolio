@@ -6,7 +6,7 @@ Generated from the catalog; 36 public, 0 private. Do not edit by hand.
 |---:|---|---|---|---:|:-:|:-:|:-:|:-:|---:|
 | 93 | U2OS | public | working-prototype | 5 | yes | yes | yes | no | 7 |
 | 90 | Panic Backstage | public | working-prototype | 5 | yes | yes | yes | no | 7 |
-| 86 | MindGraph AI | public | experimental | 4 | yes | yes | no | no | 8 |
+| 86 | MindGraph AI | public | working-prototype | 4 | yes | yes | yes | no | 7 |
 | 84 | TextWeb | public | released-library | 4 | yes | yes | yes | no | 5 |
 | 84 | LARC / PAN (Page Area Network) | public | released-library | 4 | yes | yes | yes | no | 10 |
 | 82 | CURTV (crvideo) | public | working-prototype | 4 | yes | yes | yes | no | 7 |
@@ -66,7 +66,7 @@ Tests: Hermetic suite: 32 passed, 28 skipped. With RUN_DB_TESTS=1 on a seeded th
 - After seed.php alone, 48 migrations are pending and public event pages return HTTP 500 until scripts/migrate.php runs (observed 2026-12-03); the README states a fresh database has none pending.
 
 ### MindGraph AI (public)
-Tests: Ran `node --test tests/*.test.mjs` (no install needed): 231 tests, 231 pass, 0 fail, about 8 seconds. Tests cover planner fixtures, batch runner, graph semantics, migrations, graph store, WebLLM runtime (mocked), PAN bus and run-session model.
+Tests: Ran `node --test tests/*.test.mjs` (no install needed): 232 tests, 232 pass, 0 fail, about 7 seconds, including a new test that parses every tracked JS file as an ES module. Tests cover planner fixtures, batch runner, graph semantics, migrations, graph store, WebLLM runtime (mocked), PAN bus and run-session model.
 
 - No durable execution: runs, backoff timers and pending approval promises live in tab memory; the IndexedDB approval record survives a reload but nothing resumes the run
 - Graph autosave and the workflow library use localStorage; IndexedDB is used only for approval checkpoints
@@ -75,7 +75,6 @@ Tests: Ran `node --test tests/*.test.mjs` (no install needed): 231 tests, 231 pa
 - Planner recomputes in memory; contracts are not full JSON Schema
 - No LICENSE file in the repository
 - WebLLM loaded from a CDN, so first load needs network access
-- At commit 3f54859 the UI renders a blank page: js/runtime/http-agent-runtime.js line 562 mixes ?? and || without parentheses, a SyntaxError in Chromium 149 (observed 2026-12-03). The 231 unit tests still pass because they do not import that file.
 
 ### TextWeb (public)
 Tests: Seven offline test scripts and packages/app-runtime-prototype (11 and 12 checks) pass (2026-12-03). test-live.js needs network and was not run.
