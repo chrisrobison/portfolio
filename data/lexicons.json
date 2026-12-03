@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Generic vocabularies used to read job descriptions. They contain no employers. Each tech entry is [canonical, ...synonyms]; domain ids map to synonyms. The matcher decides what the candidate has from catalog evidence, never from these lists.",
+  "note": "Generic vocabularies used to read job descriptions. They contain no employers. Each tech entry is [canonical, ...synonyms]; domain ids map to synonyms. The matcher decides what the candidate has from catalog evidence, never from these lists. `special` holds case-sensitive patterns for ambiguous words (e.g. \"go\", \"rest\") that must not match ordinary English.",
   "tech": [
     [
       "javascript",
@@ -14,10 +14,6 @@
     ],
     [
       "python"
-    ],
-    [
-      "go",
-      "golang"
     ],
     [
       "rust"
@@ -198,10 +194,6 @@
       "grpc"
     ],
     [
-      "rest",
-      "restful"
-    ],
-    [
       "graphql"
     ],
     [
@@ -341,14 +333,6 @@
       "workers"
     ],
     [
-      "iot",
-      "embedded"
-    ],
-    [
-      "hardware",
-      "firmware"
-    ],
-    [
       "bluetooth",
       "ble"
     ],
@@ -358,6 +342,19 @@
     [
       "gps",
       "telematics"
+    ],
+    [
+      "go"
+    ],
+    [
+      "rest"
+    ],
+    [
+      "firmware"
+    ],
+    [
+      "iot",
+      "internet of things"
     ]
   ],
   "domains": {
@@ -515,5 +512,9 @@
       "smart contract",
       "smart contracts"
     ]
+  },
+  "special": {
+    "go": "\\bgolang\\b|\\bGo (?:programming|language|services?|developers?)\\b|\\bin Go\\b|\\bGo[,/)]|[,/(] ?Go\\b",
+    "rest": "\\bREST(?:ful)?\\b|\\bRESTful\\b"
   }
 }

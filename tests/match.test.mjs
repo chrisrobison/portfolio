@@ -61,3 +61,17 @@ test('public catalog entries never include private projects in recommendations',
   const r = analyze(jd('jd-agent-platform.txt'), model);
   for (const p of r.recommendedProjects) assert.notEqual(model.projects.find(x => x.id === p.id).visibility, 'private');
 });
+
+test('collection headers are not treated as job text, and NOT_FOUND placeholders are refused', () => {
+  const withHeader = 'Company: Acme\nTitle: Staff Engineer\nURL: https://example.org/x\nNotes: contains Kubernetes Rust Temporal in notes only\n\n======\n\nRequirements\n- distributed systems experience\n';
+  const r = analyze(withHeader, model);
+  assert.equal(r.title, 'Staff Engineer');
+  assert.ok(!r.required.some(i => i.id === 'kubernetes'));
+  assert.throws(() => analyze('Company: X\nTitle: none\nNOT_FOUND: nothing posted', model), /NOT_FOUND/);
+});
+
+test('roles below principal level are flagged and lower the seniority component', () => {
+  const r = analyze('Title: Systems Administrator\n\nRequirements\n- Linux, automation scripting, infrastructure automation\n', model);
+  assert.ok(r.warnings.some(w => /below principal/.test(w)));
+  assert.ok(r.components.seniority.value <= 0.5);
+});

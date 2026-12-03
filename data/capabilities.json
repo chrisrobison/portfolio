@@ -314,7 +314,8 @@
         "iot",
         "fabrication",
         "arduino"
-      ]
+      ],
+      "minHits": 2
     },
     {
       "id": "media-streaming",

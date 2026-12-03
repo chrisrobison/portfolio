@@ -36,7 +36,8 @@ export function loadModel(root, { privateDir = null, includePrivate = false } = 
   model.techOf = new Map(projects.map(p => [p.id, techSet(techText(p), lex)]));
   model.roleTech = new Map(roles.map(r => [r.id, techSet((r.keywords || []).join(' | '), lex)]));
   model.candTech = new Set([...model.techOf.values()].flatMap(s => [...s]).concat([...model.roleTech.values()].flatMap(s => [...s])));
-  const domText = x => [...(x.industries || []), ...(x.keywords || []), x.headline || '', x.title || '', x.summary || ''].join(' | ');
+  // Only declared industries and keywords count as domain evidence, not free-text summaries.
+  const domText = x => [...(x.industries || []), ...(x.keywords || [])].join(' | ');
   model.candDomains = new Set([...projects.map(domText), ...roles.map(domText)].flatMap(t => domainSet(t, lex)));
   model.years = roles.length ? (model.today - new Date(roles.map(r => r.start).sort()[0] + '-01')) / (365.25 * 864e5) : 0;
   return model;
@@ -44,7 +45,10 @@ export function loadModel(root, { privateDir = null, includePrivate = false } = 
 
 function techSet(text, lex) {
   const out = new Set();
-  for (const [canon, ...syn] of lex.tech) if ([canon, ...syn].some(t => rx(t).test(text))) out.add(canon);
+  for (const [canon, ...syn] of lex.tech) {
+    const special = lex.special?.[canon];
+    if (special ? new RegExp(special).test(text) : [canon, ...syn].some(t => rx(t).test(text))) out.add(canon);
+  }
   return out;
 }
 function domainSet(text, lex) {
@@ -52,17 +56,32 @@ function domainSet(text, lex) {
 }
 
 // ---------- reading the job description ----------
-const REQ_H = /^(requirements?|qualifications?|what you('|’)ll (bring|need)|what we('|’)re looking for|you have|you('|’)ll need|must[- ]have|minimum|skills|about you|who you are|your background|experience)\b/i;
+const REQ_H = /^(requirements?|qualifications?|what you('|’)ll (bring|need)|location & requirements|what we('|’)re looking for|you have|you('|’)ll need|must[- ]have|minimum|skills|about you|who you are|your background|experience)\b/i;
 const PREF_H = /^(nice[- ]to[- ]have|preferred|bonus|bonus points|plus|pluses|ideal|it('|’)s a plus|great to have|extra credit)/i;
-const RESP_H = /^(responsibilities|what you('|’)ll do|the role|in this role|your role|what you will do|day[- ]to[- ]day|the job|you will)/i;
-const OTHER_H = /^(benefits|perks|compensation|salary|about us|about the company|who we are|our (mission|values)|why join|how we work|interview|equal opportunity)/i;
+const RESP_H = /^(responsibilities|key responsibilities|what you('|’)ll (do|be doing|own)|about the role|the role|in this role|your role|what you will do|day[- ]to[- ]day|the job|you will)/i;
+const OTHER_H = /^(what you('|’)ll get|what we offer|benefits|perks|compensation|salary|about us|about the company|who we are|our (mission|values)|why join|how we work|interview|equal opportunity)/i;
+
+// Collection headers ("Company: ... Notes: ..." then a rule or blank line) are metadata, not job text.
+export function stripHeader(text) {
+  const lines = text.replace(/\r/g, '').split('\n');
+  if (!/^(company|title|url|retrieved|notes?|source):/i.test(lines[0] || '')) return { body: lines.join('\n'), title: null };
+  let i = 0, title = null;
+  for (; i < lines.length; i++) {
+    const m = lines[i].match(/^title:\s*(.*)/i);
+    if (m && title == null) title = m[1].trim();
+    if (/^={5,}\s*$/.test(lines[i]) || (i > 0 && !lines[i].trim() && !/^(company|title|url|retrieved|notes?|source|location):/i.test(lines[i + 1] || ''))) { i++; break; }
+  }
+  return { body: lines.slice(i).join('\n'), title };
+}
 
 export function parseJD(text) {
-  const lines = text.replace(/\r/g, '').split('\n');
+  if (/\bNOT_FOUND\b/.test(text.slice(0, 400))) throw new Error('job description file is a NOT_FOUND placeholder, nothing to match');
+  const stripped = stripHeader(text);
+  const lines = stripped.body.split('\n');
   let section = 'intro';
   const parts = { intro: [], required: [], preferred: [], responsibilities: [], other: [] };
   const header = lines.find(l => /^title:/i.test(l));
-  const title = header ? header.replace(/^title:\s*/i, '').trim() : (lines.find(l => l.trim() && !/^(company|url|retrieved|notes|source):/i.test(l)) || '').trim();
+  const title = stripped.title ?? (header ? header.replace(/^title:\s*/i, '').trim() : (lines.find(l => l.trim() && !/^(company|url|retrieved|notes|source):/i.test(l)) || '').trim());
   for (const raw of lines) {
     const l = raw.trim().replace(/^[#*_\s>-]+|[*_:\s]+$/g, '');
     const isHeading = l.length > 0 && l.length < 70 && !/[.!?]$/.test(raw.trim()) && !/^[-•*]\s/.test(raw.trim());
@@ -77,10 +96,12 @@ export function parseJD(text) {
     parts[section].push(raw);
   }
   const hasSections = parts.required.length + parts.preferred.length + parts.responsibilities.length > 0;
-  const need = (hasSections ? [...parts.required, ...parts.responsibilities] : [...parts.intro, ...parts.other]).join('\n');
+  let need = (hasSections ? [...parts.required, ...parts.responsibilities] : [...parts.intro, ...parts.other]).join('\n');
+  let fellBack = false;
+  if (hasSections && need.trim().length < 120) { need = [...parts.intro, ...parts.other, ...parts.required, ...parts.responsibilities].join('\n'); fellBack = true; }
   const want = parts.preferred.join('\n');
   const all = lines.join('\n');
-  return { title, need, want, all, hasSections };
+  return { title, need, want, all, hasSections, fellBack };
 }
 
 function detectCapabilities(jd, model) {
@@ -90,8 +111,10 @@ function detectCapabilities(jd, model) {
     const hits = (text) => terms.filter(t => rx(t).test(text));
     const reqHits = hits(jd.need), prefHits = hits(jd.want);
     const titleHit = hits(jd.title).length > 0;
-    if (reqHits.length) rows.push({ id: c.id, kind: 'required', weight: Math.min(3, reqHits.length + (titleHit ? 1 : 0)), terms: reqHits });
-    else if (prefHits.length) rows.push({ id: c.id, kind: 'preferred', weight: 1, terms: prefHits });
+    // Capabilities whose keywords are ambiguous (e.g. "hardware") need several distinct hits unless the title or name matches.
+    const strong = titleHit || rx(c.name).test(jd.need) || reqHits.length >= (c.minHits || 1);
+    if (reqHits.length && strong) rows.push({ id: c.id, kind: 'required', weight: Math.min(3, reqHits.length + (titleHit ? 1 : 0)), terms: reqHits });
+    else if (prefHits.length >= (c.minHits || 1)) rows.push({ id: c.id, kind: 'preferred', weight: 1, terms: prefHits });
   }
   return rows;
 }
@@ -111,8 +134,10 @@ function detectSeniority(jd) {
   const head = `${jd.title}\n${jd.all.slice(0, 600)}`;
   const levels = [['cto', 7, /\b(cto|chief technology)/i], ['vp', 6, /\b(vp|vice president|head of engineering)/i], ['principal', 5, /\bprincipal/i], ['director', 5, /\bdirector/i], ['staff', 4, /\bstaff\b/i], ['senior', 3, /\b(senior|sr\.?)\b/i], ['lead', 3, /\b(tech(nical)? lead|team lead|lead engineer)/i], ['mid', 2, /\b(mid[- ]level|intermediate)/i], ['junior', 1, /\b(junior|entry[- ]level|new grad|associate)/i]];
   const hit = levels.find(([, , r]) => r.test(jd.title)) || levels.find(([, , r]) => r.test(head));
-  const years = [...jd.all.matchAll(/(\d{1,2})\s*\+?\s*(?:-\s*\d+\s*)?(?:years|yrs)/gi)].map(m => Number(m[1])).filter(n => n >= 2 && n <= 30);
-  return { level: hit ? hit[0] : null, rank: hit ? hit[1] : null, years: years.length ? Math.max(...years) : null, managerial: /\b(manage|managing|direct reports|people management|hire and (lead|manage))/i.test(jd.need) };
+  // A range such as "15-30 yrs" or "15–25 years" asks for the lower bound.
+  const years = [...jd.all.matchAll(/(\d{1,2})\s*\+?\s*(?:[-–—]\s*\d+\s*)?(?:years|yrs)/gi)].map(m => Number(m[1])).filter(n => n >= 2 && n <= 30);
+  const below = (hit && hit[1] <= 2) || /\b(administrator|technician|intern|coordinator|assistant|support engineer)\b/i.test(jd.title);
+  return { below, level: hit ? hit[0] : null, rank: hit ? hit[1] : null, years: years.length ? Math.max(...years) : null, managerial: /\b(manage|managing|direct reports|people management|hire and (lead|manage))/i.test(jd.need) };
 }
 
 function detectConstraints(jd, model) {
@@ -181,6 +206,9 @@ export function analyze(text, model) {
   const reqCaps = caps.filter(c => c.kind === 'required');
   if (!reqCaps.length) warnings.push('No required capabilities were recognised in the text; the score is not meaningful.');
   if (!jd.hasSections) warnings.push('No requirements/preferred sections were found; the whole text was treated as required.');
+  if (jd.fellBack) warnings.push('Requirements sections were too short to use; the whole description was treated as required.');
+  if (sen.below) warnings.push('The role looks below principal level (title or level wording); capability coverage does not imply it is a good fit.');
+  if (sen.rank == null && !sen.below) warnings.push('No seniority level stated in the posting.');
 
   // Required items: capabilities (weighted) + required technologies (weight 1).
   const items = [
@@ -200,7 +228,7 @@ export function analyze(text, model) {
   // Seniority: level fit x years fit.
   const levelFit = sen.rank == null ? null : sen.rank >= 6 ? (model.roles.some(r => /\b(cto|vp|chief|director)/i.test(r.title)) ? 1 : 0.7) : sen.rank >= 3 ? 1 : 0.7;
   const yearsFit = sen.years == null ? null : model.years >= sen.years ? 1 : Math.max(0.4, model.years / sen.years);
-  comp.seniority = levelFit == null && yearsFit == null ? null : (levelFit ?? 1) * (yearsFit ?? 1);
+  comp.seniority = levelFit == null && yearsFit == null && !sen.below ? null : (sen.below ? 0.5 : (levelFit ?? 1)) * (yearsFit ?? 1);
 
   // Domain: share of the JD's recognised domains that the candidate has evidence for.
   comp.domain = domains.length ? domains.reduce((a, d) => a + (model.candDomains.has(d.id) ? d.hits : 0), 0) / domains.reduce((a, d) => a + d.hits, 0) : null;

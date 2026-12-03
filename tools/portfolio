@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { validateSchema, checkCatalog } from './lib/validate.mjs';
 import { buildSite } from './lib/site.mjs';
 import { loadModel, analyze, formatReport } from './lib/match.mjs';
+import { readdirSync } from 'node:fs';
 import { checkLinks, leakScan } from './lib/checks.mjs';
 import { exportResume, resumeMarkdown, selectForJob } from './lib/resume.mjs';
 
@@ -136,6 +137,25 @@ const commands = {
     r.findings.forEach(f => console.log(`  ${f.kind}: ${f.file}`));
     return r.findings.length ? 1 : 0;
   },
+
+  // Score every *.txt job description in a directory and print a summary table (scenario validation).
+  // Keep the directory and the output under ~/.portfolio-private: they reveal a job search.
+  'match-dir'(args) {
+    const dir = args.find(a => !a.startsWith('--') && existsSync(a));
+    if (!dir) { console.error('usage: portfolio match-dir <dir> [--private] [--out FILE]'); return 2; }
+    const model = modelFor(args);
+    const L = ['| Posting | Role | Score | Label | Hard constraints to confirm | Top gaps |', '|---|---|---:|---|---|---|'];
+    for (const f of readdirSync(dir).filter(f => f.endsWith('.txt')).sort()) {
+      const name = f.replace(/\.txt$/, '');
+      let r;
+      try { r = analyze(readFileSync(join(dir, f), 'utf8'), model); } catch (e) { L.push(`| ${name} | n/a | n/a | not scored | ${e.message} | |`); continue; }
+      const cons = r.constraints.filter(c => c.status === 'unmet' || c.status === 'unknown').map(c => `${c.id} (${c.status})`).join(', ') || 'none';
+      const gaps = r.gaps.slice(0, 3).map(g => g.replace(/^(Capability|Technology) required but not evidenced: /, 'missing: ').replace(/^No (independent project|professional-role) evidence for: /, 'thin: ')).join('; ') || 'none';
+      L.push(`| ${name} | ${r.title} | ${r.score} | ${r.label}${r.warnings.length ? ' (warnings)' : ''} | ${cons} | ${gaps} |`);
+    }
+    emit(args, L.join('\n') + '\n');
+    return 0;
+  },
 };
 
 function modelFor(args) { return loadModel(ROOT, { privateDir: PRIVATE_DIR, includePrivate: args.includes('--private') }); }
@@ -156,4 +176,4 @@ if (!cmd || !commands[cmd]) {
   console.log(`usage: portfolio <${Object.keys(commands).join('|')}> [--dry-run]`);
   process.exit(cmd ? 2 : 0);
 }
-process.exit((await commands[cmd](args)) || 0);
+try { process.exit((await commands[cmd](args)) || 0); } catch (e) { console.error(`error: ${e.message}`); process.exit(1); }
