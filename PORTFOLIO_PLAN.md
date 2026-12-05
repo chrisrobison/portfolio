@@ -45,7 +45,7 @@ No framework, no bundler, no runtime dependencies. Tools are Node >= 18 ES modul
 
 ## Phase 4: Career intelligence
 - [x] `portfolio match`, `select-projects`, `export-resume` with unit tests
-- [ ] Save the master resume JSON to `~/.portfolio-private/resume/master.json` (needed for contact details and for using your own wording of highlights)
+- [x] Master resume JSON saved privately (`~/.portfolio-private/resume/master.json`, mode 600); the exporter reads contact details, headline and summary from it. Role highlights still come from the catalog data, not from the master.
 - [x] Employer scenario run: 11 of 12 postings found and scored; Pond AI had no public posting. Postings and results are private (`~/.portfolio-private/jd`, `~/.portfolio-private/match`).
 
 ## Phase 5: Testing and delivery
