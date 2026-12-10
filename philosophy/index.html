@@ -5,37 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engineering philosophy · Christopher Robison</title>
 <meta name="description" content="How I approach systems design, with examples from public projects.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/philosophy/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Engineering philosophy">
 <meta property="og:description" content="How I approach systems design, with examples from public projects.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../projects/">Projects</a><a href="../case-studies/">Case studies</a><a href="../career/">Career</a><a href="../philosophy/" aria-current="page">Philosophy</a><a href="../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../projects/">Projects</a><a href="../case-studies/">Case studies</a><a href="../career/">Career</a><a href="../philosophy/" aria-current="page">Philosophy</a><a href="../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<h1>Engineering philosophy</h1>
-<p class="lede">Principles that show up repeatedly in the work, each tied to a project where you can check it.</p>
-<h2>Prefer the platform to the framework</h2>
-<p>Browsers now ship components, modules and a capable DOM. <a href="../projects/larc-pan/">LARC / PAN (Page Area Network)</a> builds on those directly, and <a href="../projects/panic-backstage/">Panic Backstage</a> runs a multi-tenant ticketing and operations system on static HTML, native Web Components and PHP with no build step and no Composer runtime dependencies. Fewer layers means fewer things to upgrade and a system one person can still hold in their head.</p>
-<h2>Keep authority outside the model</h2>
-<p>An agent that can act should not be able to grant itself permission. In <a href="../projects/u2os/">U2OS</a> a policy engine outside the model decides whether each proposed action is automatic, needs approval or is blocked, and a durable queue records what happened, including outcomes that are uncertain.</p>
-<h2>Own your data, locally first</h2>
-<p><a href="../projects/u2os/">U2OS</a> treats a Markdown vault the owner controls as the source of truth, with a database as an index. <a href="../projects/textweb/">TextWeb</a> approaches browser automation the same way: render pages into compact text that an agent can read and act on.</p>
-<h2>Make workflows explicit</h2>
-<p>Business processes are mostly state, waiting and retries. <a href="../projects/panic-backstage/">Panic Backstage</a> encodes them as data with idempotent conditional updates for resuming waits, and the D. Harris Tours <a href="../case-studies/d-harris-tours/">case study</a> describes running dispatch, quoting and invoicing on software built in-house.</p>
-<h2>Say what is verified</h2>
-<p>A portfolio should not be a list of adjectives. This site is generated from a catalog in which every capability claim cites evidence, each project records whether its source was read, its tests were run and its production use was verified, and every page lists limitations.</p>
-<h2>Operate what you build</h2>
-<p>As CTO of a transportation company I designed and built dispatch, GPS tracking, invoicing and the customer portal, and the company ran on them every day. That is where the habit of favoring observability, idempotency and plain deployments comes from.</p>
+<main id="main">
+<section class="band" style="--h:176"><div class="wrap band-grid"><div class="band-copy">
+<p class="kicker">Principles</p><h1>Engineering philosophy</h1>
+<p class="lede">Principles that show up repeatedly in the work, each tied to a project where you can check it.</p></div></div></section>
+<div class="wrap main-inner">
+<div class="principles">
+<section class="principle" style="--h:176"><span class="chip lg"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg></span><h2>Prefer the platform to the framework</h2><p>Browsers now ship components, modules and a capable DOM. <a href="../projects/larc-pan/">LARC / PAN (Page Area Network)</a> builds on those directly, and <a href="../projects/panic-backstage/">Panic Backstage</a> runs a multi-tenant ticketing and operations system on static HTML, native Web Components and PHP with no build step and no Composer runtime dependencies. Fewer layers means fewer things to upgrade and a system one person can still hold in their head.</p></section>
+<section class="principle" style="--h:268"><span class="chip lg"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><h2>Keep authority outside the model</h2><p>An agent that can act should not be able to grant itself permission. In <a href="../projects/u2os/">U2OS</a> a policy engine outside the model decides whether each proposed action is automatic, needs approval or is blocked, and a durable queue records what happened, including outcomes that are uncertain.</p></section>
+<section class="principle" style="--h:160"><span class="chip lg"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><h2>Own your data, locally first</h2><p><a href="../projects/u2os/">U2OS</a> treats a Markdown vault the owner controls as the source of truth, with a database as an index. <a href="../projects/textweb/">TextWeb</a> approaches browser automation the same way: render pages into compact text that an agent can read and act on.</p></section>
+<section class="principle" style="--h:215"><span class="chip lg"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span><h2>Make workflows explicit</h2><p>Business processes are mostly state, waiting and retries. <a href="../projects/panic-backstage/">Panic Backstage</a> encodes them as data with idempotent conditional updates for resuming waits, and the D. Harris Tours <a href="../case-studies/d-harris-tours/">case study</a> describes running dispatch, quoting and invoicing on software built in-house.</p></section>
+<section class="principle" style="--h:150"><span class="chip lg"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h2>Say what is verified</h2><p>A portfolio should not be a list of adjectives. This site is generated from a catalog in which every capability claim cites evidence, each project records whether its source was read, its tests were run and its production use was verified, and every page lists limitations.</p></section>
+<section class="principle" style="--h:30"><span class="chip lg"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h2>Operate what you build</h2><p>As CTO of a transportation company I designed and built dispatch, GPS tracking, invoicing and the customer portal, and the company ran on them every day. That is where the habit of favoring observability, idempotency and plain deployments comes from.</p></section>
+</div>
 <p class="muted small">Draft written from the catalog's evidence; edit freely, this is your voice to refine.</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

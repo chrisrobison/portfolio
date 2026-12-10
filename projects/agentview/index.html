@@ -5,34 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgentView (TextWeb predecessor) · Christopher Robison</title>
 <meta name="description" content="Original three-commit name for the text-grid web renderer that was renamed to TextWeb.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/agentview/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="AgentView (TextWeb predecessor)">
 <meta property="og:description" content="Original three-commit name for the text-grid web renderer that was renamed to TextWeb.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / AgentView (TextWeb predecessor)</p>
-<h1>AgentView (TextWeb predecessor)</h1>
-<p class="lede">Original three-commit name for the text-grid web renderer that was renamed to TextWeb.</p>
-<ul class="badges"><li class="badge warn">Archived</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li></ul>
-<p>The first public repo for the text-grid renderer, with renderer, CLI, HTTP server and a job-application script. Its full history is a prefix of the textweb repository: the TextWeb repo's fourth commit is titled 'Rename to TextWeb, add MIT license'. It is a superseded snapshot, not a separate project.</p>
-<p><a href="https://github.com/chrisrobison/agentview">chrisrobison/agentview</a></p>
+<main id="main">
+<section class="band" style="--h:280"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Archived</p><h1>AgentView (TextWeb predecessor)</h1>
+<p class="lede">Original three-commit name for the text-grid web renderer that was renamed to TextWeb.</p><ul class="badges"><li class="badge warn">Archived</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/agentview"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/agentview</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18"/><path d="m11 12.5 6 2.2-2.6 1.1-1.1 2.6z"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">The first public repo for the text-grid renderer, with renderer, CLI, HTTP server and a job-application script. Its full history is a prefix of the textweb repository: the TextWeb repo's fourth commit is titled 'Rename to TextWeb, add MIT license'. It is a superseded snapshot, not a separate project.</p>
 
 <h2>Problem</h2><p>Early prototype of rendering web pages as text grids for LLM agents.</p>
-<h2>Highlights</h2><ul><li>Superseded by textweb; list textweb instead</li></ul>
-<h2>Architecture</h2><p>renderer.js, browser.js, cli.js, server.js and apply.js (565 lines); no MCP server and no tests beyond a referenced test/basic.js that is not in the repo.</p><h3>Components</h3><ul><li>src/renderer.js</li><li>src/browser.js</li><li>src/cli.js</li><li>src/server.js</li><li>src/apply.js</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Superseded by textweb; list textweb instead</li></ul>
 
+<h2>Architecture</h2><p>renderer.js, browser.js, cli.js, server.js and apply.js (565 lines); no MCP server and no tests beyond a referenced test/basic.js that is not in the repo.</p><h3>Components</h3><ul><li>src/renderer.js</li><li>src/browser.js</li><li>src/cli.js</li><li>src/server.js</li><li>src/apply.js</li></ul>
 
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=browser-automation">Browser internals &amp; automation</a></td><td>supporting</td><td><a href="#ev-renderer-v0">renderer-v0</a>, <a href="#ev-history-identical">history-identical</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:280"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18"/><path d="m11 12.5 6 2.2-2.6 1.1-1.1 2.6z"/></svg></span><a href="../?cap=browser-automation">Browser internals &amp; automation</a></td><td>supporting</td><td><a href="#ev-renderer-v0">renderer-v0</a>, <a href="#ev-history-identical">history-identical</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -50,10 +53,11 @@
 <tr id="ev-renderer-v0"><td>452-line early renderer later expanded to 980 lines in textweb</td><td><a class="mono" href="https://github.com/chrisrobison/agentview/blob/HEAD/src/renderer.js">src/renderer.js</a></td><td>Verified in source</td></tr>
 <tr id="ev-history-identical"><td>Commit hashes match the first three commits in textweb; rename commit follows</td><td><span class="mono">git log</span></td><td>Verified by running it</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../textweb/">TextWeb</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:280"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18"/><path d="m11 12.5 6 2.2-2.6 1.1-1.1 2.6z"/></svg></span><a href="../textweb/">TextWeb</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

@@ -2,11 +2,12 @@
 // portfolio — maintenance CLI. Zero dependencies; Node >= 18.
 // Read-only commands: validate, audit, match, select-projects, check-links, scan
 // Write commands (support --dry-run, show a diff first): generate, export-resume
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSchema, checkCatalog } from './lib/validate.mjs';
-import { buildSite } from './lib/site.mjs';
+import { buildSite, thumbPath } from './lib/site.mjs';
 import { loadModel, analyze, formatReport } from './lib/match.mjs';
 import { readdirSync } from 'node:fs';
 import { checkLinks, leakScan } from './lib/checks.mjs';
@@ -86,6 +87,23 @@ const commands = {
     for (const f of stale) { console.log(`${dry ? 'remove (dry-run)' : 'remove'} ${f}`); if (!dry) rmSync(join(ROOT, f), { force: true }); }
     if (!dry) writeFileSync(manifestPath, JSON.stringify({ generatedBy: 'tools/portfolio build', files: [...files.keys()].sort() }, null, 2) + '\n');
     console.log(`${dry ? 'would write' : 'wrote'}: ${added} added, ${changed} changed, ${same} unchanged, ${stale.length} removed`);
+    return 0;
+  },
+
+  // Make small WebP thumbnails (assets/thumbs/<id>/<name>.webp) of every catalogued screenshot for cards and
+  // galleries. Needs ImageMagick (`convert`); only regenerates thumbnails older than their source. Run before `build`.
+  thumbs() {
+    const shots = readJson(join(ROOT, 'data/projects.json')).projects.flatMap(p => (p.screenshots || []).map(s => ({ id: p.id, path: s.path })));
+    let made = 0, fresh = 0;
+    for (const s of shots) {
+      const src = join(ROOT, s.path), out = join(ROOT, thumbPath(s.id, s.path));
+      if (!existsSync(src)) { console.error(`missing screenshot: ${s.path}`); return 1; }
+      if (existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs) { fresh++; continue; }
+      mkdirSync(dirname(out), { recursive: true });
+      try { execFileSync('convert', [src, '-strip', '-resize', '960x', '-quality', '80', out]); } catch (e) { console.error(`thumbs needs ImageMagick's convert: ${e.message}`); return 1; }
+      made++;
+    }
+    console.log(`thumbnails: ${made} made, ${fresh} up to date`);
     return 0;
   },
 

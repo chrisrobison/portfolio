@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Orchestrator (Multi-Agent WebLLM) · Christopher Robison</title>
 <meta name="description" content="Early browser-only multi-agent experiment: SharedWorker model host, streaming telemetry and Web Component timeline/graph UI.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/agent-orchestrator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Agent Orchestrator (Multi-Agent WebLLM)">
 <meta property="og:description" content="Early browser-only multi-agent experiment: SharedWorker model host, streaming telemetry and Web Component timeline/graph UI.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / Agent Orchestrator (Multi-Agent WebLLM)</p>
-<h1>Agent Orchestrator (Multi-Agent WebLLM)</h1>
-<p class="lede">Early browser-only multi-agent experiment: SharedWorker model host, streaming telemetry and Web Component timeline/graph UI.</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li></ul>
-<p>A small ES-module framework with a SharedWorker that hosts a WebLLM or OpenAI-compatible backend and streams tokens, a TelemetryBus, an Agent/Orchestrator pair running planner, coder and critic, and three visualization components. Written over four days in September 2025.</p>
-<p><a href="https://github.com/chrisrobison/agent-orchestrator">chrisrobison/agent-orchestrator</a></p>
+<main id="main">
+<section class="band" style="--h:268"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>Agent Orchestrator (Multi-Agent WebLLM)</h1>
+<p class="lede">Early browser-only multi-agent experiment: SharedWorker model host, streaming telemetry and Web Component timeline/graph UI.</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/agent-orchestrator"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/agent-orchestrator</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A small ES-module framework with a SharedWorker that hosts a WebLLM or OpenAI-compatible backend and streams tokens, a TelemetryBus, an Agent/Orchestrator pair running planner, coder and critic, and three visualization components. Written over four days in September 2025.</p>
 
 <h2>Problem</h2><p>Run several cooperating LLM agents in the browser, share one model instance across tabs, and make their message flow visible.</p>
-<h2>Highlights</h2><ul><li>SharedWorker hosts the model once and streams tokens to clients; cancel messages abort the active generator or fetch</li><li>TelemetryBus mirrors events across tabs via BroadcastChannel</li><li>Switchable backend: local WebLLM or an OpenAI-compatible endpoint with SSE parsing</li><li>SVG agent graph, timeline and inspector Web Components</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>SharedWorker hosts the model once and streams tokens to clients; cancel messages abort the active generator or fetch</li><li>TelemetryBus mirrors events across tabs via BroadcastChannel</li><li>Switchable backend: local WebLLM or an OpenAI-compatible endpoint with SSE parsing</li><li>SVG agent graph, timeline and inspector Web Components</li></ul>
+
 <h2>Architecture</h2><p>ModelHostClient talks to a SharedWorker (model-host.js) that lazily creates a WebLLM engine or proxies to an external OpenAI-compatible endpoint, forwarding tokens as messages. Agent wraps the client and emits telemetry; Orchestrator drives a planner, coder, critic loop. A separate CAN-bus SharedWorker provides pub/sub with a 200-event replay buffer for a demo orchestrator.</p><h3>Components</h3><ul><li>core/model-host.js</li><li>core/index.js (TelemetryBus, ModelHostClient, Agent, Orchestrator)</li><li>core/can-bus.js</li><li>app/agent-component.js (plugin permission check against a global allow list)</li><li>ui/agent-graph.js, agent-timeline.js, agent-inspector.js</li><li>server/proxy.php OpenAI streaming proxy</li></ul><h3>Design decisions</h3><ul><li>One shared model instance per origin through a SharedWorker</li><li>Telemetry as the sole interface between runtime and visualization</li></ul><h3>Tradeoffs</h3><ul><li>Absolute /agent/ import paths tie it to one deployment layout</li><li>External backend API key is passed from page to worker</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
   UI[Web Components] --&gt; O[Orchestrator]
   O --&gt; A[Agent]
@@ -37,13 +41,12 @@
   A --&gt; T[TelemetryBus + BroadcastChannel]
   T --&gt; UI</code></pre></details>
 <h2>Engineering challenges</h2><ul><li>Cancelling streaming generation across a worker boundary</li><li>Supporting both SSE and chunked JSON from external backends</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-model-host">model-host</a>, <a href="#ev-orchestrator">orchestrator</a></td></tr>
-<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-ui-components">ui-components</a></td></tr>
-<tr><td><a href="../?cap=observability-reliability">Observability &amp; reliability</a></td><td>minor</td><td><a href="#ev-telemetry-bus">telemetry-bus</a></td></tr>
-<tr><td><a href="../?cap=event-driven-architecture">Event-driven architecture</a></td><td>minor</td><td><a href="#ev-can-bus">can-bus</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:268"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></span><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-model-host">model-host</a>, <a href="#ev-orchestrator">orchestrator</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:176"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg></span><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-ui-components">ui-components</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:200"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><a href="../?cap=observability-reliability">Observability &amp; reliability</a></td><td>minor</td><td><a href="#ev-telemetry-bus">telemetry-bus</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:40"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10.5 21l8-10.5h-6z"/></svg></span><a href="../?cap=event-driven-architecture">Event-driven architecture</a></td><td>minor</td><td><a href="#ev-can-bus">can-bus</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -64,10 +67,11 @@
 <tr id="ev-can-bus"><td>SharedWorker pub/sub with typed subscriptions and 200-event replay</td><td><a class="mono" href="https://github.com/chrisrobison/agent-orchestrator/blob/HEAD/core/can-bus.js">core/can-bus.js</a></td><td>Verified in source</td></tr>
 <tr id="ev-ui-components"><td>Custom elements agent-graph, agent-timeline, agent-inspector</td><td><a class="mono" href="https://github.com/chrisrobison/agent-orchestrator/blob/HEAD/ui/agent-graph.js">ui/agent-graph.js</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../mindgraph/">MindGraph AI</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:262"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span><a href="../mindgraph/">MindGraph AI</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

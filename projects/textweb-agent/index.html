@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TextWeb Agent · Christopher Robison</title>
 <meta name="description" content="Hackathon seller-agent service that renders and summarizes web pages via TextWeb behind Nevermined payment middleware.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/textweb-agent/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="TextWeb Agent">
 <meta property="og:description" content="Hackathon seller-agent service that renders and summarizes web pages via TextWeb behind Nevermined payment middleware.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / TextWeb Agent</p>
-<h1>TextWeb Agent</h1>
-<p class="lede">Hackathon seller-agent service that renders and summarizes web pages via TextWeb behind Nevermined payment middleware.</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">TypeScript</li><li class="badge ">Shell</li></ul>
-<p>A TypeScript Express service exposing POST /v1/render and /v1/summarize with pluggable payment providers (Nevermined middleware or a dummy API-key provider), Redis-or-LRU caching, SSRF checks, rate limiting, an OpenAI-based summarizer with heuristic fallback, and a small client SDK. Built for a Nevermined hackathon; no evidence of production use.</p>
-<p><a href="https://github.com/chrisrobison/textweb-agent">chrisrobison/textweb-agent</a></p>
+<main id="main">
+<section class="band" style="--h:268"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>TextWeb Agent</h1>
+<p class="lede">Hackathon seller-agent service that renders and summarizes web pages via TextWeb behind Nevermined payment middleware.</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">TypeScript</li><li class="badge ">Shell</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/textweb-agent"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/textweb-agent</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A TypeScript Express service exposing POST /v1/render and /v1/summarize with pluggable payment providers (Nevermined middleware or a dummy API-key provider), Redis-or-LRU caching, SSRF checks, rate limiting, an OpenAI-based summarizer with heuristic fallback, and a small client SDK. Built for a Nevermined hackathon; no evidence of production use.</p>
 <h2>Overview</h2><p>Credit units differ for live versus cached calls. The Nevermined integration delegates validation and settlement to the vendor paymentMiddleware; the repo's own reserve/commit/rollback hooks are no-ops.</p>
 <h2>Problem</h2><p>Show agent-to-agent paid web access: one agent sells token-efficient page renders and summaries, another buys them with metered credits.</p>
-<h2>Highlights</h2><ul><li>Payment-provider interface with a Nevermined adapter and a local dummy adapter that returns 402 when unpaid</li><li>SSRF defences: http/https only, DNS resolution check against private/loopback/link-local ranges, optional host allowlist</li><li>Cache with Redis and automatic LRU fallback; cached summaries billed at lower credit units</li><li>Per-IP in-memory rate limiter and request timeouts</li><li>Lightweight TypeScript client SDK with retry/backoff options and optional Nevermined token acquisition</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Payment-provider interface with a Nevermined adapter and a local dummy adapter that returns 402 when unpaid</li><li>SSRF defences: http/https only, DNS resolution check against private/loopback/link-local ranges, optional host allowlist</li><li>Cache with Redis and automatic LRU fallback; cached summaries billed at lower credit units</li><li>Per-IP in-memory rate limiter and request timeouts</li><li>Lightweight TypeScript client SDK with retry/backoff options and optional Nevermined token acquisition</li></ul>
+
 <h2>Architecture</h2><p>Express app builds routes behind a PaymentProvider middleware. TextWebAdapter renders pages with a shared AgentBrowser from the textweb npm package after URL safety checks; the summarizer calls OpenAI or falls back to a heuristic summary; results are cached by SHA-256 of normalized request.</p><h3>Components</h3><ul><li>src/api/app.ts routes and dashboard</li><li>src/payments (Nevermined and dummy providers, credit rules)</li><li>src/textweb/adapter.ts and url-safety.ts</li><li>src/summarizer/engine.ts</li><li>src/cache (Redis and LRU)</li><li>src/api/rate-limit.ts</li><li>packages/client SDK</li><li>scripts (smoke and registration)</li></ul><h3>Design decisions</h3><ul><li>PaymentProvider interface keeps vendor SDK behind an adapter so the service can run locally with a dummy provider</li><li>Cache key hashes a stable-stringified request including schema and follow-link options</li></ul><h3>Tradeoffs</h3><ul><li>reserve/commit/rollback are placeholders, so settlement correctness rests entirely on the vendor middleware</li><li>A single shared browser instance is used for all requests (no pooling or queueing found in source)</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
   B[Buyer agent] --&gt;|payment-signature or x-api-key| MW[Payment middleware]
   MW --&gt; R[/v1/render, /v1/summarize/]
@@ -35,14 +39,13 @@
   T --&gt; S[Summarizer: OpenAI or heuristic]
   S --&gt; C</code></pre></details>
 <h2>Engineering challenges</h2><ul><li>Safe server-side fetching of arbitrary URLs</li><li>Billing cached versus live responses differently</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-api-app">api-app</a>, <a href="#ev-summarizer">summarizer</a></td></tr>
-<tr><td><a href="../?cap=fintech-payments">Fintech &amp; payment infrastructure</a></td><td>supporting</td><td><a href="#ev-nvm-provider">nvm-provider</a>, <a href="#ev-credits">credits</a></td></tr>
-<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-api-app">api-app</a>, <a href="#ev-openapi-spec">openapi-spec</a></td></tr>
-<tr><td><a href="../?cap=sdk-development">SDK development</a></td><td>minor</td><td><a href="#ev-client-sdk">client-sdk</a></td></tr>
-<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-url-safety">url-safety</a>, <a href="#ev-cache">cache</a>, <a href="#ev-rate-limit">rate-limit</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:268"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></span><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-api-app">api-app</a>, <a href="#ev-summarizer">summarizer</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:48"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span><a href="../?cap=fintech-payments">Fintech &amp; payment infrastructure</a></td><td>supporting</td><td><a href="#ev-nvm-provider">nvm-provider</a>, <a href="#ev-credits">credits</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:205"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></span><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-api-app">api-app</a>, <a href="#ev-openapi-spec">openapi-spec</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:222"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><a href="../?cap=sdk-development">SDK development</a></td><td>minor</td><td><a href="#ev-client-sdk">client-sdk</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:220"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-url-safety">url-safety</a>, <a href="#ev-cache">cache</a>, <a href="#ev-rate-limit">rate-limit</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -67,10 +70,11 @@
 <tr id="ev-openapi-spec"><td>OpenAPI document served at /openapi.json</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/src/api/spec.ts">src/api/spec.ts</a></td><td>Inferred</td></tr>
 <tr id="ev-client-sdk"><td>TextWeb client with retry options and Nevermined token support</td><td><a class="mono" href="https://github.com/chrisrobison/textweb-agent/blob/HEAD/packages/client/src/index.ts">packages/client/src/index.ts</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../textweb/">TextWeb</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:280"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18"/><path d="m11 12.5 6 2.2-2.6 1.1-1.1 2.6z"/></svg></span><a href="../textweb/">TextWeb</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

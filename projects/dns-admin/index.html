@@ -5,35 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DNS Admin · Christopher Robison</title>
 <meta name="description" content="Web UI and PHP/MySQL API for editing DNS zone records stored in a database table">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/dns-admin/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="DNS Admin">
 <meta property="og:description" content="Web UI and PHP/MySQL API for editing DNS zone records stored in a database table">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / DNS Admin</p>
-<h1>DNS Admin</h1>
-<p class="lede">Web UI and PHP/MySQL API for editing DNS zone records stored in a database table</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
-<p>A browser interface and PHP endpoint for viewing and editing DNS records held in a MySQL 'dns' table (zone, ttl, type, host, MX priority, data, SOA fields). It manages rows in the database; it does not itself serve DNS, write zone files, or reload a name server.</p>
-<p><a href="https://github.com/chrisrobison/dns">chrisrobison/dns</a></p>
+<main id="main">
+<section class="band" style="--h:215"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>DNS Admin</h1>
+<p class="lede">Web UI and PHP/MySQL API for editing DNS zone records stored in a database table</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/dns"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/dns</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A browser interface and PHP endpoint for viewing and editing DNS records held in a MySQL 'dns' table (zone, ttl, type, host, MX priority, data, SOA fields). It manages rows in the database; it does not itself serve DNS, write zone files, or reload a name server.</p>
 <h2>Overview</h2><p>The UI lists zones, shows the records of a zone and supports inline edits. The API supports listing zones and records, creating records, a backed-up zone removal and a zone-creation template; several write paths are incomplete or buggy in the committed code.</p>
 <h2>Problem</h2><p>Provide a lighter-weight, keyboard-friendly alternative to heavyweight DNS administration panels for a small hosting operation that keeps zones in a database-backed name server.</p>
-<h2>Highlights</h2><ul><li>Edits DNS resource records (A, CNAME, MX, NS, TXT, SOA fields) stored in a MySQL table through a PHP JSON endpoint</li><li>Zone-creation template generates SOA, NS, MX, A and CNAME records with a YYYYMMDDHH serial</li><li>Zone removal first dumps the zone's rows with mysqldump to a backup file</li><li>Front end refactored from a monolithic page to ES modules (test.html uses the modular version)</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Edits DNS resource records (A, CNAME, MX, NS, TXT, SOA fields) stored in a MySQL table through a PHP JSON endpoint</li><li>Zone-creation template generates SOA, NS, MX, A and CNAME records with a YYYYMMDDHH serial</li><li>Zone removal first dumps the zone's rows with mysqldump to a backup file</li><li>Front end refactored from a monolithic page to ES modules (test.html uses the modular version)</li></ul>
+
 <h2>Architecture</h2><p>Static HTML/JS front end calls api/index.php with an x= action parameter. The API reads and writes rows of a single dns table in a MySQL database named 'system'; a separate (unseen) DNS server is assumed to consume that table.</p><h3>Components</h3><ul><li>index.html (monolithic UI, 782 lines) and js/*.js modular rewrite</li><li>api/index.php (action dispatcher: get_zones, get_zone, new_record, rm_record, rm_zone, new_zone, update_record)</li><li>Apache .htaccess Basic authentication</li><li>tests/new_record.php (a stub that sets request variables, not an assertion test)</li></ul><h3>Design decisions</h3><ul><li>Keep DNS data in a relational table so a database-backed name server can read it</li><li>Single-endpoint action dispatcher for a tiny front end</li><li>Basic authentication at the web server instead of application accounts</li></ul><h3>Tradeoffs</h3><ul><li>No record-level validation (RFC syntax, CNAME conflicts, trailing dots) and no zone-file export or name-server reload</li><li>Hard-coded nameservers, IP address and default contact in the zone template</li></ul>
 <h2>Engineering challenges</h2><ul><li>Representing heterogeneous record types (SOA, MX, TXT) in one wide table and one editable grid</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=infrastructure-automation">Infrastructure automation</a></td><td>core</td><td><a href="#ev-dns-table-api">dns-table-api</a>, <a href="#ev-zone-template">zone-template</a>, <a href="#ev-zone-backup">zone-backup</a></td></tr>
-<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-dns-table-api">dns-table-api</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:215"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><a href="../?cap=infrastructure-automation">Infrastructure automation</a></td><td>core</td><td><a href="#ev-dns-table-api">dns-table-api</a>, <a href="#ev-zone-template">zone-template</a>, <a href="#ev-zone-backup">zone-backup</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:220"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-dns-table-api">dns-table-api</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -54,10 +57,11 @@
 <tr id="ev-ui-modular"><td>Modular ES-module front end (api, records, zones, keyboard, state) added Jan 2025 alongside the monolithic index.html</td><td><a class="mono" href="https://github.com/chrisrobison/dns/blob/HEAD/js/main.js">js/main.js</a></td><td>Verified in source</td></tr>
 <tr id="ev-basic-auth"><td>Apache Basic authentication guards the app</td><td><a class="mono" href="https://github.com/chrisrobison/dns/blob/HEAD/.htaccess">.htaccess</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../dbtool2/">dbtool2</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:228"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><a href="../dbtool2/">dbtool2</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

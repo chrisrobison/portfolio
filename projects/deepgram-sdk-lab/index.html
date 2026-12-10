@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deepgram SDK Lab (unofficial) · Christopher Robison</title>
 <meta name="description" content="Independent, unofficial spec-driven Swift and PHP SDK lab generated from pinned Deepgram OpenAPI/AsyncAPI">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/deepgram-sdk-lab/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Deepgram SDK Lab (unofficial)">
 <meta property="og:description" content="Independent, unofficial spec-driven Swift and PHP SDK lab generated from pinned Deepgram OpenAPI/AsyncAPI">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / Deepgram SDK Lab (unofficial)</p>
-<h1>Deepgram SDK Lab (unofficial)</h1>
-<p class="lede">Independent, unofficial spec-driven Swift and PHP SDK lab generated from pinned Deepgram OpenAPI/AsyncAPI</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">Swift</li><li class="badge ">PHP</li><li class="badge ">Python</li></ul>
-<p>An independent, unofficial experiment, not affiliated with or endorsed by Deepgram, in generating language-native SDKs from a pinned snapshot of Deepgram's public OpenAPI and AsyncAPI specifications. Generated wire models are combined with handwritten Swift and PHP runtimes for REST, Listen v1/v2 and (Swift only) speech streaming and a Voice Agent handshake. Every capability is explicitly labelled experimental because nothing has been verified against the live service.</p>
-<p><a href="https://github.com/chrisrobison/deepgram-sdk-lab">chrisrobison/deepgram-sdk-lab</a></p>
+<main id="main">
+<section class="band" style="--h:222"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>Deepgram SDK Lab (unofficial)</h1>
+<p class="lede">Independent, unofficial spec-driven Swift and PHP SDK lab generated from pinned Deepgram OpenAPI/AsyncAPI</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ok">Tests run</li><li class="badge ">Swift</li><li class="badge ">PHP</li><li class="badge ">Python</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/deepgram-sdk-lab"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/deepgram-sdk-lab</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">An independent, unofficial experiment, not affiliated with or endorsed by Deepgram, in generating language-native SDKs from a pinned snapshot of Deepgram's public OpenAPI and AsyncAPI specifications. Generated wire models are combined with handwritten Swift and PHP runtimes for REST, Listen v1/v2 and (Swift only) speech streaming and a Voice Agent handshake. Every capability is explicitly labelled experimental because nothing has been verified against the live service.</p>
 <h2>Overview</h2><p>Pins the upstream deepgram-api-specs commit with SHA-256 checksums, runs two small deterministic Python generators that emit wire models into isolated Generated directories, and enforces generated-code drift, parity-table and offline contract checks in CI. Handwritten code owns authentication, HTTP/WebSocket lifecycle, retries and the developer-facing API.</p>
 <h2>Problem</h2><p>Vendor SDKs in less-common languages drift from the API specification and make feature support unclear. The lab explores how pinned specs, generated wire types, shared fixtures and an explicit parity matrix can keep several language SDKs honest.</p>
-<h2>Highlights</h2><ul><li>Pins the upstream spec commit and verifies SHA-256 of both vendored specs (tools/validate-spec passed locally)</li><li>Two small deterministic generators emit wire models into dedicated Generated directories (Swift 928 lines in 2 files; PHP 57 files, 2278 lines); CI regenerates and fails on drift</li><li>Parity matrix lives in parity/features.yaml and is rendered into the README; every implemented capability is marked experimental</li><li>PHP offline contract suite (tests/run.php) passed locally; Swift suite has 15 test functions, 3 gated behind DEEPGRAM_LIVE_TESTS</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Pins the upstream spec commit and verifies SHA-256 of both vendored specs (tools/validate-spec passed locally)</li><li>Two small deterministic generators emit wire models into dedicated Generated directories (Swift 928 lines in 2 files; PHP 57 files, 2278 lines); CI regenerates and fails on drift</li><li>Parity matrix lives in parity/features.yaml and is rendered into the README; every implemented capability is marked experimental</li><li>PHP offline contract suite (tests/run.php) passed locally; Swift suite has 15 test functions, 3 gated behind DEEPGRAM_LIVE_TESTS</li></ul>
+
 <h2>Architecture</h2><p>Pinned OpenAPI and AsyncAPI files feed two language-specific generators that select the schema closure needed by implemented capabilities and emit wire models. Handwritten Swift (actors, AsyncSequence, URLSession) and PHP (strict types, pluggable Transport and Socket interfaces) runtimes sit on top. A YAML parity file, shared fixtures and offline tests keep claims and behaviour aligned.</p><h3>Components</h3><ul><li>specs/ (pinned upstream OpenAPI 3.1.0 and AsyncAPI 2.6.0 with source.json checksums)</li><li>generators/swift/generate.py and generators/php/generate.py (152 and 155 lines)</li><li>sdks/swift: DeepgramSDKLab library, DeepgramMicrophone target, deepgram-cli, SwiftUI voice playground, decode benchmark</li><li>sdks/php: Client, Listen, Speak, Http\Transport (cURL), Realtime\Socket (optional phrity/websocket adapter)</li><li>parity/features.yaml rendered into README by tools/parity</li><li>tests/contract (Python loopback HTTP and RFC 6455 handshake checks for the PHP transports) and tests/fixtures</li><li>.github/workflows (generated-drift, Swift on macOS, PHP, release dry run)</li></ul><h3>Design decisions</h3><ul><li>Generate only wire models and endpoint metadata; keep auth, lifecycle, retry and ergonomics handwritten and language-native (ARCHITECTURE.md, ADR 0001)</li><li>Two independent small generators instead of a shared intermediate representation until a third language shows repeated transformations</li><li>Reconnect only for pre-payload failures to avoid replaying billable audio or TTS text (staff-review.md)</li><li>Unknown realtime events are preserved rather than crashing decoders</li><li>Keep every capability 'experimental' until live behaviour is verified</li></ul><h3>Tradeoffs</h3><ul><li>Generators do not cover the whole specification, only the closure of the implemented capabilities</li><li>Coordinated 0.x tags because both SwiftPM and Composer consume root manifests</li><li>PHP realtime is a blocking iterator over an optional third-party WebSocket library; Swift uses async sequences, so streaming ergonomics differ by design</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
   A[Deepgram OpenAPI + AsyncAPI] --&gt; B[Pinned snapshot + SHA-256]
   B --&gt; C[Python generators]
@@ -39,13 +43,12 @@
   J[Shared fixtures + parity.yaml] --&gt; G
   J --&gt; I</code></pre></details>
 <h2>Engineering challenges</h2><ul><li>Reconciling REST (OpenAPI) and WebSocket (AsyncAPI) event schemas into native types in two languages</li><li>Reconnect and cancellation semantics for billable streaming sessions</li><li>Verifying behaviour without live credentials: offline fixtures, fake transports and sockets stand in for the service</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=sdk-development">SDK development</a></td><td>core</td><td><a href="#ev-spec-pin">spec-pin</a>, <a href="#ev-generators">generators</a>, <a href="#ev-gen-vs-hand">gen-vs-hand</a>, <a href="#ev-parity-matrix">parity-matrix</a></td></tr>
-<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-swift-api">swift-api</a>, <a href="#ev-php-api">php-api</a>, <a href="#ev-spec-pin">spec-pin</a></td></tr>
-<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>supporting</td><td><a href="#ev-swift-realtime">swift-realtime</a>, <a href="#ev-php-realtime">php-realtime</a></td></tr>
-<tr><td><a href="../?cap=developer-experience">Developer experience</a></td><td>supporting</td><td><a href="#ev-swift-cli">swift-cli</a>, <a href="#ev-staff-review">staff-review</a>, <a href="#ev-contract-tests">contract-tests</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:222"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><a href="../?cap=sdk-development">SDK development</a></td><td>core</td><td><a href="#ev-spec-pin">spec-pin</a>, <a href="#ev-generators">generators</a>, <a href="#ev-gen-vs-hand">gen-vs-hand</a>, <a href="#ev-parity-matrix">parity-matrix</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:205"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></span><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-swift-api">swift-api</a>, <a href="#ev-php-api">php-api</a>, <a href="#ev-spec-pin">spec-pin</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:188"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></span><a href="../?cap=real-time-communication">Real-time communication</a></td><td>supporting</td><td><a href="#ev-swift-realtime">swift-realtime</a>, <a href="#ev-php-realtime">php-realtime</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:250"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M13 15h4"/></svg></span><a href="../?cap=developer-experience">Developer experience</a></td><td>supporting</td><td><a href="#ev-swift-cli">swift-cli</a>, <a href="#ev-staff-review">staff-review</a>, <a href="#ev-contract-tests">contract-tests</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -77,5 +80,6 @@
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

@@ -5,36 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CR Chat · Christopher Robison</title>
 <meta name="description" content="WebSocket chat with JWT-authenticated upgrade, media upload and a Web Worker socket layer.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/crchat/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="CR Chat">
 <meta property="og:description" content="WebSocket chat with JWT-authenticated upgrade, media upload and a Web Worker socket layer.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / CR Chat</p>
-<h1>CR Chat</h1>
-<p class="lede">WebSocket chat with JWT-authenticated upgrade, media upload and a Web Worker socket layer.</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
-<p>A small Node/Express chat server with bcrypt user accounts, JWT-verified WebSocket connections, JSONL message history and authenticated image/video uploads. The browser keeps its WebSocket in a Web Worker created from a blob. Despite README claims, the worker has no reconnect logic.</p>
-<p><a href="https://github.com/chrisrobison/crchat">chrisrobison/crchat</a></p>
+<main id="main">
+<section class="band" style="--h:188"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>CR Chat</h1>
+<p class="lede">WebSocket chat with JWT-authenticated upgrade, media upload and a Web Worker socket layer.</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/crchat"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/crchat</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A small Node/Express chat server with bcrypt user accounts, JWT-verified WebSocket connections, JSONL message history and authenticated image/video uploads. The browser keeps its WebSocket in a Web Worker created from a blob. Despite README claims, the worker has no reconnect logic.</p>
 <h2>Overview</h2><p>server.js (about 830 lines) combines Express routes (register, login, profile, upload, history), HTTPS with certificate files, express-session plus JWT, a ws server whose upgrade verifies the token, a JSONL chat-history store and per-user upload directories (multer, MIME allowlist, 50 MB cap, random file names). The client (chat.js, vanilla JS) embeds worker source as a string, supports paste-to-upload for images, renders video attachments in a video element and shows typing indicators.</p>
 <h2>Problem</h2><p>A self-hosted, dependency-light chat with rich media sharing that could be embedded from other sites.</p>
-<h2>Highlights</h2><ul><li>WebSocket upgrade authenticated via JWT; per-connection verified username.</li><li>Authenticated media upload with MIME allowlist, size cap and random filenames; inline video playback.</li><li>Chat socket isolated in a Web Worker; paste-to-upload for images.</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>WebSocket upgrade authenticated via JWT; per-connection verified username.</li><li>Authenticated media upload with MIME allowlist, size cap and random filenames; inline video playback.</li><li>Chat socket isolated in a Web Worker; paste-to-upload for images.</li></ul>
+
 <h2>Architecture</h2><p>Express serves REST (auth, profile, upload, history) and a ws server shares the HTTPS server. Messages are broadcast to all connected clients and appended to a JSONL file; uploads go to per-user directories.</p><h3>Components</h3><ul><li>server.js (Express + https + ws)</li><li>user-manager.js (JSONL user store)</li><li>chat.js (client + inline worker)</li><li>chat_history.jsonl (append-only history)</li><li>upload.php (legacy PHP upload endpoint)</li></ul><h3>Design decisions</h3><ul><li>Flat-file persistence (JSONL) instead of a database.</li><li>JWT in both REST and WebSocket paths plus a cookie session.</li></ul><h3>Tradeoffs</h3><ul><li>Single global room, whole-history reads and sync file appends do not scale.</li><li>Hard-coded server file paths and allowed origins limit portability.</li></ul>
 <h2>Engineering challenges</h2><ul><li>Authenticating the WebSocket upgrade across origins.</li><li>Handling pasted/dropped media client-side while preserving GIF animation.</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>supporting</td><td><a href="#ev-crchat-ws-server">crchat-ws-server</a>, <a href="#ev-crchat-worker">crchat-worker</a></td></tr>
-<tr><td><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>supporting</td><td><a href="#ev-crchat-auth">crchat-auth</a></td></tr>
-<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-crchat-ws-server">crchat-ws-server</a>, <a href="#ev-crchat-upload">crchat-upload</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:188"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></span><a href="../?cap=real-time-communication">Real-time communication</a></td><td>supporting</td><td><a href="#ev-crchat-ws-server">crchat-ws-server</a>, <a href="#ev-crchat-worker">crchat-worker</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:345"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><a href="../?cap=authn-authz">Authentication &amp; authorization</a></td><td>supporting</td><td><a href="#ev-crchat-auth">crchat-auth</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:220"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-crchat-ws-server">crchat-ws-server</a>, <a href="#ev-crchat-upload">crchat-upload</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -55,10 +58,11 @@
 <tr id="ev-crchat-upload"><td>multer disk storage into per-user folders, MIME allowlist (jpeg/png/gif/mp4), 50 MB limit, random filename, JWT required.</td><td><a class="mono" href="https://github.com/chrisrobison/crchat/blob/HEAD/server.js#L213">server.js#L213</a></td><td>Verified in source</td></tr>
 <tr id="ev-crchat-auth"><td>jwt.verify on API and upgrade paths; bcrypt password hashing in user store; JWT secret persisted to a file.</td><td><a class="mono" href="https://github.com/chrisrobison/crchat/blob/HEAD/server.js#L127">server.js#L127</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../ptt-system/">PTT System</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:188"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></span><a href="../ptt-system/">PTT System</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

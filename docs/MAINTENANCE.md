@@ -8,6 +8,7 @@ Requirements: Node 18 or later. There is nothing to install.
 
 ```
 tools/portfolio validate [--private] [--warnings]   # schema + cross-reference checks
+tools/portfolio thumbs                               # WebP thumbnails of catalogued screenshots (needs ImageMagick)
 tools/portfolio build [--dry-run]                    # regenerate the site and generated/profile-README.md
 tools/portfolio check-links [--external]             # internal links and anchors (external needs network)
 tools/portfolio scan                                 # leak scan over every tracked file
@@ -18,7 +19,7 @@ tools/portfolio export-resume [JD.txt] [--format md] [--out FILE]
 node --test tests/*.test.mjs                         # unit tests
 ```
 
-Before every commit: `validate`, `build`, `check-links`, `scan`, tests.
+Before every commit: `validate`, `thumbs`, `build`, `check-links`, `scan`, tests.
 
 ## Adding or updating a project
 
@@ -27,7 +28,11 @@ Before every commit: `validate`, `build`, `check-links`, `scan`, tests.
 3. Set `status` from evidence. `production` requires `verification.productionVerified: true`, which the validator enforces. Most independent work is `working-prototype` or `experimental`.
 4. Record `limitations` honestly. They appear on the project page.
 5. Screenshots must be captured from the running app and stored under `assets/screenshots/<id>/`. The validator checks the file exists. Never add mock-ups.
-6. Run `tools/portfolio validate`, then `build`.
+6. Run `tools/portfolio validate`, then `thumbs` (cards and galleries use small WebP copies in `assets/thumbs/`; the first screenshot becomes the card image, so list the best one first), then `build`.
+
+## Look and feel
+
+The stylesheet is `assets/site.css` (no build step, system fonts, dark mode via `prefers-color-scheme`). Icons are inline SVG defined in `tools/lib/icons.mjs`, which also maps each capability id to an icon and a hue; a new capability without an entry gets a neutral icon and hue. Projects without screenshots get a generated icon tile instead of an image. `assets/lightbox.js` and `assets/explorer.js` are optional enhancements; every page works without JavaScript. `assets/og.png` is the social-share image and `assets/favicon.svg` the favicon.
 
 ## Private material
 

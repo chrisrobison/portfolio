@@ -5,36 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simple API · Christopher Robison</title>
 <meta name="description" content="Express/MySQL service that introspects tables and generates REST CRUD routes with a Clamp-table relationship model (incomplete snapshot)">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/simple-api/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Simple API">
 <meta property="og:description" content="Express/MySQL service that introspects tables and generates REST CRUD routes with a Clamp-table relationship model (incomplete snapshot)">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / Simple API</p>
-<h1>Simple API</h1>
-<p class="lede">Express/MySQL service that introspects tables and generates REST CRUD routes with a Clamp-table relationship model (incomplete snapshot)</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li></ul>
-<p>A Node.js and Express prototype that reads SHOW TABLES at startup, registers CRUD routes for each table, and links records through a generic 'Clamp' join table. The committed snapshot is internally inconsistent and does not start as published, and the advertised support for MongoDB and file-based stores is not present in the code.</p>
-<p><a href="https://github.com/chrisrobison/simple-api">chrisrobison/simple-api</a></p>
+<main id="main">
+<section class="band" style="--h:228"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>Simple API</h1>
+<p class="lede">Express/MySQL service that introspects tables and generates REST CRUD routes with a Clamp-table relationship model (incomplete snapshot)</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/simple-api"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/simple-api</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A Node.js and Express prototype that reads SHOW TABLES at startup, registers CRUD routes for each table, and links records through a generic 'Clamp' join table. The committed snapshot is internally inconsistent and does not start as published, and the advertised support for MongoDB and file-based stores is not present in the code.</p>
 <h2>Overview</h2><p>Core idea: a generic Boss controller plus a DataService wrapper over mysql2, with optional per-table subclasses discovered by a ClassLoader. Nested JSON on create or update ('id':'new') creates related rows and records them in Clamp.</p>
 <h2>Problem</h2><p>Avoid hand-writing boilerplate CRUD endpoints and join logic for every table in a small MySQL-backed application.</p>
-<h2>Highlights</h2><ul><li>Registers GET/PUT/POST/DELETE routes per table discovered via SHOW TABLES at startup</li><li>Generic Clamp(local, local_id, remote, remote_id) table models relations; nested payloads create related rows</li><li>Per-table controller subclasses with before/after create, update and delete hooks</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Registers GET/PUT/POST/DELETE routes per table discovered via SHOW TABLES at startup</li><li>Generic Clamp(local, local_id, remote, remote_id) table models relations; nested payloads create related rows</li><li>Per-table controller subclasses with before/after create, update and delete hooks</li></ul>
+
 <h2>Architecture</h2><p>server.js connects to MySQL, lists tables, and for each table instantiates a Boss controller (or a subclass found by ClassLoader) and mounts CRUD routes. DataService wraps parameterised mysql2 queries; relationships are stored in a Clamp table and merged into responses.</p><h3>Components</h3><ul><li>server.js (route registration, HTTPS startup)</li><li>lib/Boss.js (generic controller with hooks)</li><li>lib/DataService.js (mysql2 wrapper)</li><li>lib/ClassLoader.js and utils/ClassLoader.js (two diverging copies)</li><li>lib/auth.js (JWT bearer middleware)</li></ul><h3>Design decisions</h3><ul><li>Table-name based convention (&lt;Table&gt;ID primary key) instead of schema declarations</li><li>Polymorphic Clamp join table instead of per-relation foreign keys</li><li>Controller subclass hook points for custom behaviour</li></ul><h3>Tradeoffs</h3><ul><li>Convention-only schema introspection (table names and keys only, no column metadata, no query planning)</li><li>N+1 queries when attaching related rows</li><li>Only MySQL is implemented, so the 'DB abstraction' is a thin wrapper rather than an adapter layer</li></ul>
 <h2>Engineering challenges</h2><ul><li>Keeping relationship handling generic across arbitrary tables</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>core</td><td><a href="#ev-introspection">introspection</a>, <a href="#ev-clamp-relations">clamp-relations</a></td></tr>
-<tr><td><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-route-gen">route-gen</a>, <a href="#ev-hooks">hooks</a></td></tr>
-<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-broken-wiring">broken-wiring</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:228"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><a href="../?cap=database-architecture">Database architecture</a></td><td>core</td><td><a href="#ev-introspection">introspection</a>, <a href="#ev-clamp-relations">clamp-relations</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:205"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></span><a href="../?cap=api-design">API design</a></td><td>supporting</td><td><a href="#ev-route-gen">route-gen</a>, <a href="#ev-hooks">hooks</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:220"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-broken-wiring">broken-wiring</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -55,10 +58,11 @@
 <tr id="ev-hooks"><td>Optional beforeCreate/afterCreate/beforeUpdate/afterUpdate/beforeDelete/afterDelete hooks</td><td><a class="mono" href="https://github.com/chrisrobison/simple-api/blob/HEAD/lib/Boss.js#L63-L120">lib/Boss.js#L63-L120</a></td><td>Verified in source</td></tr>
 <tr id="ev-broken-wiring"><td>server.js requires ./services/DataService which is not in the repository; the snapshot is inconsistent</td><td><a class="mono" href="https://github.com/chrisrobison/simple-api/blob/HEAD/server.js#L8-L9">server.js#L8-L9</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../dbtool2/">dbtool2</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:228"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><a href="../dbtool2/">dbtool2</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

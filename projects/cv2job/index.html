@@ -5,36 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cv2job · Christopher Robison</title>
 <meta name="description" content="Browser-first job-tailoring scaffold (Web Worker, IndexedDB, WebLLM provider); resume parsing and generation are still stubs.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/cv2job/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="cv2job">
 <meta property="og:description" content="Browser-first job-tailoring scaffold (Web Worker, IndexedDB, WebLLM provider); resume parsing and generation are still stubs.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / cv2job</p>
-<h1>cv2job</h1>
-<p class="lede">Browser-first job-tailoring scaffold (Web Worker, IndexedDB, WebLLM provider); resume parsing and generation are still stubs.</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">TypeScript</li><li class="badge ">HTML</li></ul>
-<p>A small client-side app (about 1,100 lines of own code) with a Web Worker that stores jobs, profile and settings in IndexedDB and has pluggable local-WebLLM, stub and remote-OpenAI providers. The core features in the README (LLM resume parsing, match scoring, tailored resume and letter) are placeholders in source.</p>
-<p><a href="https://github.com/chrisrobison/cv2job">chrisrobison/cv2job</a></p>
+<main id="main">
+<section class="band" style="--h:160"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>cv2job</h1>
+<p class="lede">Browser-first job-tailoring scaffold (Web Worker, IndexedDB, WebLLM provider); resume parsing and generation are still stubs.</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">TypeScript</li><li class="badge ">HTML</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/cv2job"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/cv2job</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A small client-side app (about 1,100 lines of own code) with a Web Worker that stores jobs, profile and settings in IndexedDB and has pluggable local-WebLLM, stub and remote-OpenAI providers. The core features in the README (LLM resume parsing, match scoring, tailored resume and letter) are placeholders in source.</p>
 
 <h2>Problem</h2><p>Privacy-first resume tailoring that keeps data on the device.</p>
-<h2>Highlights</h2><ul><li>Worker-based architecture isolating IndexedDB I/O and LLM orchestration from the UI</li><li>Provider abstraction for local WebLLM, stub and remote OpenAI backends</li></ul>
-<h2>Architecture</h2><p>UI web components post messages to a Web Worker that owns IndexedDB and a provider selected from settings; WebLLM loads from a CDN and falls back to a stub on failure.</p><h3>Components</h3><ul><li>src/worker/index.js</li><li>src/worker/db.js</li><li>src/worker/providers/*</li><li>src/views/*</li><li>service-worker.js</li></ul><h3>Design decisions</h3><ul><li>Worker owns all data and model I/O</li></ul><h3>Tradeoffs</h3><ul><li>Fallback to a stub provider can mask WebLLM failures</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Worker-based architecture isolating IndexedDB I/O and LLM orchestration from the UI</li><li>Provider abstraction for local WebLLM, stub and remote OpenAI backends</li></ul>
 
+<h2>Architecture</h2><p>UI web components post messages to a Web Worker that owns IndexedDB and a provider selected from settings; WebLLM loads from a CDN and falls back to a stub on failure.</p><h3>Components</h3><ul><li>src/worker/index.js</li><li>src/worker/db.js</li><li>src/worker/providers/*</li><li>src/views/*</li><li>service-worker.js</li></ul><h3>Design decisions</h3><ul><li>Worker owns all data and model I/O</li></ul><h3>Tradeoffs</h3><ul><li>Fallback to a stub provider can mask WebLLM failures</li></ul>
 
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=local-first">Local-first applications</a></td><td>supporting</td><td><a href="#ev-worker-db">worker-db</a></td></tr>
-<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-stub-provider">stub-provider</a>, <a href="#ev-worker-db">worker-db</a></td></tr>
-<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>minor</td><td><a href="#ev-worker-db">worker-db</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:160"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><a href="../?cap=local-first">Local-first applications</a></td><td>supporting</td><td><a href="#ev-worker-db">worker-db</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:268"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></span><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-stub-provider">stub-provider</a>, <a href="#ev-worker-db">worker-db</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:228"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><a href="../?cap=database-architecture">Database architecture</a></td><td>minor</td><td><a href="#ev-worker-db">worker-db</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -52,10 +55,11 @@
 <tr id="ev-worker-db"><td>Worker message handlers for settings, jobs, profile; PARSE_RESUME is a stub</td><td><a class="mono" href="https://github.com/chrisrobison/cv2job/blob/HEAD/src/worker/index.js">src/worker/index.js</a></td><td>Verified in source</td></tr>
 <tr id="ev-stub-provider"><td>Match score is 40 plus random; resume and cover letter are templates populated by keyword frequency</td><td><a class="mono" href="https://github.com/chrisrobison/cv2job/blob/HEAD/src/worker/providers/local-stub.js">src/worker/providers/local-stub.js</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../mindgraph/">MindGraph AI</a></li><li><a href="../textweb-apply/">textweb-apply</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:262"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span><a href="../mindgraph/">MindGraph AI</a></li><li style="--h:280"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18"/><path d="m11 12.5 6 2.2-2.6 1.1-1.1 2.6z"/></svg></span><a href="../textweb-apply/">textweb-apply</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PTT System · Christopher Robison</title>
 <meta name="description" content="Browser push-to-talk prototype: Node WebSocket signaling, WebRTC audio mesh, worker-based client networking.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/ptt-system/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="PTT System">
 <meta property="og:description" content="Browser push-to-talk prototype: Node WebSocket signaling, WebRTC audio mesh, worker-based client networking.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / PTT System</p>
-<h1>PTT System</h1>
-<p class="lede">Browser push-to-talk prototype: Node WebSocket signaling, WebRTC audio mesh, worker-based client networking.</p>
-<ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
-<p>A vanilla-JS push-to-talk prototype for dispatcher and driver use. A small Node server (ws) handles username login, presence, heartbeats and WebRTC signaling relay; the browser runs the WebSocket in a Web Worker and sends microphone audio peer-to-peer by toggling a track on RTCPeerConnections. It is a single-commit prototype with no automated tests, and its auto-reconnect path does not work as written.</p>
-<p><a href="https://github.com/chrisrobison/ptt-system">chrisrobison/ptt-system</a></p>
+<main id="main">
+<section class="band" style="--h:188"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Working prototype</p><h1>PTT System</h1>
+<p class="lede">Browser push-to-talk prototype: Node WebSocket signaling, WebRTC audio mesh, worker-based client networking.</p><ul class="badges"><li class="badge ">Working prototype</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/ptt-system"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/ptt-system</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A vanilla-JS push-to-talk prototype for dispatcher and driver use. A small Node server (ws) handles username login, presence, heartbeats and WebRTC signaling relay; the browser runs the WebSocket in a Web Worker and sends microphone audio peer-to-peer by toggling a track on RTCPeerConnections. It is a single-commit prototype with no automated tests, and its auto-reconnect path does not work as written.</p>
 <h2>Overview</h2><p>Server (server/index.js, about 600 lines) serves static files, a small username register/login API with file-based user records, and a WebSocket endpoint with auth, heartbeat, status_change and signal relay messages. Client (public/js/main.js, webrtc-manager.js, workers/ws-worker.js) runs signaling over a dedicated Web Worker, creates one RTCPeerConnection per online user, and implements PTT by enabling or disabling the local microphone track while a button is held (mouse or touch). A PWA manifest and service worker are included.</p>
 <h2>Problem</h2><p>Dispatch and bus-driver crews need a low-friction, installable, hands-on push-to-talk channel that works in a mobile browser without a native app or a media server.</p>
-<h2>Highlights</h2><ul><li>WebSocket signaling relay for WebRTC offer/answer/ICE with server-side presence (join, leave, online/busy/away) and a heartbeat sweep that evicts stale clients.</li><li>Client networking isolated in a Web Worker (connect, heartbeat, send, status change) with the main thread owning WebRTC and UI.</li><li>Push-to-talk implemented by gating the microphone track per button press, with mouse and touch handlers and haptic feedback via navigator.vibrate.</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>WebSocket signaling relay for WebRTC offer/answer/ICE with server-side presence (join, leave, online/busy/away) and a heartbeat sweep that evicts stale clients.</li><li>Client networking isolated in a Web Worker (connect, heartbeat, send, status change) with the main thread owning WebRTC and UI.</li><li>Push-to-talk implemented by gating the microphone track per button press, with mouse and touch handlers and haptic feedback via navigator.vibrate.</li></ul>
+
 <h2>Architecture</h2><p>Browser clients connect to a Node HTTP+WebSocket server for auth, presence and signaling only. Audio never touches the server: each client opens a direct RTCPeerConnection to every other online user (full mesh, STUN only) and PTT unmutes the shared local track.</p><h3>Components</h3><ul><li>server/index.js (HTTP static + /api/register|login|users + WebSocket)</li><li>server/validation.js (username/status validation, in-memory rate limiter)</li><li>public/workers/ws-worker.js (WebSocket, heartbeat, reconnect timer)</li><li>public/js/webrtc-manager.js (RTCPeerConnection per peer, mic track gating)</li><li>public/js/main.js (UI, PTT handlers, signaling dispatch)</li><li>public/sw.js + manifest.json (PWA shell caching)</li><li>users/ (file-per-user JSON store)</li></ul><h3>Design decisions</h3><ul><li>Keep media peer-to-peer so the server needs no audio handling or codecs.</li><li>Run WebSocket I/O in a Web Worker so signaling and heartbeats are not blocked by UI work.</li><li>Username-only login with file-based user records to avoid a database dependency.</li></ul><h3>Tradeoffs</h3><ul><li>Full-mesh audio scales poorly with many peers (every client holds N-1 connections and the PTT track goes to all of them).</li><li>STUN only, no TURN: peers behind symmetric NAT or restrictive firewalls will not connect.</li><li>No credentials: any client can log in as any existing username.</li></ul><details><summary>Diagram source (Mermaid)</summary><pre><code>flowchart LR
   A[Client A: UI + WebRTC] &lt;--&gt;|postMessage| WA[ws-worker A]
   B[Client B: UI + WebRTC] &lt;--&gt;|postMessage| WB[ws-worker B]
@@ -34,13 +38,12 @@
   WB &lt;--&gt;|WebSocket| S
   A &lt;-.-&gt;|WebRTC audio, STUN only| B</code></pre></details>
 <h2>Engineering challenges</h2><ul><li>Coordinating WebRTC offer/answer/ICE through a thin signaling relay with presence events.</li><li>Mapping a hold-to-talk interaction onto mouse and touch events including cancel and leave cases.</li><li>Detecting dead connections with both server-side ping/pong and an application-level heartbeat.</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>core</td><td><a href="#ev-ptt-signal-relay">ptt-signal-relay</a>, <a href="#ev-ptt-webrtc-audio">ptt-webrtc-audio</a>, <a href="#ev-ptt-ws-worker">ptt-ws-worker</a>, <a href="#ev-ptt-presence-heartbeat">ptt-presence-heartbeat</a></td></tr>
-<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-ptt-ws-worker">ptt-ws-worker</a>, <a href="#ev-ptt-mobile-pwa">ptt-mobile-pwa</a></td></tr>
-<tr><td><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-ptt-webrtc-audio">ptt-webrtc-audio</a>, <a href="#ev-ptt-mobile-pwa">ptt-mobile-pwa</a></td></tr>
-<tr><td><a href="../?cap=observability-reliability">Observability &amp; reliability</a></td><td>minor</td><td><a href="#ev-ptt-presence-heartbeat">ptt-presence-heartbeat</a>, <a href="#ev-ptt-reconnect-defect">ptt-reconnect-defect</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:188"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></span><a href="../?cap=real-time-communication">Real-time communication</a></td><td>core</td><td><a href="#ev-ptt-signal-relay">ptt-signal-relay</a>, <a href="#ev-ptt-webrtc-audio">ptt-webrtc-audio</a>, <a href="#ev-ptt-ws-worker">ptt-ws-worker</a>, <a href="#ev-ptt-presence-heartbeat">ptt-presence-heartbeat</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:185"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg></span><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-ptt-ws-worker">ptt-ws-worker</a>, <a href="#ev-ptt-mobile-pwa">ptt-mobile-pwa</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:176"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg></span><a href="../?cap=web-standards">Web standards</a></td><td>supporting</td><td><a href="#ev-ptt-webrtc-audio">ptt-webrtc-audio</a>, <a href="#ev-ptt-mobile-pwa">ptt-mobile-pwa</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:200"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><a href="../?cap=observability-reliability">Observability &amp; reliability</a></td><td>minor</td><td><a href="#ev-ptt-presence-heartbeat">ptt-presence-heartbeat</a>, <a href="#ev-ptt-reconnect-defect">ptt-reconnect-defect</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -64,10 +67,11 @@
 <tr id="ev-ptt-mobile-pwa"><td>PTT button handles mousedown/up/leave and touchstart/end/cancel; vibration feedback; responsive CSS breakpoints at 768 and 480 px; manifest.json and sw.js cache-first service worker.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/public/js/main.js#L59">public/js/main.js#L59</a></td><td>Verified in source</td></tr>
 <tr id="ev-ptt-readme-claims"><td>Claims of 'tested up to 100 concurrent users' and '&lt;50ms' latency have no supporting test or load script in the repo.</td><td><a class="mono" href="https://github.com/chrisrobison/ptt-system/blob/HEAD/PROJECT_SUMMARY.md#L358">PROJECT_SUMMARY.md#L358</a></td><td>Stated in README only</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../crchat/">CR Chat</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:188"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></span><a href="../crchat/">CR Chat</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

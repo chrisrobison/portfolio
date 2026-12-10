@@ -5,35 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spectrogram / Enscribe · Christopher Robison</title>
 <meta name="description" content="Web Audio spectrogram visualizer with an image-to-audio upload flow (conversion done by an external CLI).">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/spectrogram-enscribe/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Spectrogram / Enscribe">
 <meta property="og:description" content="Web Audio spectrogram visualizer with an image-to-audio upload flow (conversion done by an external CLI).">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / Spectrogram / Enscribe</p>
-<h1>Spectrogram / Enscribe</h1>
-<p class="lede">Web Audio spectrogram visualizer with an image-to-audio upload flow (conversion done by an external CLI).</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li></ul>
-<p>Two single-file pages: a live scrolling spectrogram built on the Web Audio AnalyserNode (microphone or audio file), and an image-upload page that has a PHP endpoint rotate the image and hand it to an external 'enscribe' command-line tool, then plays the returned audio and draws its spectrogram. The image-to-sound algorithm itself is not in the repository.</p>
-<p><a href="https://github.com/chrisrobison/spectrogram">chrisrobison/spectrogram</a></p>
+<main id="main">
+<section class="band" style="--h:12"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>Spectrogram / Enscribe</h1>
+<p class="lede">Web Audio spectrogram visualizer with an image-to-audio upload flow (conversion done by an external CLI).</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">PHP</li><li class="badge ">HTML</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/spectrogram"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/spectrogram</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="m10.5 8.5 4 2.5-4 2.5zM8 21h8"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">Two single-file pages: a live scrolling spectrogram built on the Web Audio AnalyserNode (microphone or audio file), and an image-upload page that has a PHP endpoint rotate the image and hand it to an external 'enscribe' command-line tool, then plays the returned audio and draws its spectrogram. The image-to-sound algorithm itself is not in the repository.</p>
 
 <h2>Problem</h2><p>Visualise audio spectra in the browser and hear images rendered as sound whose spectrogram reproduces the picture.</p>
-<h2>Highlights</h2><ul><li>Real-time scrolling spectrogram drawn per animation frame from AnalyserNode frequency data with selectable FFT size and scroll speed.</li><li>Upload flow with server-side validation, 90-degree rotation (Imagick with GD fallback) and shell invocation of an external converter.</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Real-time scrolling spectrogram drawn per animation frame from AnalyserNode frequency data with selectable FFT size and scroll speed.</li><li>Upload flow with server-side validation, 90-degree rotation (Imagick with GD fallback) and shell invocation of an external converter.</li></ul>
+
 <h2>Architecture</h2><p>Static page uploads an image to enscribe.php, which validates, rotates and execs the external 'enscribe' binary to produce a WAV; the page decodes and plays it while an AnalyserNode drives a canvas that scrolls one column per frame.</p><h3>Components</h3><ul><li>index.html (Enscribe page: upload, playback, linear-frequency spectrogram)</li><li>spectrogram.html (earlier mic/file spectrogram page)</li><li>enscribe.php (upload, rotate, exec)</li></ul><h3>Design decisions</h3><ul><li>Linear frequency mapping so image rows map to frequency bins.</li><li>Rotate image 90 degrees before conversion so time runs along the image's horizontal axis.</li></ul><h3>Tradeoffs</h3><ul><li>Depends on an external, uncommitted binary, so the repo is not runnable end to end by itself.</li><li>Per-pixel fillRect drawing is simple but not optimised.</li></ul>
 <h2>Engineering challenges</h2><ul><li>Aligning image axes with the spectrogram's time/frequency axes.</li><li>Keeping a scrolling canvas responsive using getImageData/putImageData shifts.</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=media-streaming">Media streaming</a></td><td>supporting</td><td><a href="#ev-spec-web-audio-viz">spec-web-audio-viz</a>, <a href="#ev-spec-enscribe-php">spec-enscribe-php</a></td></tr>
-<tr><td><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-spec-web-audio-viz">spec-web-audio-viz</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:12"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="m10.5 8.5 4 2.5-4 2.5zM8 21h8"/></svg></span><a href="../?cap=media-streaming">Media streaming</a></td><td>supporting</td><td><a href="#ev-spec-web-audio-viz">spec-web-audio-viz</a>, <a href="#ev-spec-enscribe-php">spec-enscribe-php</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:185"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg></span><a href="../?cap=frontend-engineering">Front-end engineering</a></td><td>supporting</td><td><a href="#ev-spec-web-audio-viz">spec-web-audio-viz</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -58,5 +61,6 @@
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

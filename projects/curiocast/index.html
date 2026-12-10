@@ -5,37 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CurioCast · Christopher Robison</title>
 <meta name="description" content="Local-first media recommender: SQLite taste profile, bounded exploration buckets, optional local LLM rationales.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/curiocast/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="CurioCast">
 <meta property="og:description" content="Local-first media recommender: SQLite taste profile, bounded exploration buckets, optional local LLM rationales.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / CurioCast</p>
-<h1>CurioCast</h1>
-<p class="lede">Local-first media recommender: SQLite taste profile, bounded exploration buckets, optional local LLM rationales.</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">TypeScript</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
-<p>A single-commit TypeScript/Express MVP that ingests RSS, podcast and YouTube feed metadata into a local SQLite database, learns channel and keyword affinities from interaction events, and generates a daily queue that mixes core-fit items with bounded adjacent, orthogonal and random picks. An OpenAI-compatible local endpoint (LM Studio) is used only to phrase rationales if configured. It was not run in this audit.</p>
-<p><a href="https://github.com/chrisrobison/curiocast">chrisrobison/curiocast</a></p>
+<main id="main">
+<section class="band" style="--h:160"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>CurioCast</h1>
+<p class="lede">Local-first media recommender: SQLite taste profile, bounded exploration buckets, optional local LLM rationales.</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">TypeScript</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/curiocast"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/curiocast</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A single-commit TypeScript/Express MVP that ingests RSS, podcast and YouTube feed metadata into a local SQLite database, learns channel and keyword affinities from interaction events, and generates a daily queue that mixes core-fit items with bounded adjacent, orthogonal and random picks. An OpenAI-compatible local endpoint (LM Studio) is used only to phrase rationales if configured. It was not run in this audit.</p>
 <h2>Overview</h2><p>Server (src/server.ts, better-sqlite3, rss-parser) exposes sources, queue generation, interactions and stats APIs and serves a vanilla-JS frontend. Taste profile (profileService.ts) is a weighted tally of interaction types per keyword and channel plus a preferred duration and per-item fatigue. queueService.ts scores relevance, novelty and quality, assigns each candidate to a core/adjacent/orthogonal/random bucket, fills bucket quotas derived from a randomness percentage preference, enforces simple sequence constraints, and guarantees one longform and one 'weird knowledge' item where candidates exist.</p>
 <h2>Problem</h2><p>Recommendation feeds optimise for more of the same; the project explores a personal, on-device model that deliberately injects bounded novelty while staying a broker (links out to the original provider).</p>
-<h2>Highlights</h2><ul><li>Rules-based taste model from weighted interaction events (launched, completed, liked, saved, skipped, disliked) with channel, keyword, duration and fatigue signals.</li><li>Queue builder with core/adjacent/orthogonal/random buckets sized by a randomness preference and quality floor.</li><li>Optional local LLM adapter with deterministic stub fallback; SQLite as the only store.</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>Rules-based taste model from weighted interaction events (launched, completed, liked, saved, skipped, disliked) with channel, keyword, duration and fatigue signals.</li><li>Queue builder with core/adjacent/orthogonal/random buckets sized by a randomness preference and quality floor.</li><li>Optional local LLM adapter with deterministic stub fallback; SQLite as the only store.</li></ul>
+
 <h2>Architecture</h2><p>Express API over better-sqlite3 repositories; services ingest feeds, build a taste profile on demand from the interaction log, score candidates and assemble a persisted daily queue. An AI adapter interface has a stub and an LM Studio implementation.</p><h3>Components</h3><ul><li>src/db (schema, connection)</li><li>src/repositories (sources, items, interactions, queue)</li><li>src/services/connectors.ts (RSS ingest)</li><li>src/services/profileService.ts</li><li>src/services/queueService.ts</li><li>src/services/ai.ts</li><li>frontend/src (vanilla UI)</li></ul><h3>Design decisions</h3><ul><li>Metadata-only broker: no hosting, restreaming or DRM handling.</li><li>Transparent weights rather than learned embeddings.</li><li>Bounded randomness: injected share clamped to at most 30% of queue length.</li></ul><h3>Tradeoffs</h3><ul><li>Profile is recomputed from the full interaction log on every generation.</li><li>Uses unseeded Math.random, so queues are not reproducible.</li></ul>
 <h2>Engineering challenges</h2><ul><li>Balancing relevance against exploration under hard queue constraints.</li><li>Cold-start scoring with no interactions (keyword hint set).</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=local-first">Local-first applications</a></td><td>core</td><td><a href="#ev-cc-sqlite-local">cc-sqlite-local</a>, <a href="#ev-cc-profile-model">cc-profile-model</a></td></tr>
-<tr><td><a href="../?cap=database-architecture">Database architecture</a></td><td>supporting</td><td><a href="#ev-cc-sqlite-local">cc-sqlite-local</a></td></tr>
-<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-cc-queue-engine">cc-queue-engine</a>, <a href="#ev-cc-sqlite-local">cc-sqlite-local</a></td></tr>
-<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-cc-llm-adapter">cc-llm-adapter</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:160"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><a href="../?cap=local-first">Local-first applications</a></td><td>core</td><td><a href="#ev-cc-sqlite-local">cc-sqlite-local</a>, <a href="#ev-cc-profile-model">cc-profile-model</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:228"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><a href="../?cap=database-architecture">Database architecture</a></td><td>supporting</td><td><a href="#ev-cc-sqlite-local">cc-sqlite-local</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:220"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>supporting</td><td><a href="#ev-cc-queue-engine">cc-queue-engine</a>, <a href="#ev-cc-sqlite-local">cc-sqlite-local</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:268"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></span><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>minor</td><td><a href="#ev-cc-llm-adapter">cc-llm-adapter</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -57,10 +60,11 @@
 <tr id="ev-cc-unused-embeddings"><td>embeddings table exists but no code reads or writes it; summarize() and extractTopics() are defined on the adapter but never called.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/src/db/schema.ts#L36">src/db/schema.ts#L36</a></td><td>Verified in source</td></tr>
 <tr id="ev-cc-readme-constraints"><td>README says 10-20% injected content and 'no channel monopolies'; code clamps injected share to at most 30% and the channel rule only prevents the same author twice in a row.</td><td><a class="mono" href="https://github.com/chrisrobison/curiocast/blob/HEAD/README.md">README.md</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../curtv/">CURTV (crvideo)</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:12"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="m10.5 8.5 4 2.5-4 2.5zM8 21h8"/></svg></span><a href="../curtv/">CURTV (crvideo)</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

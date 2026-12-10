@@ -5,35 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jarvis · Christopher Robison</title>
 <meta name="description" content="Voice-only personal agent: Deepgram Voice Agent loop with Claude, tool calls for reminders, web search, Calendar and Gmail.">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/jarvis/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Jarvis">
 <meta property="og:description" content="Voice-only personal agent: Deepgram Voice Agent loop with Claude, tool calls for reminders, web search, Calendar and Gmail.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / Jarvis</p>
-<h1>Jarvis</h1>
-<p class="lede">Voice-only personal agent: Deepgram Voice Agent loop with Claude, tool calls for reminders, web search, Calendar and Gmail.</p>
-<ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li></ul>
-<p>A small Node.js and WebSocket server that bridges browser microphone audio to the Deepgram Voice Agent API and executes function calls locally (reminders file, Brave search, Google Calendar create/list, Gmail search). About 1,400 lines, written in one day in September 2026, forked from a talking-avatar starter.</p>
-<p><a href="https://github.com/chrisrobison/jarvis">chrisrobison/jarvis</a></p>
+<main id="main">
+<section class="band" style="--h:268"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Experimental</p><h1>Jarvis</h1>
+<p class="lede">Voice-only personal agent: Deepgram Voice Agent loop with Claude, tool calls for reminders, web search, Calendar and Gmail.</p><ul class="badges"><li class="badge ">Experimental</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">JavaScript</li><li class="badge ">HTML</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/jarvis"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/jarvis</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A small Node.js and WebSocket server that bridges browser microphone audio to the Deepgram Voice Agent API and executes function calls locally (reminders file, Brave search, Google Calendar create/list, Gmail search). About 1,400 lines, written in one day in September 2026, forked from a talking-avatar starter.</p>
 
 <h2>Problem</h2><p>Test whether a personality plus real capabilities beats an avatar for a voice assistant.</p>
-<h2>Highlights</h2><ul><li>WebSocket bridge between browser PCM16 audio and the Deepgram Voice Agent with server-side function execution</li><li>Eight function tools including calendar create and Gmail search; email send is deliberately omitted</li><li>Google OAuth2 flow with token refresh</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>WebSocket bridge between browser PCM16 audio and the Deepgram Voice Agent with server-side function execution</li><li>Eight function tools including calendar create and Gmail search; email send is deliberately omitted</li><li>Google OAuth2 flow with token refresh</li></ul>
+
 <h2>Architecture</h2><p>Browser AudioWorklet streams PCM to the Node server over WebSocket; the server relays to Deepgram, answers FunctionCallRequest messages by running local tools, and relays TTS audio back.</p><h3>Components</h3><ul><li>server.js</li><li>lib/functions.js</li><li>lib/google.js</li><li>lib/reminders.js</li><li>lib/websearch.js</li><li>prompts/jarvis.md</li><li>public/ (UI, mic worklet)</li></ul><h3>Design decisions</h3><ul><li>Tools execute server-side so keys and tokens stay off the browser</li><li>Read-only plus calendar-create scope for Google</li></ul><h3>Tradeoffs</h3><ul><li>Depends on Deepgram to broker the Claude calls</li><li>No authentication on the local settings endpoints</li></ul>
 <h2>Engineering challenges</h2><ul><li>Barge-in and queued PCM playback</li><li>Keeping tool execution server-side</li></ul>
-
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-function-tools">function-tools</a></td></tr>
-<tr><td><a href="../?cap=real-time-communication">Real-time communication</a></td><td>supporting</td><td><a href="#ev-ws-bridge">ws-bridge</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:268"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></span><a href="../?cap=ai-agent-infrastructure">AI agent infrastructure</a></td><td>supporting</td><td><a href="#ev-function-tools">function-tools</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:188"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12h3.5l2.2-6.5 4 13 3-9.5 1.8 3H21.5"/></svg></span><a href="../?cap=real-time-communication">Real-time communication</a></td><td>supporting</td><td><a href="#ev-ws-bridge">ws-bridge</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -51,10 +54,11 @@
 <tr id="ev-function-tools"><td>Defines web_search, reminder CRUD, list_upcoming_events, create_calendar_event and search_emails tools</td><td><a class="mono" href="https://github.com/chrisrobison/jarvis/blob/HEAD/lib/functions.js">lib/functions.js</a></td><td>Verified in source</td></tr>
 <tr id="ev-ws-bridge"><td>WebSocket /agent bridge to Deepgram Voice Agent with settings built from env</td><td><a class="mono" href="https://github.com/chrisrobison/jarvis/blob/HEAD/server.js">server.js</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../u2os/">U2OS</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:268"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.6" r="1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M9.5 16.2h5"/></svg></span><a href="../u2os/">U2OS</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>

@@ -5,35 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jobhunt · Christopher Robison</title>
 <meta name="description" content="Earlier PHP/jQuery job-search workspace with scraped listings, RAKE keyword extraction and cover-letter helpers">
+<meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://cdr2.com/portfolio/projects/jobhunt/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="jobhunt">
 <meta property="og:description" content="Earlier PHP/jQuery job-search workspace with scraped listings, RAKE keyword extraction and cover-letter helpers">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://cdr2.com/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Christopher Robison</a>
-<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a href="https://github.com/chrisrobison">GitHub</a></nav>
+<a class="brand" href="../../"><span class="logo" aria-hidden="true">CR</span><span>Christopher Robison</span></a>
+<nav aria-label="Primary"><a href="../../projects/" aria-current="page">Projects</a><a href="../../case-studies/">Case studies</a><a href="../../career/">Career</a><a href="../../philosophy/">Philosophy</a><a href="../../about/">About</a><a class="nav-gh" href="https://github.com/chrisrobison"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>GitHub</a></nav>
 </div></header>
-<main id="main"><div class="wrap">
-<p class="small"><a href="../">Projects</a> / jobhunt</p>
-<h1>jobhunt</h1>
-<p class="lede">Earlier PHP/jQuery job-search workspace with scraped listings, RAKE keyword extraction and cover-letter helpers</p>
-<ul class="badges"><li class="badge warn">Historical</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">Python</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul>
-<p>A 2021 personal workspace that bundles a jQuery admin shell, a Python job scraper (python-jobspy output in jobs.csv), PHP keyword extraction and cover-letter tooling. It is an early predecessor of the later resume-tool/JobHuntKit application.</p>
-<p><a href="https://github.com/chrisrobison/jobhunt">chrisrobison/jobhunt</a></p>
+<main id="main">
+<section class="band" style="--h:32"><div class="wrap band-grid has-side"><div class="band-copy">
+<p class="kicker"><a href="../">Projects</a> / Historical</p><h1>jobhunt</h1>
+<p class="lede">Earlier PHP/jQuery job-search workspace with scraped listings, RAKE keyword extraction and cover-letter helpers</p><ul class="badges"><li class="badge warn">Historical</li><li class="badge ">Independent</li><li class="badge ">Tests not run</li><li class="badge ">PHP</li><li class="badge ">JavaScript</li><li class="badge ">Python</li><li class="badge ">HTML</li><li class="badge ">CSS</li></ul><div class="cta"><a class="btn" href="https://github.com/chrisrobison/jobhunt"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="8.5" r="2.3"/><path d="M6 7.3v9.4M18 10.8c0 4.4-6 3.2-11 6.6"/></svg>chrisrobison/jobhunt</a></div></div><div class="band-media"><div class="ph-big" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></div></div></div></section>
+<div class="wrap main-inner">
+<p class="lead-sum">A 2021 personal workspace that bundles a jQuery admin shell, a Python job scraper (python-jobspy output in jobs.csv), PHP keyword extraction and cover-letter tooling. It is an early predecessor of the later resume-tool/JobHuntKit application.</p>
 <h2>Overview</h2><p>Pages for job entries, resume views, cover-letter drafts and keyword counting sit under a navigation JSON file. Keyword extraction uses a PHP RAKE library and a hand-built skills/stopwords list. Much of the repository size is vendored front-end assets.</p>
 <h2>Problem</h2><p>Collect job postings, resume text and cover-letter drafts in one place and surface keywords from job descriptions.</p>
-<h2>Highlights</h2><ul><li>jobs.py collects listings from Indeed, LinkedIn, ZipRecruiter, Glassdoor and Google via the python-jobspy library into CSV (jobs.csv has 2330 lines)</li><li>PHP RAKE-based keyword extraction and a JavaScript word-frequency tool with stopword filtering</li></ul>
-<h2>Architecture</h2><p>A static jQuery/Bootstrap shell loads feature pages (jobs, resume, cover letter, classify, search) from nav.json; small PHP endpoints handle cover-letter files, RAKE extraction and multi-provider job search; jobs.py writes scraped listings to CSV.</p><h3>Components</h3><ul><li>jobs.py (scraper to jobs.csv)</li><li>classify/api.php (RAKE keywords)</li><li>search/api.php (jobs-multi providers)</li><li>coverletter/ (JS word counter, PHP file-backed letters, skills.json, stopwords.json)</li><li>jobs/ (client-side job entry pages)</li></ul><h3>Design decisions</h3><ul><li>File- and localStorage-based persistence, no database</li></ul><h3>Tradeoffs</h3><ul><li>No automated tests; vendored libraries and large asset directory committed to the repository</li></ul>
+<h2>Highlights</h2><ul class="ticks"><li>jobs.py collects listings from Indeed, LinkedIn, ZipRecruiter, Glassdoor and Google via the python-jobspy library into CSV (jobs.csv has 2330 lines)</li><li>PHP RAKE-based keyword extraction and a JavaScript word-frequency tool with stopword filtering</li></ul>
 
+<h2>Architecture</h2><p>A static jQuery/Bootstrap shell loads feature pages (jobs, resume, cover letter, classify, search) from nav.json; small PHP endpoints handle cover-letter files, RAKE extraction and multi-provider job search; jobs.py writes scraped listings to CSV.</p><h3>Components</h3><ul><li>jobs.py (scraper to jobs.csv)</li><li>classify/api.php (RAKE keywords)</li><li>search/api.php (jobs-multi providers)</li><li>coverletter/ (JS word counter, PHP file-backed letters, skills.json, stopwords.json)</li><li>jobs/ (client-side job entry pages)</li></ul><h3>Design decisions</h3><ul><li>File- and localStorage-based persistence, no database</li></ul><h3>Tradeoffs</h3><ul><li>No automated tests; vendored libraries and large asset directory committed to the repository</li></ul>
 
 <h2>Capabilities</h2>
 <div class="table-wrap"><table><thead><tr><th>Capability</th><th>Role</th><th>Evidence</th></tr></thead><tbody>
-<tr><td><a href="../?cap=business-process-automation">Business process automation</a></td><td>supporting</td><td><a href="#ev-scrape-script">scrape-script</a>, <a href="#ev-keyword-extraction">keyword-extraction</a></td></tr>
-<tr><td><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-keyword-extraction">keyword-extraction</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:32"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><a href="../?cap=business-process-automation">Business process automation</a></td><td>supporting</td><td><a href="#ev-scrape-script">scrape-script</a>, <a href="#ev-keyword-extraction">keyword-extraction</a></td></tr>
+<tr><td><span class="cap-ico" style="--h:220"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><a href="../?cap=backend-engineering">Back-end engineering</a></td><td>minor</td><td><a href="#ev-keyword-extraction">keyword-extraction</a></td></tr>
 </tbody></table></div>
 <h2>Verification</h2>
 <dl class="facts">
@@ -51,10 +54,11 @@
 <tr id="ev-scrape-script"><td>Uses jobspy scrape_jobs for five sites and writes jobs.csv</td><td><a class="mono" href="https://github.com/chrisrobison/jobhunt/blob/HEAD/jobs.py">jobs.py</a></td><td>Verified in source</td></tr>
 <tr id="ev-keyword-extraction"><td>RAKE keyword and phrase scoring over a hard-coded sample text using DonatelloZa\RakePlus</td><td><a class="mono" href="https://github.com/chrisrobison/jobhunt/blob/HEAD/classify/api.php">classify/api.php</a></td><td>Verified in source</td></tr>
 </tbody></table></div>
-<h2>Related</h2><ul><li><a href="../jobhuntkit/">JobHuntKit / NextRole (resume-tool)</a></li></ul>
+<h2>Related</h2><ul class="related"><li style="--h:160"><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><a href="../jobhuntkit/">JobHuntKit / NextRole (resume-tool)</a></li></ul>
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="../../data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="https://github.com/chrisrobison/portfolio">chrisrobison/portfolio</a>. Catalog last updated 2026-12-02.</p>
 </div></footer>
+
 </body>
 </html>
