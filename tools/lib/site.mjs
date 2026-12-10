@@ -2,6 +2,7 @@
 // Reads data/*.json and content/*.md, returns a Map of relative output path -> file content.
 // Pages are plain semantic HTML. The only client script is assets/explorer.js (a Web Component).
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, basename, extname } from 'node:path';
 import { svg, capIcon, iconFor, hueFor } from './icons.mjs';
 
@@ -59,6 +60,8 @@ export function buildSite(root) {
   const capName = Object.fromEntries(taxonomy.map(c => [c.id, c.name]));
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
   const files = new Map();
+  // Content-hash query strings on CSS/JS so a browser holding a stale cached copy refetches when it changes.
+  const ver = f => `?v=${createHash('sha1').update(readFileSync(join(root, 'assets', f))).digest('hex').slice(0, 8)}`;
   const NAV = [['projects/', 'Projects'], ['case-studies/', 'Case studies'], ['career/', 'Career'], ['philosophy/', 'Philosophy'], ['about/', 'About']];
   const lastUpdated = readJson(root, 'data/projects.json').lastUpdated;
   const thumbFor = p => (p.screenshots || []).map(s => ({ ...s, thumb: existsSync(join(root, thumbPath(p.id, s.path))) ? thumbPath(p.id, s.path) : s.path }));
@@ -86,7 +89,7 @@ export function buildSite(root) {
 <meta property="og:type" content="website">
 <meta property="og:image" content="${esc(new URL(ogImage, site.baseUrl).href)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="${up}assets/site.css">
+<link rel="stylesheet" href="${up}assets/site.css${ver('site.css')}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -101,7 +104,7 @@ ${body}
 <footer class="site"><div class="wrap">
 <p>Every claim on this site is backed by an entry in a <a href="${up}data/projects.json">public catalog</a> that records what was read, run and verified. Source: <a href="${esc(site.repo)}">${esc(site.repo.replace('https://github.com/', ''))}</a>. Catalog last updated ${esc(lastUpdated)}.</p>
 </div></footer>
-${scripts.map(s => `<script type="module" src="${up}assets/${s}"></script>`).join('\n')}
+${scripts.map(s => `<script type="module" src="${up}assets/${s}${ver(s)}"></script>`).join('\n')}
 </body>
 </html>
 `;
